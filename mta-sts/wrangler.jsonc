@@ -1,0 +1,24 @@
+/**
+ * MTA-STS for itrium.id's mail: the policy naming iCloud's mail servers as the only ones to deliver
+ * to, over encrypted connections. It's in `testing` mode, so mail servers that fail it still
+ * deliver; those that support TLS reporting report it, others say nothing. `enforce` comes once the
+ * reports there are clean. Served at
+ * https://mta-sts.itrium.id/.well-known/mta-sts.txt, as RFC 8461 requires; a static file, no code.
+ *
+ * Its DNS records live in Cloudflare beside it: `_mta-sts.itrium.id` (TXT, `v=STSv1; id=…`) and
+ * `_smtp._tls.itrium.id` (TXT, where delivery reports go). To change the policy, deploy it, check
+ * it's served, and wait about ten minutes for every Cloudflare location to have it; then give the
+ * record a new id. Sooner, a mail server can cache the old policy under the new id.
+ * Deployed by hand: `npx wrangler deploy --config mta-sts/wrangler.jsonc`.
+ * https://developers.cloudflare.com/workers/static-assets/
+ */
+{
+	"$schema": "../node_modules/wrangler/config-schema.json",
+	"name": "itrium-email-mta-sts",
+	"compatibility_date": "2026-10-26",
+	"assets": { "directory": "public" },
+	"routes": [{ "pattern": "mta-sts.itrium.id", "custom_domain": true }],
+	"workers_dev": false,
+	"preview_urls": false,
+	"observability": { "enabled": false }
+}
