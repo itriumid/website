@@ -105,6 +105,13 @@ Cloudflare Workers through `@sveltejs/adapter-cloudflare`. Cloudflare's Workers 
   date; push it out another year when it does.
 - **Brand files** (`src/lib/*.svg`, the icons and `og-image.png` in `static/`) are copies from
   `~/Itrium/Assets`. Regenerate them there, never edit them here.
+- **`mta-sts/` is itrium.id's mail policy, not part of the site.** A Worker of static files,
+  `itrium-email-mta-sts`, serves `/.well-known/mta-sts.txt` at `mta-sts.itrium.id`, telling other
+  mail servers to deliver to itrium.id only encrypted, and only to iCloud's servers. It must stay
+  public. Workers Builds doesn't deploy it: `npx wrangler deploy --config mta-sts/wrangler.jsonc`.
+  When the policy changes, change the `id` in the `_mta-sts.itrium.id` TXT record in Cloudflare
+  too, or mail servers keep the old one. Delivery reports go to `technical@itrium.id`
+  (`_smtp._tls.itrium.id`).
 
 ### Commands
 
