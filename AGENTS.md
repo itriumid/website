@@ -106,12 +106,14 @@ Cloudflare Workers through `@sveltejs/adapter-cloudflare`. Cloudflare's Workers 
 - **Brand files** (`src/lib/*.svg`, the icons and `og-image.png` in `static/`) are copies from
   `~/Itrium/Assets`. Regenerate them there, never edit them here.
 - **`mta-sts/` is itrium.id's mail policy, not part of the site.** A Worker of static files,
-  `itrium-email-mta-sts`, serves `/.well-known/mta-sts.txt` at `mta-sts.itrium.id`, telling other
-  mail servers to deliver to itrium.id only encrypted, and only to iCloud's servers. It must stay
+  `itrium-email-mta-sts`, serves `/.well-known/mta-sts.txt` at `mta-sts.itrium.id`. It names
+  iCloud's servers, in `testing` mode: mail servers that fail it still deliver, and report the
+  failure to `technical@itrium.id` (`_smtp._tls.itrium.id`). Enforcing it, so they refuse to
+  deliver unencrypted or elsewhere, is a later change, once those reports are clean. It must stay
   public. Workers Builds doesn't deploy it: `npx wrangler deploy --config mta-sts/wrangler.jsonc`.
-  When the policy changes, change the `id` in the `_mta-sts.itrium.id` TXT record in Cloudflare
-  too, or mail servers keep the old one. Delivery reports go to `technical@itrium.id`
-  (`_smtp._tls.itrium.id`).
+  To change the policy, deploy it and check it's served first, then change the `id` in the
+  `_mta-sts.itrium.id` TXT record in Cloudflare. In the other order, a mail server can fetch the
+  old policy under the new `id` and keep it.
 
 ### Commands
 
