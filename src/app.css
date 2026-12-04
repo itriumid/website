@@ -5,6 +5,55 @@
 @import '@itrium/palettes/palettes.css';
 
 /*
+ * Until Plus Jakarta Sans arrives, text is drawn in Arial resized to take the same room, so lines
+ * wrap the same way before and after and nothing below them moves when it swaps in. Arial is on
+ * Macs, iPhones and Windows; where it isn't, the next font in --font-sans is used, unresized. One
+ * face per weight, because Arial's width differs from ours by a different amount at each:
+ * size-adjust is our width over Arial's (Regular for 400 and 500, Bold for 600 and 700), measured
+ * in Chrome over the home page's text, and the overrides are our ascent (1.038) and descent
+ * (0.222) divided by it. Measure again if the font changes.
+ */
+@font-face {
+	font-family: 'Plus Jakarta Sans Fallback';
+	font-weight: 100 450;
+	src: local('Arial'), local('ArialMT');
+	size-adjust: 103.41%;
+	ascent-override: 100.38%;
+	descent-override: 21.47%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Plus Jakarta Sans Fallback';
+	font-weight: 451 550;
+	src: local('Arial'), local('ArialMT');
+	size-adjust: 104.69%;
+	ascent-override: 99.15%;
+	descent-override: 21.21%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Plus Jakarta Sans Fallback';
+	font-weight: 551 650;
+	src: local('Arial Bold'), local('Arial-BoldMT');
+	size-adjust: 98.58%;
+	ascent-override: 105.3%;
+	descent-override: 22.52%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Plus Jakarta Sans Fallback';
+	font-weight: 651 900;
+	src: local('Arial Bold'), local('Arial-BoldMT');
+	size-adjust: 99.76%;
+	ascent-override: 104.05%;
+	descent-override: 22.25%;
+	line-gap-override: 0%;
+}
+
+/*
  * Rhodonite: graphite with pastel pink running through it; see .handbook/itrium/brand.md for the
  * rules. This site uses pink more freely than the applications do: for the primary action and
  * focus, and also for section labels, links and highlights. Text on pink is always graphite. On
@@ -62,7 +111,8 @@
 }
 
 @theme inline {
-	--font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-sans:
+		'Plus Jakarta Sans Variable', 'Plus Jakarta Sans Fallback', ui-sans-serif, system-ui, sans-serif;
 	--color-bg: var(--bg);
 	--color-surface: var(--surface);
 	--color-border: var(--border);

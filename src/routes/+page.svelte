@@ -113,8 +113,16 @@
 		<div class="px-6 pt-14 pb-6 sm:px-10 sm:pt-20 lg:pb-10">
 			<div class="relative lg:min-h-[36rem]">
 				<div class="relative z-10 lg:max-w-[29rem]">
+					<!-- The name gets its own line wherever our font wraps it anyway: phones narrower than
+					     422px, and the note's narrow column on wide screens. Left to wrap by itself, it fit on
+					     one line in the fallback font, then dropped to a second when ours arrived, moving
+					     everything below it: all of Google's layout shift on a phone. Measure the wrap again
+					     if the greeting or the font changes. -->
 					<h1 class="text-5xl leading-none font-bold tracking-tight text-balance sm:text-7xl">
-						{LETTER.greeting[0]} <span class="text-accent-text">{LETTER.greeting[1]}</span>
+						{LETTER.greeting[0]}
+						<span class="block text-accent-text min-[422px]:inline lg:block">
+							{LETTER.greeting[1]}
+						</span>
 					</h1>
 					<p class="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{LETTER.note}</p>
 					<p class="mt-5 flex items-center gap-3 text-sm font-medium text-muted">
