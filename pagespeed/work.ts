@@ -287,6 +287,9 @@ export async function everyDay(world: World, sites: readonly Site[] = SITES): Pr
 			() => false
 		);
 	}
+	if (board && Object.keys(board).length && !published) {
+		for (const { outcome } of turns) outcome.reasons.push('the board could not be written');
+	}
 	for (const { site, outcome, kept } of turns) {
 		try {
 			await report(world, site, outcome, kept, published);

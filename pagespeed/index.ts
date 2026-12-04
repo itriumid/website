@@ -53,10 +53,10 @@ export class Gate extends DurableObject<Env> {
 	async enter(calls: number, who: { visitor: string } | 'retry' | 'daily'): Promise<Turn> {
 		const storage = this.ctx.storage;
 		await this.today();
-		const visitor =
-			typeof who === 'object' ? await code(who.visitor, (await storage.get<string>('salt'))!) : '';
-		// Hashing let other requests in; if the day turned meanwhile, the code is yesterday's.
-		if ((await storage.get<string>('date')) !== today(Date.now())) return this.enter(calls, who);
+		const salt = (await storage.get<string>('salt'))!;
+		const visitor = typeof who === 'object' ? await code(who.visitor, salt) : '';
+		// Hashing let other requests in; if a new day began meanwhile, the code is yesterday's.
+		if ((await storage.get<string>('salt')) !== salt) return this.enter(calls, who);
 		const now = Date.now();
 		const turn = reserve((await storage.get<number>('next')) ?? 0, now, calls);
 		if (who === 'daily') {
@@ -82,8 +82,9 @@ export class Gate extends DurableObject<Env> {
 		const storage = this.ctx.storage;
 		await this.today();
 		// The code first, so nothing but storage is awaited between reading the counts and writing.
-		const key = `link-${await code(visitor, (await storage.get<string>('salt'))!)}`;
-		if ((await storage.get<string>('date')) !== today(Date.now())) return this.enterLink(visitor);
+		const salt = (await storage.get<string>('salt'))!;
+		const key = `link-${await code(visitor, salt)}`;
+		if ((await storage.get<string>('salt')) !== salt) return this.enterLink(visitor);
 		const total = (await storage.get<number>('links')) ?? 0;
 		const mine = (await storage.get<number>(key)) ?? 0;
 		if (total >= LINKS_PER_DAY || mine >= LINKS_PER_VISITOR) return false;

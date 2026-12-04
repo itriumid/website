@@ -187,7 +187,8 @@ export function summarize(answer: Answer, strategy: Strategy): Summary {
 		}));
 	return {
 		strategy,
-		url: result.finalDisplayedUrl!,
+		// Without its query, which a redirect may have added, as the address typed is kept without.
+		url: result.finalDisplayedUrl!.split(/[?#]/)[0],
 		measuredAt: result.fetchTime!,
 		scores: {
 			performance: score(CATEGORIES.performance),

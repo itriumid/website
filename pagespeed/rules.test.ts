@@ -101,6 +101,12 @@ describe('summarize', () => {
 		expect(summary.bytes).toBeGreaterThan(0);
 	});
 
+	it('keeps the final address without a query a redirect added', () => {
+		const redirected = structuredClone(itrium);
+		redirected.lighthouseResult.finalDisplayedUrl = 'https://itrium.id/?session=abc#top';
+		expect(summarize(redirected, 'mobile').url).toBe('https://itrium.id/');
+	});
+
 	it('records the Lighthouse version', () => {
 		expect(summarize(itrium, 'mobile').lighthouse).toBe('13.6.0');
 	});
