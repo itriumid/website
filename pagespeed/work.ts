@@ -179,7 +179,13 @@ export async function measureDay(
  * owner, once, until it recovers. The record changes only after an email is sent, so one that
  * fails is sent again next time.
  */
-export async function report(world: World, site: Site, outcome: Outcome, kept: Kept | undefined) {
+export async function report(
+	world: World,
+	site: Site,
+	outcome: Outcome,
+	kept: Kept | undefined,
+	published = true
+) {
 	const { reasons } = outcome;
 	const failuresStored = await world.store.get(failuresKey(site.id));
 	const failures: Failures | undefined = failuresStored ? JSON.parse(failuresStored) : undefined;
@@ -208,10 +214,15 @@ export async function report(world: World, site: Site, outcome: Outcome, kept: K
 			keepFailures = { ...after!, told: false };
 			reasons.push('the email to the owner could not be sent');
 		}
+	} else if (tell === 'recovered' && !published) {
+		// Told once the scores are on itrium.id: the failures stay until then.
+		keepFailures = failures;
 	} else if (tell === 'recovered') {
 		const sent = await send(
 			`${site.name}'s scores are being measured again`,
-			`PageSpeed measured ${site.url} again today, and itrium.id shows the new scores.`
+			outcome.result === 'unchanged'
+				? `PageSpeed could read ${site.name}'s build again today. It hasn't changed, so itrium.id still shows the scores measured ${measuredAt(kept)}.`
+				: `PageSpeed measured ${site.url} again today, and itrium.id shows the new scores.`
 		);
 		if (!sent) {
 			keepFailures = failures;
@@ -257,19 +268,28 @@ export async function everyDay(world: World, sites: readonly Site[] = SITES): Pr
 			});
 		}
 	}
-	let board: Board = {};
+	let board: Board | null = {};
 	try {
 		const last = JSON.parse((await world.store.get(BOARD)) ?? '{}') as Board;
 		for (const { id } of sites) if (last[id]) board[id] = last[id];
 	} catch {
-		board = {};
+		// With the last board unreadable, it's rebuilt only if every site has its record in hand;
+		// otherwise it stays as it is rather than lose a site's last trusted scores.
+		board = turns.every(({ kept }) => kept) ? {} : null;
 	}
-	for (const { site, kept } of turns) if (kept) board[site.id] = kept;
-	// Nothing at all to show is never written over what's shown now.
-	if (Object.keys(board).length) await world.store.put(BOARD, JSON.stringify(board));
+	if (board) for (const { site, kept } of turns) if (kept) board[site.id] = kept;
+	// Nothing at all to show is never written over what's shown now. A board that can't be written
+	// still leaves every day counted; only recovery emails wait, since they say the scores show.
+	let published = false;
+	if (board && Object.keys(board).length) {
+		published = await world.store.put(BOARD, JSON.stringify(board)).then(
+			() => true,
+			() => false
+		);
+	}
 	for (const { site, outcome, kept } of turns) {
 		try {
-			await report(world, site, outcome, kept);
+			await report(world, site, outcome, kept, published);
 		} catch (error) {
 			outcome.reasons.push(
 				`its failures could not be counted: ${error instanceof Error ? error.message : 'unknown'}`

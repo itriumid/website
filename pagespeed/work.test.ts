@@ -257,6 +257,46 @@ describe('everyDay', () => {
 		expect(JSON.parse(boardWhenTold!).itrium.mobile.scores.performance).toBe(100);
 	});
 
+	it('leaves the board alone when it can’t be read and a site’s record is missing', async () => {
+		const { world: w, data } = world([good]);
+		data.set(BOARD, '{');
+		const reads: World = {
+			...w,
+			store: {
+				...w.store,
+				get: async (key) => (key === scoresKey('client') ? '{' : (data.get(key) ?? null))
+			}
+		};
+		await everyDay(reads, [ours, client]);
+		expect(data.get(BOARD)).toBe('{');
+	});
+
+	it('still counts every day when the board can’t be written, and holds recovery emails', async () => {
+		const { world: w, data, told } = world(['{"error":{"code":503}}']);
+		data.set(failuresKey('itrium'), JSON.stringify({ since: 'x', count: 1, told: false }));
+		const recovering = world([good]);
+		recovering.data.set(
+			failuresKey('itrium'),
+			JSON.stringify({ since: 'x', count: 3, told: true })
+		);
+		const unwritable = (base: World, store: Map<string, string>): World => ({
+			...base,
+			store: {
+				...base.store,
+				put: async (key, value) => {
+					if (key === BOARD) throw new Error('KV is down');
+					store.set(key, value);
+				}
+			}
+		});
+		await everyDay(unwritable(w, data), [ours]);
+		expect(JSON.parse(data.get(failuresKey('itrium'))!).count).toBe(2);
+		expect(told).toHaveLength(1);
+		await everyDay(unwritable(recovering.world, recovering.data), [ours]);
+		expect(recovering.told).toEqual([]);
+		expect(recovering.data.has(failuresKey('itrium'))).toBe(true);
+	});
+
 	it('counts a site whose turn broke as a failed day', async () => {
 		const { world: w, data } = world([good]);
 		const broken: World = {
