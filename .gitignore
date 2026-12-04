@@ -24,3 +24,6 @@ vite.config.ts.timestamp-*
 !.dev.vars.example
 
 .handbook
+
+# Written by `wrangler types` for the PageSpeed Worker
+pagespeed/worker-configuration.d.ts
