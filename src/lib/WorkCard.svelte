@@ -4,14 +4,18 @@
 	import Screenshot from '#lib/Screenshot.svelte';
 	import lintechFacility from '#lib/screenshots/lintech-facility-light.webp?w=400;800;1200;1440&enhanced';
 	import lintechDrajat from '#lib/screenshots/lintech-drajat-light.webp?w=400;800;1200;1440&enhanced';
-	import { LINTECH, WORK } from '#lib/content.js';
+	import { LINTECH, SCORES, WORK } from '#lib/content.js';
+	import { dayAndMonth } from '#lib/scores.js';
+	import type { Summary } from '../../pagespeed/rules.js';
 
 	interface Props {
 		/** The heading level that fits under the page's own headings. */
 		level?: 'h2' | 'h3';
+		/** The site's phone measurement, from the PageSpeed Worker; none when unknown. */
+		speed?: Summary;
 	}
 
-	const { level = 'h3' }: Props = $props();
+	const { level = 'h3', speed }: Props = $props();
 </script>
 
 <!-- A client's site: its name, tagline, summary and a few facts beside its pages, fanned out on a
@@ -35,6 +39,12 @@
 				<li class="rounded-full border border-accent-edge px-3 py-1">{fact}</li>
 			{/each}
 		</ul>
+		{#if speed}
+			<!-- Not a chip: it's dated, and changes when the site does. -->
+			<p class="mt-4 text-sm text-muted tabular-nums">
+				{SCORES.chip(speed.scores.performance, dayAndMonth(speed.measuredAt))}
+			</p>
+		{/if}
 		<p class="mt-auto pt-8 font-semibold text-accent-text">
 			{WORK.more}
 			<Arrow class="transition-transform motion-safe:group-hover:translate-x-1" />

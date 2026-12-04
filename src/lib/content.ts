@@ -959,7 +959,9 @@ export const PRICING = {
 			},
 			{
 				title: 'Quick on a phone',
-				body: 'Pages are built ahead of time, and heavy parts like video wait until the rest has loaded, so the site opens fast on a cheap phone and a slow connection.'
+				body: 'Pages are built ahead of time, and heavy parts like video wait until the rest has loaded, so the site opens fast on a cheap phone and a slow connection.',
+				// Followed on the page by itrium.id's own measurement, the claim's evidence.
+				proof: true
 			},
 			{
 				title: 'Yours to keep',
@@ -1221,4 +1223,34 @@ export const CHECK = {
 			body: 'Each person can make ten links a day. If you haven’t, the result may have changed on the way; please check again.'
 		}
 	}
+};
+
+// Our own sites' PageSpeed scores where the pages mention them, measured by Google each morning
+// (pagespeed/). Each place says it in its own words; every one says when it was measured.
+export const SCORES = {
+	// Home, under How we work: itrium.id itself.
+	site: (time: string, score: number) =>
+		`This site shows something in ${time} on a phone, and Google scores its speed ${score} out of 100.`,
+	daily: (when: string) => `Google measures it every morning, most recently ${when}.`,
+	stale: (when: string) => `Google last measured it ${when}.`,
+	checkYours: 'Check your own site',
+	why: 'Why we aim for 100',
+	// A free tool's card or row.
+	toolDated: (time: string, when: string) =>
+		`Shows something in ${time} on a phone, as Google measured it ${when}.`,
+	// The client's card: one more fact, dated by the change it measured.
+	chip: (score: number, date: string) => `${score} / 100 for speed on a phone, measured ${date}`,
+	// The case study.
+	caseStudy: {
+		heading: 'How it measures',
+		body: (date: string) =>
+			`Google's Lighthouse test, on a pretend mid-range phone and on a computer. Measured on ${date}, the last time the site changed; it's measured again whenever it does.`,
+		phone: 'Phone',
+		computer: 'Computer',
+		shows: 'Shows something in',
+		seconds: (milliseconds: number) => `${(milliseconds / 1000).toFixed(1)} s`
+	},
+	// Services, under "Quick on a phone": the claim, with our own number.
+	services: (time: string, when: string) =>
+		`This site is built the same way: on a phone it shows something in ${time}, as Google measured it ${when}.`
 };

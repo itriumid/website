@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { measured, shows, toolScore } from '#lib/scores.js';
 	import type { Picture } from '@sveltejs/enhanced-img';
 	import { resolve } from '$app/paths';
 	import Arrow from '#lib/Arrow.svelte';
@@ -18,7 +19,7 @@
 	import splitBillLight from '#lib/screenshots/split-bill-light.webp?w=400;800;1200;1440&enhanced';
 	import tallOrder from '#lib/screenshots/tall-order-village.webp?w=640;1280&enhanced';
 	import { sectionHeading } from '#lib/styles.js';
-	import { DOWNLOADS, FREE_PROMISE, FREE_STUFF } from '#lib/content.js';
+	import { DOWNLOADS, FREE_PROMISE, FREE_STUFF, SCORES } from '#lib/content.js';
 
 	// Each item's picture, by name, with the files' own pixel sizes. `position` keeps the part of a
 	// capture that shows the thing working: the bill's split sits at the bottom of its frame, and code
@@ -38,6 +39,14 @@
 			dark: rhodoniteDark,
 			position: 'object-left-top'
 		}
+	};
+
+	const { data } = $props();
+	const now = $derived(new Date(data.now));
+	/** How soon a measured tool shows on a phone, and when Google said so. */
+	const toolLine = (name: string) => {
+		const speed = toolScore(data.scores, name);
+		return speed ? SCORES.toolDated(shows(speed), measured(speed.measuredAt, now).when) : null;
 	};
 
 	/** A card: the same for a page of this site and for an outside one. */
@@ -82,6 +91,10 @@
 							<span class="text-2xl font-bold tracking-tight">{item.name}</span>
 							<span class="mt-2 leading-relaxed text-muted">{item.summary}</span>
 							<span class="mt-2 text-sm text-muted">{item.platforms}</span>
+							{#if toolLine(item.name)}
+								<!-- Under where it runs: how soon it shows there, and when Google said so. -->
+								<span class="mt-1 text-sm text-muted tabular-nums">{toolLine(item.name)}</span>
+							{/if}
 							<span class="mt-auto flex items-center gap-2 pt-5 font-semibold text-accent-text">
 								{item.label}
 								<Arrow class="transition-transform motion-safe:group-hover:translate-x-1" />

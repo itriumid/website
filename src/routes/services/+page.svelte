@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { measured, shows } from '#lib/scores.js';
 	import { resolve } from '$app/paths';
 	import ClosingPanel from '#lib/ClosingPanel.svelte';
 	import PageHero from '#lib/PageHero.svelte';
@@ -10,12 +11,20 @@
 		CONTACT_HINT,
 		EMAIL,
 		PRICING,
+		SCORES,
 		THREADS_URL
 	} from '#lib/content.js';
 
 	// The price columns' width, shared by the column heads and every row so the prices line up.
 	const row = 'grid grid-cols-2 gap-x-8 gap-y-2 md:grid-cols-[1fr_11rem_11rem] md:gap-y-3';
 	const { columns } = PRICING;
+
+	const { data } = $props();
+	// itrium.id's own phone measurement, under the claim that our sites are quick on a phone.
+	const site = $derived(data.scores?.itrium?.mobile);
+	const proof = $derived(
+		site ? SCORES.services(shows(site), measured(site.measuredAt, new Date(data.now)).when) : ''
+	);
 </script>
 
 <Seo title={PRICING.title} description={PRICING.description} path="/services" />
@@ -127,6 +136,11 @@
 				<li>
 					<h3 class="font-semibold">{feature.title}</h3>
 					<p class="mt-2 leading-relaxed text-muted">{feature.body}</p>
+					{#if 'proof' in feature && site}
+						<p class="mt-2 text-sm leading-relaxed text-muted tabular-nums">
+							{proof}
+						</p>
+					{/if}
 				</li>
 			{/each}
 		</ul>

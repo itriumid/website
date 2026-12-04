@@ -13,6 +13,8 @@
 		THREADS_URL,
 		WORK
 	} from '#lib/content.js';
+
+	const { data } = $props();
 </script>
 
 <Seo title={WORK.title} description={WORK.description} path="/work" />
@@ -21,7 +23,7 @@
 
 <!-- One card per client, each as wide as the page, so a single entry looks deliberate. -->
 <section class="mx-auto max-w-5xl px-5 py-20 sm:px-8" aria-label={WORK.heading}>
-	<WorkCard level="h2" />
+	<WorkCard level="h2" speed={data.scores?.lintech?.mobile} />
 	<p class="mt-12">
 		<a
 			href={resolve('/services')}
