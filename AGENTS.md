@@ -77,16 +77,38 @@ conventions above.
 
 ## This repository
 
-The itrium.id website: prerendered pages (home, `/free-stuff`, a page per free application or game, and `/work` with a page per client), SvelteKit with TypeScript and Tailwind CSS v4, on
+The itrium.id website: pages (home, `/services`, `/free-stuff`, a page per free application or game, `/work` with a page per client, and the site checker at `/check`), SvelteKit with TypeScript and Tailwind CSS v4, on
 Cloudflare Workers through `@sveltejs/adapter-cloudflare`. Cloudflare's Workers Builds deploys
 `main`, so **anything merged ships.**
 
+- **Most pages are prerendered; a few are rendered by the Worker.** The pages that show PageSpeed
+  scores (home, `/services`, `/free-stuff`, `/work`, `/work/lintech-shipping`) set
+  `prerender = false` and read the scores from KV (`SCORES`, `src/lib/server/scores.ts`) on each
+  visit. `src/hooks.server.ts` gives those responses the headers `_headers` gives static files, so
+  the policy and no-transform hold for them too (`src/lib/server/headers.test.ts`). Every score
+  says when Google measured it.
+- **`pagespeed/` is its own Worker,** `itrium-backend-pagespeed`, with no address of its own: the
+  site reaches it through a service binding (`PAGESPEED`). A daily cron measures our sites (itrium.id,
+  Flint, Amber) and writes the scores to KV; a client's site (Lintech) is measured again only when
+  its live `build.txt` commit changes. Visitors' checks from `/check` go through it too, behind
+  daily limits, because the free tier is shared by every Itrium Worker: don't raise the limits or
+  store more without asking the owner. A result is kept only when the visitor makes a link (30
+  days, no address stored). The rules live in `pagespeed/rules.ts`, `work.ts` and `links.ts`,
+  tested in Node; `pnpm check` type-checks it against `wrangler types`. Its own Workers Builds
+  project deploys it, watching `pagespeed/*`; its secrets are listed in `pagespeed/wrangler.jsonc`.
+- **The site checker works without JavaScript.** `/check/result` streams one HTML page: the
+  prerendered `/check/wait` shell, then status lines and the result, swapped by CSS alone. Its
+  forms post to the site itself, which is why `_headers` has `form-action 'self'` and
+  `Referrer-Policy: same-origin` (under `no-referrer` browsers send `Origin: null`, which
+  SvelteKit refuses). `vite preview` buffers the stream; Cloudflare doesn't, because of
+  no-transform. Built with `--mode development`, the checker and the scores use pretend data
+  (`src/lib/server/check-pretend.ts`).
 - **The copy is public, in Itrium's voice.** The text lives in `src/lib/content.ts`; only short labels sit in the
   markup. Read
   `.handbook/itrium/brand.md` first, and show any wording change to the user
   before committing it.
 - **No JavaScript reaches visitors.** `src/routes/+layout.ts` sets `csr = false`, and the
-  Content-Security-Policy in `_headers` allows no scripts. Don't add client-side code, analytics,
+  Content-Security-Policy in `_headers` allows no scripts, including on the pages the Worker renders. Don't add client-side code, analytics,
   or anything loaded from another domain (fonts, images, embeds): the site's claim that it has no
   cookies, analytics or trackers has to stay true.
 - **Cloudflare must not add its analytics.** `_headers` sends `Cache-Control: … no-transform` on every page, which makes Cloudflare leave pages unchanged. Without it, Cloudflare's Web Analytics (enabled by default for sites it proxies) injects a script the policy then blocks, and "no analytics" would rest on the policy alone. `src/headers.test.ts` guards it.
