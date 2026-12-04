@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import ClosingPanel from '#lib/ClosingPanel.svelte';
 	import PageHero from '#lib/PageHero.svelte';
 	import Seo from '#lib/Seo.svelte';
 	import WorkCard from '#lib/WorkCard.svelte';
-	import { buttonStack, primaryButton, secondaryButton, sectionHeading } from '#lib/styles.js';
+	import { buttonStack, primaryButton, secondaryButton } from '#lib/styles.js';
 	import {
 		CONTACT_BODY,
 		CONTACT_HEADING,
@@ -21,25 +22,14 @@
 <!-- One card per client, each as wide as the page, so a single entry looks deliberate. -->
 <section class="mx-auto max-w-5xl px-5 py-20 sm:px-8" aria-label={WORK.heading}>
 	<WorkCard level="h2" />
-</section>
-
-<section class="border-t border-border">
-	<div class="mx-auto max-w-5xl px-5 py-20 sm:px-8">
-		<h2 class={sectionHeading}>
-			{WORK.process.heading}
-		</h2>
-		<ol class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-			{#each WORK.process.steps as step, index (step.title)}
-				<li>
-					<p class="text-3xl font-bold text-accent-text tabular-nums" aria-hidden="true">
-						{String(index + 1).padStart(2, '0')}
-					</p>
-					<h3 class="mt-3 font-semibold">{step.title}</h3>
-					<p class="mt-2 leading-relaxed text-muted">{step.body}</p>
-				</li>
-			{/each}
-		</ol>
-	</div>
+	<p class="mt-12">
+		<a
+			href={resolve('/services')}
+			class="inline-flex min-h-11 items-center font-semibold underline decoration-accent-edge decoration-2 underline-offset-4 hover:text-accent-text"
+		>
+			{WORK.services}
+		</a>
+	</p>
 </section>
 
 <ClosingPanel>

@@ -29,7 +29,7 @@ const SEE_FREE_STUFF = 'See everything we make for free';
 // Under the note, one row per thing we do, each leading to what comes next: a conversation, our
 // work, the free stuff, or the game. Each row's picture is set in the markup.
 type IndexRow = { id: string; title: string; note: string } & (
-	{ page: '/work' | '/tall-order' } | { hash: `#${string}` }
+	{ page: '/services' | '/tall-order' } | { hash: `#${string}` }
 );
 
 export const INDEX: IndexRow[] = [
@@ -43,7 +43,7 @@ export const INDEX: IndexRow[] = [
 		id: 'projects',
 		title: 'Websites and applications',
 		note: "Built to order. Before we start, we agree on the price and on what it will and won't do.",
-		page: '/work'
+		page: '/services'
 	},
 	{
 		id: 'free',
@@ -725,33 +725,12 @@ export const TALL_ORDER_TERMS = {
 export const WORK = {
 	label: 'Our work',
 	more: 'Read the case study',
+	services: 'See what we build and what it costs',
 	title: 'Our work: websites and applications built by Itrium',
-	description:
-		'Websites and applications we have built for clients, shown with their permission, and how a project with us goes.',
+	description: 'Websites and applications we have built for clients, shown with their permission.',
 	heading: 'Our work',
 	introduction:
-		'What we have built for clients, shown with their permission. Each has its own page: what they needed, and what we made.',
-	process: {
-		heading: 'How a project goes',
-		steps: [
-			{
-				title: 'A first conversation',
-				body: "Free. Tell us what you need, and we'll tell you honestly whether we're the right people for it."
-			},
-			{
-				title: 'A written estimate',
-				body: "What it will cost, how long it will take, and what it won't do, in writing, before any work starts."
-			},
-			{
-				title: 'Building it',
-				body: "You follow the work on a private preview as it grows, and we change course with you when something isn't right."
-			},
-			{
-				title: 'Handing it over',
-				body: 'It runs on accounts you own, and you get what you need to keep it up to date yourself, or we can keep looking after it for you.'
-			}
-		]
-	}
+		'What we have built for clients, shown with their permission. Each has its own page: what they needed, and what we made.'
 };
 
 export const LINTECH = {
@@ -838,6 +817,186 @@ export const LINTECH = {
 	closing: {
 		heading: 'Need a website like this?',
 		body: "Tell us about your business and what the site should do. The first conversation is free, and before we start, we tell you what it will cost and what it won't do."
+	}
+};
+
+// The services page, at /services: what we build, how a project goes, and what it costs. Every price is a starting price and an estimate: the page says so
+// at the top, and each project still gets its own written estimate. Rupiah for clients in
+// Indonesia, US dollars for everyone else. Prices cover our work only; what's paid to others
+// (domain, email, Shopify) is listed under `separately`.
+// `per` follows a price that recurs.
+type Price = { idr: string; usd: string; per?: string } | { ask: string };
+
+export const PRICING = {
+	label: 'Services',
+	title: 'Services: what Itrium builds, and what it costs',
+	description:
+		'Websites, online shops and applications built by Itrium: how a project goes, starting prices in rupiah and US dollars, and what every site we build comes with.',
+	heading: 'Services',
+	tagline: 'What we build, and what it costs.',
+	introduction:
+		'Estimates, to give you an idea before we talk. Every project gets its own written estimate after a free first conversation, and can cost less or more than this.',
+	process: {
+		heading: 'How a project goes',
+		steps: [
+			{
+				title: 'A first conversation',
+				body: "Free. Tell us what you need, and we'll tell you honestly whether we're the right people for it."
+			},
+			{
+				title: 'A written estimate',
+				body: "What it will cost, how long it will take, and what it won't do, in writing, before any work starts."
+			},
+			{
+				title: 'Building it',
+				body: "You follow the work on a private preview as it grows, and we change course with you when something isn't right."
+			},
+			{
+				title: 'Handing it over',
+				body: 'It runs on accounts you own, and you get what you need to keep it up to date yourself, or we can keep looking after it for you.'
+			}
+		]
+	},
+	currencies: 'In rupiah for clients in Indonesia, in US dollars for everyone else.',
+	from: 'from',
+	columns: { name: 'What we build', idr: 'In Indonesia', usd: 'Outside Indonesia' },
+	groups: [
+		{
+			heading: 'Build',
+			items: [
+				{
+					name: 'One page',
+					body: 'Who you are, what you do, and a button to reach you.',
+					price: { idr: 'Rp 1,500,000', usd: 'US$250' }
+				},
+				{
+					name: 'Company website',
+					body: 'Up to eight pages, in light and dark, quick on a phone.',
+					price: { idr: 'Rp 3,500,000', usd: 'US$500' }
+				},
+				{
+					name: 'A website your team updates',
+					body: 'Your team writes articles in an online editor, and the site publishes them by itself.',
+					price: { idr: 'Rp 7,500,000', usd: 'US$1,000' }
+				},
+				{
+					name: 'An online shop on Shopify',
+					body: "Products, payments and orders, ready quickly. It runs on Shopify, with Shopify's own scripts and cookies, and its monthly fee is paid to Shopify.",
+					price: { idr: 'Rp 5,000,000', usd: 'US$750' }
+				},
+				{
+					name: 'A new version of your old website',
+					body: 'We keep what works, like your words and photos, and rebuild the rest so it reads well on a phone and opens fast.',
+					price: { idr: 'Rp 3,000,000', usd: 'US$450' }
+				},
+				{
+					name: 'Fixing or updating a website you have',
+					body: "We look at it first, then tell you what it takes, and whether we're the right people for it.",
+					price: { ask: 'After we see it' }
+				},
+				{
+					name: 'A shop or application built to order',
+					body: 'No platform fee, and it does exactly what you need. It costs more to build, so we estimate it after we talk.',
+					price: { ask: 'After a conversation' }
+				}
+			]
+		},
+		{
+			heading: 'Smaller jobs, on their own or with a project',
+			items: [
+				{
+					name: 'A second language',
+					body: 'Every page of a site in both, new or existing, and search engines told which is which.',
+					price: { idr: 'Rp 1,000,000', usd: 'US$150' }
+				},
+				{
+					name: 'Setting up business email',
+					body: 'Addresses at a domain you already own, or a new one we register for you, working on your phone and computer. This is a one-time fee for setting it up: the email service itself is paid to its provider, usually every month or year.',
+					price: { idr: 'Rp 500,000', usd: 'US$75' }
+				},
+				{
+					name: 'A short video',
+					body: 'Up to about 30 seconds for Instagram, Threads or your site, showing how something works, with captions, like the ones we make for our own tools. More animation costs more.',
+					price: { idr: 'Rp 500,000', usd: 'US$75' }
+				}
+			]
+		},
+		{
+			heading: 'Keep it running',
+			items: [
+				{
+					name: 'Looking after it',
+					body: 'Small changes each month, updates, and someone who answers when something needs fixing.',
+					price: { idr: 'Rp 400,000', usd: 'US$50', per: 'a month' }
+				}
+			]
+		}
+	] satisfies { heading: string; items: { name: string; body: string; price: Price }[] }[],
+	onward: 'Found yours? Tell us about your project on Threads',
+	changes:
+		'Every project includes two rounds of changes. After that, changes come with looking after it, or are estimated one by one.',
+	// How we host a company website: a selling point, not something we sell, so it's kept out of the
+	// price list. It shows we look for what saves the client money without costing the site quality.
+	hosting: {
+		heading: 'Hosting with no monthly bill',
+		body: "We look for ways to keep what a site costs you to run as low as it can go, without making it slower or worse. For a company website, that's Cloudflare's free plan: enough for most of them, and fast everywhere, because Cloudflare serves each page from near the visitor. Setting it up is part of the job, not an extra.",
+		handover:
+			'The account is in your name from the start. If we look after the site, we keep it running for you. If we don’t, we hand the account over to you, with what you need to keep it going yourself.',
+		note: "If a site ever needs more, Cloudflare's paid plan starts at US$5 a month, paid to Cloudflare."
+	},
+	// What every site comes with, explained by what it does for the client, not by its name.
+	every: {
+		heading: 'In every site we build',
+		note: "A Shopify shop is the exception to the first three: it runs on Shopify's own system, with its scripts and cookies.",
+		items: [
+			{
+				title: 'Readable by everyone',
+				body: 'Built to level AA of the Web Content Accessibility Guidelines, the international standard many countries’ laws point to. In practice: text clear enough for older customers, every button usable without a mouse, pages a screen reader can read aloud, and nothing that relies on color alone.'
+			},
+			{
+				title: 'Private by default',
+				body: "No trackers, no advertisements and nothing loaded from other companies, unless you ask for it. Your customers aren't followed around, and the site has no cookie banner to click away."
+			},
+			{
+				title: 'Quick on a phone',
+				body: 'Pages are built ahead of time, and heavy parts like video wait until the rest has loaded, so the site opens fast on a cheap phone and a slow connection.'
+			},
+			{
+				title: 'Yours to keep',
+				body: 'It runs on accounts in your name, and you get what you need to change it yourself. Nothing is held hostage.'
+			},
+			{
+				title: 'Checked before you see it',
+				body: 'We test every page on phones and computers, in light and dark, and with a keyboard, before we hand it over.'
+			},
+			{
+				title: 'Plain words',
+				body: 'We help you say what you do in words your customers use, and tell you honestly when something isn’t worth paying for.'
+			}
+		]
+	},
+	more: {
+		heading: 'What makes it cost more',
+		items: [
+			'More pages, or pages that each need their own design',
+			'Writing the words, or choosing and preparing the photos',
+			'Selling online, taking bookings, or anything people sign in to',
+			'Connecting to other systems, like a payment provider or your stock list'
+		]
+	},
+	separately: {
+		heading: 'Paid separately, to others',
+		items: [
+			'Your domain name, each year, to the registrar',
+			'The email service, to its provider, after we set it up',
+			"Shopify's monthly fee, for a Shopify shop",
+			'Paid hosting, photos or fonts, if a project ever needs them'
+		]
+	},
+	check: {
+		heading: 'Not sure what your current site needs?',
+		body: 'Check it for free. Type its address, and Google measures it on a phone and a computer: you see in plain words how long people wait, how much of their data it uses, and which other companies see the visit.',
+		action: 'Check a site'
 	}
 };
 

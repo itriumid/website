@@ -42,15 +42,15 @@
 	</a>
 	<nav aria-label="Main">
 		<ul class="flex items-center gap-5 text-sm font-medium whitespace-nowrap text-muted sm:gap-7">
+			<!-- Hidden on phones with "Our work": only two items fit beside the logo there. -->
 			<li class="hidden sm:block">
 				<a
-					href="{home}#services"
+					href={resolve('/services')}
 					class="-my-1 inline-flex min-h-11 items-center transition-colors hover:text-text"
 				>
-					What we do
+					Services
 				</a>
 			</li>
-			<!-- Hidden on phones with "What we do": four items don't fit beside the logo there. -->
 			<li class="hidden sm:block">
 				<a
 					href={resolve('/work')}
