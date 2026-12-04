@@ -124,8 +124,9 @@ export class Measurer extends DurableObject<Env> {
 export class Link extends DurableObject<Env> {
 	async keep(json: string): Promise<number> {
 		const expires = Date.now() + LINK_LIFETIME;
-		await this.ctx.storage.put({ json, expires });
+		// The deletion is set first, so a result is never kept without it.
 		await this.ctx.storage.setAlarm(expires);
+		await this.ctx.storage.put({ json, expires });
 		return expires;
 	}
 
@@ -207,17 +208,20 @@ async function check(request: Request, env: Env, context: ExecutionContext): Pro
 					await sleep(Math.min(turn.start - Date.now(), 2 * SPACING));
 				}
 				await say({ state: 'measuring', url: found.url });
-				// The first call for each strategy has its turn already; a retry waits for another.
+				// The first call for each strategy has its turn already, the second one `SPACING` after
+				// the first, as the Gate reserved them; a retry waits for a turn of its own.
 				const called = new Set<Strategy>();
 				const reserved = world(env, null);
 				const retrying = world(env, 'retry');
 				const result = await visitorCheck(
 					{
 						...reserved,
-						measure: (url, strategy, sameSite) => {
-							const retry = called.has(strategy);
+						measure: async (url, strategy, sameSite) => {
+							if (called.has(strategy)) return retrying.measure(url, strategy, sameSite);
+							const slot = called.size;
 							called.add(strategy);
-							return (retry ? retrying : reserved).measure(url, strategy, sameSite);
+							await sleep(turn.start + slot * SPACING - Date.now());
+							return reserved.measure(url, strategy, sameSite);
 						}
 					},
 					found.url
