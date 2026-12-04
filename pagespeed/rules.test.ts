@@ -253,6 +253,9 @@ describe('address', () => {
 	it('makes a bare name whole', () => {
 		expect(address(' lintechshipping.co.id ')).toEqual({ url: 'https://lintechshipping.co.id/' });
 		expect(address('http://shop.co.id/about#team')).toEqual({ url: 'http://shop.co.id/about' });
+		expect(address('shop.co.id/order?email=a@b.id&token=x')).toEqual({
+			url: 'https://shop.co.id/order'
+		});
 	});
 
 	it.each([

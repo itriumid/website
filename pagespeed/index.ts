@@ -55,6 +55,8 @@ export class Gate extends DurableObject<Env> {
 		await this.today();
 		const visitor =
 			typeof who === 'object' ? await code(who.visitor, (await storage.get<string>('salt'))!) : '';
+		// Hashing let other requests in; if the day turned meanwhile, the code is yesterday's.
+		if ((await storage.get<string>('date')) !== today(Date.now())) return this.enter(calls, who);
 		const now = Date.now();
 		const turn = reserve((await storage.get<number>('next')) ?? 0, now, calls);
 		if (who === 'daily') {
@@ -81,6 +83,7 @@ export class Gate extends DurableObject<Env> {
 		await this.today();
 		// The code first, so nothing but storage is awaited between reading the counts and writing.
 		const key = `link-${await code(visitor, (await storage.get<string>('salt'))!)}`;
+		if ((await storage.get<string>('date')) !== today(Date.now())) return this.enterLink(visitor);
 		const total = (await storage.get<number>('links')) ?? 0;
 		const mine = (await storage.get<number>(key)) ?? 0;
 		if (total >= LINKS_PER_DAY || mine >= LINKS_PER_VISITOR) return false;
@@ -95,8 +98,9 @@ export class Gate extends DurableObject<Env> {
 		if ((await storage.get<string>('date')) === today(now)) return;
 		const next = await storage.get<number>('next');
 		await storage.deleteAll();
-		await storage.put({ date: today(now), salt: crypto.randomUUID(), total: 0, next: next ?? 0 });
+		// The midnight clean-up is set before the day is recorded, so a day is never without it.
 		await storage.setAlarm(midnight(now));
+		await storage.put({ date: today(now), salt: crypto.randomUUID(), total: 0, next: next ?? 0 });
 	}
 
 	async alarm() {

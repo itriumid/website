@@ -346,7 +346,9 @@ export function address(typed: string): { url: string } | { reason: string } {
 	if (/(^|\.)(localhost|local|internal|home|lan|test|example|invalid)$/.test(name)) {
 		return { reason: 'not a public name' };
 	}
+	// A query can carry a name or a token; it's never sent to Google, and so never kept in a link.
 	url.hash = '';
+	url.search = '';
 	return { url: url.href };
 }
 
