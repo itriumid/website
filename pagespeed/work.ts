@@ -222,7 +222,7 @@ export async function report(
 			`${site.name}'s scores are being measured again`,
 			outcome.result === 'unchanged'
 				? `PageSpeed could read ${site.name}'s build again today. It hasn't changed, so itrium.id still shows the scores measured ${measuredAt(kept)}.`
-				: `PageSpeed measured ${site.url} again today, and itrium.id shows the new scores.`
+				: `PageSpeed measured ${site.url} again today, and itrium.id shows the new scores within a minute.`
 		);
 		if (!sent) {
 			keepFailures = failures;

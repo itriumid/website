@@ -56,7 +56,7 @@ export class Gate extends DurableObject<Env> {
 		const salt = (await storage.get<string>('salt'))!;
 		const visitor = typeof who === 'object' ? await code(who.visitor, salt) : '';
 		// Hashing let other requests in; if a new day began meanwhile, the code is yesterday's.
-		if ((await storage.get<string>('salt')) !== salt) return this.enter(calls, who);
+		if (!(await this.sameDay(salt))) return this.enter(calls, who);
 		const now = Date.now();
 		const turn = reserve((await storage.get<number>('next')) ?? 0, now, calls);
 		if (who === 'daily') {
@@ -84,12 +84,21 @@ export class Gate extends DurableObject<Env> {
 		// The code first, so nothing but storage is awaited between reading the counts and writing.
 		const salt = (await storage.get<string>('salt'))!;
 		const key = `link-${await code(visitor, salt)}`;
-		if ((await storage.get<string>('salt')) !== salt) return this.enterLink(visitor);
+		if (!(await this.sameDay(salt))) return this.enterLink(visitor);
 		const total = (await storage.get<number>('links')) ?? 0;
 		const mine = (await storage.get<number>(key)) ?? 0;
 		if (total >= LINKS_PER_DAY || mine >= LINKS_PER_VISITOR) return false;
 		await storage.put({ links: total + 1, [key]: mine + 1 });
 		return true;
+	}
+
+	/** Whether the day a code was made for, by its salt, is still the day stored and the clock's. */
+	private async sameDay(salt: string) {
+		const storage = this.ctx.storage;
+		return (
+			(await storage.get<string>('salt')) === salt &&
+			(await storage.get<string>('date')) === today(Date.now())
+		);
 	}
 
 	/** Starts the day's counts afresh when the day has changed in Jakarta. */
