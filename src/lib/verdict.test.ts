@@ -58,6 +58,12 @@ describe('ours', () => {
 		expect(line).toMatch(/^For comparison, itrium\.id today: .*no other companies, 100 \/ 100\.$/);
 		expect(ours(undefined, new Date())).toBeNull();
 	});
+
+	it('goes by the date in Jakarta, so a score from before midnight is not today', () => {
+		const late = { ...clean, measuredAt: '2026-12-03T16:00:00Z' }; // 23:00 in Jakarta
+		expect(ours(late, new Date('2026-12-03T16:30:00Z'))).toMatch(/itrium\.id today:/);
+		expect(ours(late, new Date('2026-12-03T18:00:00Z'))).toMatch(/itrium\.id on 3 December:/);
+	});
 });
 
 describe('when and day', () => {

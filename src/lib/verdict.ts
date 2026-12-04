@@ -2,6 +2,7 @@
 // comparison with itrium.id. Rules here, wording in content.ts, layout in CheckResult.svelte.
 
 import { CHECK } from './content.js';
+import { dayAndMonth } from './scores.js';
 import type { Summary } from '../../pagespeed/rules.js';
 
 /** Google's own line between a good and a slow first paint, in milliseconds. */
@@ -83,9 +84,11 @@ export function receipt(summary: Summary) {
 /** itrium.id's own bill, as one line, from the scores measured each day. */
 export function ours(summary: Summary | undefined, now: Date) {
 	if (!summary) return null;
-	const measured = new Date(summary.measuredAt);
-	const hours = (now.getTime() - measured.getTime()) / 3600_000;
-	const when = hours < 24 ? 'today' : `on ${measured.toISOString().slice(0, 10)}`;
+	// Today by the calendar in Jakarta, not the last 24 hours.
+	const date = (time: Date | string) =>
+		new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date(time));
+	const when =
+		date(summary.measuredAt) === date(now) ? 'today' : `on ${dayAndMonth(summary.measuredAt)}`;
 	const others =
 		summary.others === null
 			? CHECK.receipt.unknown.toLowerCase()
