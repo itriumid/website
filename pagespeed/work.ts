@@ -42,6 +42,12 @@ export type World = {
 
 /** How long to wait before measuring again after a measurement that couldn't be trusted. */
 export const PAUSE = 30_000;
+/**
+ * How long the daily run may keep starting measurements. A Cron Trigger stops after 15 minutes;
+ * past this, a measurement already started can still wait its turn (`LONGEST`) and time out
+ * (`TIMEOUT`), and every outcome and the board are still written in time.
+ */
+export const BUDGET = 10 * 60_000;
 
 /** Where a site's scores and its run of failures are kept. */
 export const scoresKey = (id: string) => `scores:${id}`;
@@ -65,6 +71,8 @@ export async function measure(
 	try {
 		const response = await fetch(request(url, strategy, key));
 		if (response.status === 429) return 'Google is limiting calls';
+		// An error's body never gets a say in the scores, however it's shaped.
+		if (!response.ok) return `Google answered ${response.status}`;
 		const answer = (await response
 			.json()
 			.catch(() => ({ error: { code: response.status } }))) as Answer;
@@ -83,12 +91,18 @@ export async function measureSite(
 	world: World,
 	url: string,
 	strategy: Strategy,
-	previous: Summary | undefined
+	previous: Summary | undefined,
+	ends = Infinity
 ): Promise<{ keep: Summary | null; reasons: string[] }> {
 	const runs: Summary[] = [];
 	const reasons: string[] = [];
 	for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
-		if (attempt > 1) await world.wait(PAUSE);
+		const pause = attempt > 1 ? PAUSE : 0;
+		if (world.now().getTime() + pause >= ends) {
+			reasons.push('the day’s run was out of time');
+			return { keep: choose(runs, previous, ATTEMPTS).keep, reasons };
+		}
+		if (pause) await world.wait(pause);
 		const result = await world.measure(url, strategy, true);
 		if (typeof result === 'string') reasons.push(result);
 		else runs.push(result);
@@ -111,7 +125,11 @@ export type Outcome = {
  * measured couldn't be, or a client's build file couldn't be read: the last trusted scores stay
  * either way, and after `TELL_AFTER` such days the owner is told.
  */
-export async function daily(world: World, site: Site): Promise<Outcome> {
+export async function daily(
+	world: World,
+	site: Site,
+	ends = Infinity
+): Promise<Outcome & { kept: Kept | undefined }> {
 	const stored = await world.store.get(scoresKey(site.id));
 	const kept: Kept | undefined = stored ? JSON.parse(stored) : undefined;
 	const reasons: string[] = [];
@@ -123,6 +141,7 @@ export async function daily(world: World, site: Site): Promise<Outcome> {
 	}
 
 	let result: Outcome['result'];
+	let record = kept;
 	if (reasons.length) {
 		result = 'failed';
 	} else if (site.kind === 'client' && kept && kept.commit === live) {
@@ -131,16 +150,23 @@ export async function daily(world: World, site: Site): Promise<Outcome> {
 		const next: Partial<Kept> = { ...kept, ...(live ? { commit: live } : {}) };
 		let complete = true;
 		for (const strategy of STRATEGIES) {
-			const { keep, reasons: why } = await measureSite(world, site.url, strategy, kept?.[strategy]);
+			const { keep, reasons: why } = await measureSite(
+				world,
+				site.url,
+				strategy,
+				kept?.[strategy],
+				ends
+			);
 			reasons.push(...why.map((reason) => `${strategy}: ${reason}`));
 			if (keep) next[strategy] = keep;
 			else complete = false;
 		}
-		// A client's commit is recorded only once both are measured, so a half-measured change is
-		// measured again tomorrow.
-		if (!complete && live) next.commit = kept?.commit;
-		if (next.mobile && next.desktop) {
-			await world.store.put(scoresKey(site.id), JSON.stringify(next));
+		// Our own sites keep whichever strategy was measured, each dated. A client's scores change
+		// only when both are measured for the new commit, so its record never mixes two builds, and
+		// a half-measured change is measured again tomorrow.
+		if (next.mobile && next.desktop && (complete || site.kind !== 'client')) {
+			record = next as Kept;
+			await world.store.put(scoresKey(site.id), JSON.stringify(record));
 		}
 		result = complete ? 'measured' : 'failed';
 	}
@@ -149,52 +175,78 @@ export async function daily(world: World, site: Site): Promise<Outcome> {
 	const failures: Failures | undefined = failuresStored ? JSON.parse(failuresStored) : undefined;
 	const now = world.now().toISOString();
 	const { failures: after, tell } = tally(failures, result !== 'failed', now);
-	if (after) await world.store.put(failuresKey(site.id), JSON.stringify(after));
-	else if (failures) await world.store.delete(failuresKey(site.id));
+	// The record changes only after the email is sent, so one that fails is sent again tomorrow.
+	let keepFailures = after;
 	if (tell === 'failing') {
-		await world.tell(
-			`${site.name}'s scores haven't been measured since ${after!.since.slice(0, 10)}`,
-			[
-				`PageSpeed couldn't measure ${site.url} for ${after!.count} days in a row.`,
-				`itrium.id still shows the last scores it trusted, measured ${measuredAt(kept)}.`,
-				'',
-				'What went wrong today:',
-				...reasons.map((reason) => `- ${reason}`),
-				'',
-				"You'll get one more email when it measures again."
-			].join('\n')
-		);
+		const sent = await world
+			.tell(
+				`${site.name}'s scores haven't been measured since ${after!.since.slice(0, 10)}`,
+				[
+					`PageSpeed couldn't measure ${site.url} for ${after!.count} days in a row.`,
+					`itrium.id still shows the last scores it trusted, measured ${measuredAt(kept)}.`,
+					'',
+					'What went wrong today:',
+					...reasons.map((reason) => `- ${reason}`),
+					'',
+					"You'll get one more email when it measures again."
+				].join('\n')
+			)
+			.then(
+				() => true,
+				() => false
+			);
+		if (!sent) {
+			keepFailures = { ...after!, told: false };
+			reasons.push('the email to the owner could not be sent');
+		}
 	} else if (tell === 'recovered') {
-		await world.tell(
-			`${site.name}'s scores are being measured again`,
-			`PageSpeed measured ${site.url} again today, and itrium.id shows the new scores.`
-		);
+		const sent = await world
+			.tell(
+				`${site.name}'s scores are being measured again`,
+				`PageSpeed measured ${site.url} again today, and itrium.id shows the new scores.`
+			)
+			.then(
+				() => true,
+				() => false
+			);
+		if (!sent) {
+			keepFailures = failures;
+			reasons.push('the email to the owner could not be sent');
+		}
 	}
-	return { id: site.id, result, reasons };
+	if (keepFailures) await world.store.put(failuresKey(site.id), JSON.stringify(keepFailures));
+	else if (failures) await world.store.delete(failuresKey(site.id));
+	return { id: site.id, result, reasons, kept: record };
 }
 
-/** Every site's daily turn, one after another, so one site's trouble can't stop the others. */
+/**
+ * Every site's daily turn, one after another, so one site's trouble can't stop the others, and
+ * within `BUDGET`, so a slow day still records every site's outcome and writes the board. The
+ * board is built from the records the turns kept, not read back from KV, which may not show a
+ * write at once.
+ */
 export async function everyDay(world: World, sites: readonly Site[] = SITES): Promise<Outcome[]> {
+	const ends = world.now().getTime() + BUDGET;
 	const outcomes: Outcome[] = [];
+	const board: Board = {};
 	for (const site of sites) {
 		try {
-			outcomes.push(await daily(world, site));
+			const { kept, ...outcome } = await daily(world, site, ends);
+			outcomes.push(outcome);
+			if (kept) board[site.id] = kept;
 		} catch (error) {
 			outcomes.push({
 				id: site.id,
 				result: 'failed',
 				reasons: [error instanceof Error ? error.message : 'unknown']
 			});
-		}
-	}
-	const board: Board = {};
-	for (const site of sites) {
-		// One site's unreadable scores leave it off the board, not the others.
-		try {
-			const stored = await world.store.get(scoresKey(site.id));
-			if (stored) board[site.id] = JSON.parse(stored);
-		} catch {
-			continue;
+			// One site's trouble leaves it with its last stored scores, or off the board.
+			try {
+				const stored = await world.store.get(scoresKey(site.id));
+				if (stored) board[site.id] = JSON.parse(stored);
+			} catch {
+				continue;
+			}
 		}
 	}
 	await world.store.put(BOARD, JSON.stringify(board));

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { TELL_AFTER, type Kept, type Site } from './rules.js';
 import {
 	BOARD,
+	BUDGET,
 	daily,
 	everyDay,
 	failuresKey,
@@ -128,6 +129,44 @@ describe('daily', () => {
 		expect(JSON.parse(changed.data.get(scoresKey('client'))!).commit).toBe('def5678');
 	});
 
+	it('never mixes two builds of a client when only one strategy is measured', async () => {
+		const first = world([good]);
+		await daily(first.world, client);
+		const before = first.data.get(scoresKey('client'))!;
+		// The new build measures on a phone, then every computer answer fails.
+		const half = world([good, '{"error":{"code":500}}'], 'def5678 2026-12-04');
+		half.data.set(scoresKey('client'), before);
+		expect((await daily(half.world, client)).result).toBe('failed');
+		expect(half.data.get(scoresKey('client'))).toBe(before);
+	});
+
+	it('refuses an answer Google sent with an error status, whatever its body', async () => {
+		const fetch = async () => new Response(good, { status: 500 });
+		expect(await measure(fetch, 'secret', 'https://itrium.id/', 'mobile', true)).toBe(
+			'Google answered 500'
+		);
+	});
+
+	it('keeps the owner untold when the email can’t be sent, and sends it again', async () => {
+		const broken = world(['{"error":{"code":503}}']);
+		const failing = { ...broken.world, tell: async () => Promise.reject(new Error('no')) };
+		for (let day = 1; day <= TELL_AFTER; day++) await daily(failing, ours);
+		expect(JSON.parse(broken.data.get(failuresKey('itrium'))!).told).toBe(false);
+		await daily(broken.world, ours);
+		expect(broken.told).toHaveLength(1);
+		expect(JSON.parse(broken.data.get(failuresKey('itrium'))!).told).toBe(true);
+	});
+
+	it('keeps the failures when the recovery email can’t be sent, to send it again', async () => {
+		const { world: w, data, told } = world([good]);
+		data.set(failuresKey('itrium'), JSON.stringify({ since: 'x', count: 3, told: true }));
+		await daily({ ...w, tell: async () => Promise.reject(new Error('no')) }, ours);
+		expect(data.has(failuresKey('itrium'))).toBe(true);
+		await daily(w, ours);
+		expect(told).toHaveLength(1);
+		expect(data.has(failuresKey('itrium'))).toBe(false);
+	});
+
 	it('counts an unreadable build file as a failure', async () => {
 		const { world: w } = world([good], '');
 		expect((await daily(w, client)).result).toBe('failed');
@@ -141,6 +180,39 @@ describe('everyDay', () => {
 		const board = JSON.parse(data.get(BOARD)!);
 		expect(Object.keys(board)).toEqual(['itrium', 'client']);
 		expect(board.client.commit).toBe('abc1234');
+	});
+
+	it('builds the board from what it kept, not from reading KV back', async () => {
+		const { world: w, data } = world([good]);
+		// KV that hasn't caught up: a read straight after a write still finds nothing.
+		const stale: World = { ...w, store: { ...w.store, get: async () => null } };
+		await everyDay(stale, [ours]);
+		expect(Object.keys(JSON.parse(data.get(BOARD)!))).toEqual(['itrium']);
+	});
+
+	it('stops starting measurements after BUDGET, and still records every site and the board', async () => {
+		const { world: w, data } = world(['{"error":{"code":503}}']);
+		let clock = new Date('2026-12-03T20:00:00Z').getTime();
+		// Every measurement takes a minute and fails, as on a day Google times out.
+		const slow: typeof w = {
+			...w,
+			now: () => new Date(clock),
+			wait: async (milliseconds) => void (clock += milliseconds),
+			measure: async (...call) => {
+				clock += 60_000;
+				return w.measure(...call);
+			}
+		};
+		const outcomes = await everyDay(slow, [
+			ours,
+			{ ...ours, id: 'flint' },
+			{ ...ours, id: 'amber' }
+		]);
+		expect(outcomes.map(({ id }) => id)).toEqual(['itrium', 'flint', 'amber']);
+		expect(outcomes.at(-1)?.reasons.join()).toContain('out of time');
+		expect(clock - new Date('2026-12-03T20:00:00Z').getTime()).toBeLessThanOrEqual(BUDGET + 60_000);
+		expect(data.has(BOARD)).toBe(true);
+		expect(data.has(failuresKey('amber'))).toBe(true);
 	});
 
 	it('goes on to the next site when one throws', async () => {

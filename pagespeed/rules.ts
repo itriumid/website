@@ -169,7 +169,9 @@ export function summarize(answer: Answer, strategy: Strategy): Summary {
 	const score = (id: string) => Math.round(result.categories![id].score! * 100);
 	const value = (id: string) => audits[id].numericValue!;
 	const references = result.categories!.accessibility.auditRefs;
-	const problems = references
+	// A weighted check missing from the answer leaves the list unknown, rather than passed.
+	const complete = references?.every(({ id, weight }) => weight <= 0 || id in audits) ?? false;
+	const problems = (complete ? references : undefined)
 		?.filter(({ id, weight }) => {
 			// A check that doesn't apply to the page has no score; it isn't failed.
 			const score = audits[id]?.score;
@@ -354,7 +356,10 @@ function known<T>(value: number | undefined, shape: (value: number) => T): T | n
 
 function cookieCount(audit: Audit | undefined): number | null {
 	if (!audit || (audit.score === null && !audit.details)) return null;
-	return audit.details?.items?.length ?? 0;
+	const items = audit.details?.items;
+	if (items) return items.length;
+	// Passed with nothing listed means none; failed with nothing listed says nothing of how many.
+	return audit.score === 1 ? 0 : null;
 }
 
 function host(url: string): string {

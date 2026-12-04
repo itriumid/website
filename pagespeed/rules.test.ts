@@ -119,6 +119,21 @@ describe('summarize', () => {
 		expect(summary.scores.performance).toBe(27);
 	});
 
+	it('says the problems are unknown when a weighted check is missing from the answer', () => {
+		const partial = structuredClone(flint);
+		delete partial.lighthouseResult.audits['heading-order'];
+		expect(summarize(partial, 'desktop').problems).toBeNull();
+	});
+
+	it('says cookies are unknown when the check failed without listing them', () => {
+		const partial = structuredClone(tracked);
+		delete partial.lighthouseResult.audits['third-party-cookies'].details;
+		partial.lighthouseResult.audits['third-party-cookies'].score = 0;
+		expect(summarize(partial, 'mobile').cookies).toBeNull();
+		partial.lighthouseResult.audits['third-party-cookies'].score = 1;
+		expect(summarize(partial, 'mobile').cookies).toBe(0);
+	});
+
 	it('names the accessibility checks a site fails', () => {
 		const summary = summarize(flint, 'desktop');
 		expect(summary.scores.accessibility).toBe(98);
