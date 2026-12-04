@@ -1,6 +1,8 @@
 /**
- * Deploys to Cloudflare Workers. Every page is prerendered, so the Worker only serves static
- * files. https://developers.cloudflare.com/workers/wrangler/configuration/
+ * Deploys to Cloudflare Workers. Most pages are prerendered and served as static files; the pages
+ * that show PageSpeed scores are rendered by the Worker, from the scores the PageSpeed Worker
+ * (`pagespeed/`) keeps in KV, and the site checker reaches that Worker through a service binding.
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
@@ -14,7 +16,16 @@
 	"routes": [{ "pattern": "itrium.id", "custom_domain": true }],
 	// No logs of visitors' requests are kept.
 	"observability": { "enabled": false },
+	// The scores the PageSpeed Worker writes each day; the site only reads them.
+	"kv_namespaces": [{ "binding": "SCORES", "id": "fdb1aa8a86ba41a99855298c82aa3a3a" }],
+	// The PageSpeed Worker, for visitors' checks. It has no address of its own.
+	"services": [{ "binding": "PAGESPEED", "service": "itrium-backend-pagespeed" }],
 	// Cloudflare builds each pull request's branch as a Preview (`wrangler preview`), which fails
-	// without this block. Previews keep no visitor logs either.
-	"previews": { "observability": { "enabled": false } }
+	// without this block. Previews keep no visitor logs either, and don't inherit bindings: they
+	// read the same scores, and their checks count toward the same daily limits.
+	"previews": {
+		"observability": { "enabled": false },
+		"kv_namespaces": [{ "binding": "SCORES", "id": "fdb1aa8a86ba41a99855298c82aa3a3a" }],
+		"services": [{ "binding": "PAGESPEED", "service": "itrium-backend-pagespeed" }]
+	}
 }

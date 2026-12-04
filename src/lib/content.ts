@@ -840,3 +840,226 @@ export const LINTECH = {
 		body: "Tell us about your business and what the site should do. The first conversation is free, and before we start, we tell you what it will cost and what it won't do."
 	}
 };
+
+// The site checker (/check): a visitor's site measured by Google's PageSpeed Insights, shown as
+// what one visit costs its visitors. Every sentence here is shown to the owner before it ships.
+export const CHECK = {
+	title: 'Check a site: what one visit costs | Itrium',
+	description:
+		'Type any website address and see, in plain words, how long people wait for it, how much of their data it uses, and which other companies see the visit. Measured by Google, free.',
+	heading: 'Check a site',
+	tagline: 'What one visit to it costs your visitors.',
+	introduction:
+		"Type an address, and Google measures the page on a phone and on a computer. We turn its measurement into plain words: how long people wait, how much of their data it uses, which other companies see the visit, and what some people can't use.",
+	field: 'Website address',
+	placeholder: 'yourbusiness.co.id',
+	submit: 'Check',
+	again: 'Check again',
+	another: 'Check another site',
+	checked: 'Checked',
+	measured: (time: string) => `Measured by Google at ${time}`,
+	kept: 'Nothing about the check is kept unless you make a link to the result. Anyone can check up to five sites a day.',
+	wait: {
+		heading: (host: string) => `Measuring ${host}`,
+		note: 'Google is opening the page on a pretend mid-range phone and a computer. It usually takes 20 to 40 seconds.',
+		queued: (ahead: number) =>
+			ahead === 1 ? 'One check is ahead of yours.' : `${ahead} checks are ahead of yours.`,
+		measuring: 'Google is measuring it now.',
+		factsHeading: 'While you wait',
+		facts: [
+			"The first website, made at CERN in 1991, still opens today. It's a few kilobytes: smaller than the logo on most sites.",
+			'The typical web page on a phone now downloads more than 2 MB, according to the HTTP Archive.',
+			'Google measures on a pretend mid-range phone with a slow 4G connection, so a fast office connection can hide a slow site.',
+			'Pictures are usually the heaviest part of a page. A photo straight from a phone can weigh more than a whole fast website.',
+			"A tracking pixel is a picture one dot wide that you can't see. Loading it tells a company you were there.",
+			'About one in six people live with a significant disability, says the World Health Organization.',
+			"Chrome has marked pages without HTTPS as 'Not secure' since 2018.",
+			'Lighthouse, the test behind these scores, is free and open source, made by the team that builds Chrome.'
+		]
+	},
+	verdict: {
+		quick: (host: string, time: string) => `On a phone, ${host} shows something in ${time}`,
+		slow: (host: string, time: string) =>
+			`On a phone, people wait ${time} before ${host} shows them anything`,
+		watched: (count: number) =>
+			count === 1
+				? ', and one other company sees the visit.'
+				: `, and ${count} other companies see the visit.`,
+		alone: ', and no other company sees the visit.',
+		unknown: '.',
+		computer: (time: string, compared: 'quicker' | 'slower' | 'about the same') =>
+			compared === 'about the same'
+				? `On a computer it's about the same, at ${time}.`
+				: `On a computer it's ${compared}, at ${time}.`,
+		data: (size: string) => `Each visit downloads ${size} from the visitor's own data.`,
+		usable: "Google's accessibility checks found nothing some people can't use.",
+		unusable: (places: number) =>
+			places === 1
+				? 'One place on the page is hard or impossible for some people to use, such as people with weaker eyesight or a screen reader.'
+				: `${places} places on the page are hard or impossible for some people to use, such as people with weaker eyesight or a screen reader.`
+	},
+	receipt: {
+		heading: 'What one visit costs',
+		note: "Itemized from Google's measurement",
+		on: 'Measured on',
+		phone: 'Phone',
+		computer: 'Computer',
+		lines: {
+			firstPaint: 'Waiting before anything shows',
+			largestPaint: 'Waiting for the main part',
+			bytes: "Data from the visitor's plan",
+			others: 'Other companies that see the visit',
+			places: 'Places some people can’t use'
+		},
+		unknown: "Couldn't tell",
+		total: 'Speed score',
+		ours: (time: string, size: string, others: string, score: number, when: string) =>
+			`For comparison, itrium.id ${when}: ${time}, ${size}, ${others}, ${score} / 100.`,
+		noOthers: 'no other companies'
+	},
+	details: {
+		scoresHeading: 'The four scores',
+		scores: {
+			performance: {
+				name: 'Speed',
+				means: 'How soon people see the page, and how steady it is while it loads.'
+			},
+			accessibility: {
+				name: 'Accessibility',
+				means:
+					'Whether everyone can use it, including people with weaker eyesight or a screen reader.'
+			},
+			bestPractices: {
+				name: 'Best practices',
+				means: 'A secure connection, no errors in the browser, and no outdated code.'
+			},
+			seo: {
+				name: 'Search engines',
+				means: 'Whether search engines can read the page and tell what it is about.'
+			}
+		},
+		othersHeading: 'Other companies on the page',
+		othersNone: 'None. Only the site itself is loaded.',
+		othersUnknown: "Google's answer didn't say.",
+		problemsHeading: 'What some people can’t use',
+		problemsNone: "Google's checks found nothing.",
+		problemsUnknown: "Google's answer didn't say.",
+		places: (count: number) => (count === 1 ? 'one place' : `${count} places`),
+		more: (count: number) => (count === 1 ? 'Show one more' : `Show ${count} more`)
+	},
+	// Plain names for the kinds of company Google names; any other kind is shown as Google words it.
+	categories: {
+		ad: 'advertising',
+		analytics: 'analytics',
+		social: 'social media',
+		video: 'video',
+		'tag-manager': 'tag manager',
+		'customer-success': 'chat or support',
+		cdn: 'file delivery',
+		hosting: 'hosting',
+		marketing: 'marketing',
+		utility: 'tools',
+		content: 'content',
+		'consent-provider': 'cookie banner'
+	} as Record<string, string>,
+	// Plain names for the accessibility checks pages most often fail; others keep Google's name.
+	problems: {
+		'color-contrast': 'Text too faint for some people to read',
+		'image-alt': 'Pictures with no description for screen readers',
+		'link-name': 'Links a screen reader can’t name',
+		'button-name': 'Buttons a screen reader can’t name',
+		label: 'Fields with no label',
+		'heading-order': 'Headings out of order, which confuses screen readers',
+		'html-has-lang': 'No language set, so screen readers may read it in the wrong voice',
+		'document-title': 'No page title',
+		'meta-viewport': 'Zooming in is turned off',
+		'target-size': 'Buttons or links too small to tap easily',
+		'frame-title': 'Embedded frames with no title',
+		'aria-hidden-focus': 'Hidden parts that can still be reached by keyboard',
+		'select-name': 'Menus with no label',
+		'input-image-alt': 'Image buttons with no description',
+		'landmark-one-main': 'No main part marked, so screen readers can’t skip to it'
+	} as Record<string, string>,
+	actions: {
+		ask: "Ask us what it'd take",
+		link: 'Make a link to this result',
+		linkNote:
+			'The link shows this result for 30 days, then it’s deleted. Nothing about you is kept with it.',
+		print: 'To keep a copy, print this page or save it as a PDF from your browser’s menu.'
+	},
+	why: {
+		heading: 'Why we aim for 100',
+		introduction:
+			"The scores here come from Lighthouse, Google's own test of how a website is built. We don't grade ourselves: anyone can run the same test on any site, including ours. We aim for 100 because each score stands for something your customers feel, even if they never see the number.",
+		reasons: [
+			{
+				heading: 'Speed keeps customers.',
+				body: 'Many people find you on a phone, often on patchy mobile data. A slow page loses some of them before they see what you offer, and they rarely come back to try again.'
+			},
+			{
+				heading: 'Light pages cost your visitors less.',
+				body: "Every megabyte a page downloads comes out of someone's data quota. Our pages are small, so looking at yours costs them almost nothing."
+			},
+			{
+				heading: 'Google notices.',
+				body: "How fast and steady a page feels is one of the things Google weighs when ranking it. It won't beat better content, but between two similar pages it can decide which is shown first."
+			},
+			{
+				heading: 'More people can use it.',
+				body: 'Accessibility means people with weaker eyesight, color blindness, or a screen reader can use your site as easily as anyone. That includes many of your older customers. Some countries also require it by law for businesses that sell online.'
+			},
+			{
+				heading: 'Fewer surprises.',
+				body: "Best practices means no errors in the browser, a secure connection, and no outdated code waiting to break. Search engine optimization means search engines can read the page and know what it's about."
+			},
+			{
+				heading: "It's cheaper to run.",
+				body: 'A light site fits comfortably in free hosting plans, which is why yours usually costs nothing to host.'
+			},
+			{
+				heading: 'Why "close to" 100.',
+				body: "The test runs on Google's servers, and the same page can score a few points apart from one day to the next. We aim for 100 and are happy in the high 90s. We never serve the test a different page from the one your customers get. Every chat widget, tracker or ad script costs points, so we'll tell you what each would cost before adding it."
+			}
+		],
+		link: 'Why we aim for 100'
+	},
+	link: {
+		title: 'A saved site check | Itrium',
+		heading: (host: string) => `${host}, as Google measured it`,
+		kept: (made: string, ends: string) =>
+			`Measured on ${made}. This link stops working on ${ends}.`,
+		missingHeading: 'This link has expired',
+		missing:
+			'Result links last 30 days, and this one has ended or never existed. You can check the site again.'
+	},
+	messages: {
+		invalid: {
+			heading: "That doesn't look like a website address",
+			body: 'Type an address like yourbusiness.co.id. Addresses on a local network, or written as numbers, can’t be checked.'
+		},
+		visitor: {
+			heading: "You've checked five sites today",
+			body: 'That’s the daily limit, so the free checks last for everyone. You can check again tomorrow.'
+		},
+		everyone: {
+			heading: 'The checker has done all it can for today',
+			body: 'Google allows only so many checks a day, and today’s are used up. Please come back tomorrow.'
+		},
+		busy: {
+			heading: 'Lots of people are checking right now',
+			body: 'Your check would wait more than a minute. Please try again in a moment.'
+		},
+		failed: {
+			heading: (host: string) => `Google couldn't measure ${host}`,
+			body: 'The site may be down, slow to answer, or blocking Google. You can try again in a few minutes; this check still counts as one of your five today.'
+		},
+		unavailable: {
+			heading: "The checker isn't available right now",
+			body: 'Something on our side isn’t working. Please try again later.'
+		},
+		linkRefused: {
+			heading: "That link couldn't be made",
+			body: 'Each person can make ten links a day. If you haven’t, the result may have changed on the way; please check again.'
+		}
+	}
+};
