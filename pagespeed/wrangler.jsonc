@@ -1,8 +1,8 @@
 /**
  * PageSpeed scores for itrium.id: a Worker that measures our sites each day and checks visitors'
  * sites on request. It has no address of its own (no workers.dev, no route, no preview URLs):
- * only itrium.id reaches it, through a service binding, and reads the scores it keeps from the
- * same KV namespace. https://developers.cloudflare.com/workers/wrangler/configuration/
+ * only itrium.id reaches it, through a service binding, and asks it for the scores it keeps in KV
+ * (`/scores`); the site has no binding to KV of its own. https://developers.cloudflare.com/workers/wrangler/configuration/
  *
  * Secrets, put with `wrangler secret put … --config pagespeed/wrangler.jsonc`, never committed:
  * PAGESPEED_API_KEY (Google's key, PageSpeed Insights only) and OWNER_EMAIL (where a run of failed

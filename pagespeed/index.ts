@@ -5,11 +5,21 @@
 // runs in a Measurer of its own.
 
 import { DurableObject } from 'cloudflare:workers';
-import { LONGEST, SPACING, TIMEOUT, address, admit, midnight, reserve, today } from './rules';
-import type { Strategy, Summary } from './rules';
-import { everyDay, measure, visitorCheck, type World } from './work';
 import {
-	CODE,
+	CALLS_PER_DAY,
+	LONGEST,
+	SPACING,
+	TIMEOUT,
+	address,
+	admit,
+	midnight,
+	reserve,
+	today
+} from './rules';
+import type { Strategy, Summary } from './rules';
+import { BOARD, everyDay, measure, visitorCheck, type World } from './work';
+import {
+	genuine,
 	LINK_LIFETIME,
 	LINKS_PER_DAY,
 	LINKS_PER_VISITOR,
@@ -33,13 +43,19 @@ export class Gate extends DurableObject<Env> {
 	/**
 	 * A turn for `calls` calls to Google. A visitor's (`who` is their address) counts toward the
 	 * day's limits, and is refused past them or when the wait would pass `LONGEST`. A retry of a
-	 * visitor's call counts toward the day's calls but is never refused; the daily job's counts
-	 * toward nothing.
+	 * visitor's call counts toward the day's calls too, and is refused once they're used up; the
+	 * daily job's counts toward nothing.
+	 *
+	 * Between reading the counts and writing them back, only storage is awaited, which keeps other
+	 * requests out (a Durable Object's input gate): the visitor's code is worked out first, since
+	 * hashing would let another request in and act on the same counts.
 	 */
 	async enter(calls: number, who: { visitor: string } | 'retry' | 'daily'): Promise<Turn> {
-		const now = Date.now();
 		const storage = this.ctx.storage;
 		await this.today();
+		const visitor =
+			typeof who === 'object' ? await code(who.visitor, (await storage.get<string>('salt'))!) : '';
+		const now = Date.now();
 		const turn = reserve((await storage.get<number>('next')) ?? 0, now, calls);
 		if (who === 'daily') {
 			await storage.put('next', turn.next);
@@ -47,10 +63,10 @@ export class Gate extends DurableObject<Env> {
 		}
 		const total = (await storage.get<number>('total')) ?? 0;
 		if (who === 'retry') {
+			if (total + calls > CALLS_PER_DAY) return { refused: 'everyone' };
 			await storage.put({ next: turn.next, total: total + calls });
 			return { start: turn.start, ahead: turn.ahead };
 		}
-		const visitor = await code(who.visitor, (await storage.get<string>('salt'))!);
 		const mine = (await storage.get<number>(visitor)) ?? 0;
 		const allowed = admit(total, mine, calls);
 		if (allowed !== 'ok') return { refused: allowed };
@@ -63,8 +79,9 @@ export class Gate extends DurableObject<Env> {
 	async enterLink(visitor: string): Promise<boolean> {
 		const storage = this.ctx.storage;
 		await this.today();
-		const total = (await storage.get<number>('links')) ?? 0;
+		// The code first, so nothing but storage is awaited between reading the counts and writing.
 		const key = `link-${await code(visitor, (await storage.get<string>('salt'))!)}`;
+		const total = (await storage.get<number>('links')) ?? 0;
 		const mine = (await storage.get<number>(key)) ?? 0;
 		if (total >= LINKS_PER_DAY || mine >= LINKS_PER_VISITOR) return false;
 		await storage.put({ links: total + 1, [key]: mine + 1 });
@@ -141,7 +158,11 @@ function world(env: Env, who: 'retry' | 'daily' | null): World {
 	return {
 		fetch: (url) => fetch(url, { signal: AbortSignal.timeout(10_000) }),
 		measure: async (url, strategy, sameSite) => {
-			if (who) await wait(await gate(env).enter(1, who));
+			if (who) {
+				const turn = await gate(env).enter(1, who);
+				if ('refused' in turn) return 'the day’s calls to Google are used up';
+				await wait(turn);
+			}
 			return env.MEASURER.get(env.MEASURER.newUniqueId()).run(url, strategy, sameSite);
 		},
 		store: {
@@ -230,13 +251,13 @@ async function makeLink(request: Request, env: Env): Promise<Response> {
 	if (!(await verify(json, signature, env.LINK_SECRET))) return answer({ refused: 'invalid' }, 400);
 	const visitor = request.headers.get('X-Visitor') ?? 'unknown';
 	if (!(await gate(env).enterLink(visitor))) return answer({ refused: 'often' }, 429);
-	const linkCode = newCode((bytes) => crypto.getRandomValues(bytes));
+	const linkCode = await newCode((bytes) => crypto.getRandomValues(bytes), env.LINK_SECRET);
 	const expires = await env.LINK.get(env.LINK.idFromName(linkCode)).keep(json);
 	return answer({ code: linkCode, expires }, 201);
 }
 
 async function readLink(linkCode: string, env: Env): Promise<Response> {
-	if (!CODE.test(linkCode)) return answer({ missing: true }, 404);
+	if (!(await genuine(linkCode, env.LINK_SECRET))) return answer({ missing: true }, 404);
 	const kept = await env.LINK.get(env.LINK.idFromName(linkCode)).read();
 	return kept ? answer(kept, 200) : answer({ missing: true }, 404);
 }
@@ -254,6 +275,13 @@ export default {
 		if (pathname === '/links' && request.method === 'POST') return makeLink(request, env);
 		const match = /^\/links\/([^/]+)$/.exec(pathname);
 		if (match && request.method === 'GET') return readLink(match[1], env);
+		// The day's scores, for itrium.id's pages: the site reads them here rather than from KV, so
+		// nothing on the site, previews included, can write them.
+		if (pathname === '/scores' && request.method === 'GET') {
+			return new Response(await env.SCORES.get(BOARD), {
+				headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+			});
+		}
 		return new Response(null, { status: 404 });
 	},
 

@@ -83,8 +83,9 @@ Cloudflare Workers through `@sveltejs/adapter-cloudflare`. Cloudflare's Workers 
 
 - **Most pages are prerendered; a few are rendered by the Worker.** The pages that show PageSpeed
   scores (home, `/services`, `/free-stuff`, `/work`, `/work/lintech-shipping`) set
-  `prerender = false` and read the scores from KV (`SCORES`, `src/lib/server/scores.ts`) on each
-  visit. `src/hooks.server.ts` gives those responses the headers `_headers` gives static files, so
+  `prerender = false` and ask the PageSpeed Worker for the scores on each visit
+  (`src/lib/server/scores.ts`); the site has no binding to the KV namespace they're kept in, so
+  nothing on it, previews included, can change them. `src/hooks.server.ts` gives those responses the headers `_headers` gives static files, so
   the policy and no-transform hold for them too (`src/lib/server/headers.test.ts`). Every score
   says when Google measured it.
 - **`pagespeed/` is its own Worker,** `itrium-backend-pagespeed`, with no address of its own: the

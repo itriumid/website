@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CODE, LINK_LIMIT, newCode, sign, verify } from './links.js';
+import { CODE, LINK_LIMIT, genuine, newCode, sign, verify } from './links.js';
 
 const result = JSON.stringify({ url: 'https://toko-contoh.id/', mobile: {}, desktop: {} });
 
@@ -24,9 +24,19 @@ describe('sign and verify', () => {
 	});
 });
 
-describe('newCode', () => {
-	it('makes 16 characters from the alphabet', () => {
-		const code = newCode((bytes) => crypto.getRandomValues(bytes));
+describe('newCode and genuine', () => {
+	it('makes a code that carries its own signature', async () => {
+		const code = await newCode((bytes) => crypto.getRandomValues(bytes), 'secret');
 		expect(code).toMatch(CODE);
+		expect(await genuine(code, 'secret')).toBe(true);
+		expect(await genuine(code, 'another secret')).toBe(false);
+	});
+
+	it('refuses a made-up code before any link is looked up', async () => {
+		const code = await newCode((bytes) => crypto.getRandomValues(bytes), 'secret');
+		const changed = (code[0] === '2' ? '3' : '2') + code.slice(1);
+		expect(await genuine(changed, 'secret')).toBe(false);
+		expect(await genuine('2'.repeat(22), 'secret')).toBe(false);
+		expect(await genuine('not a code', 'secret')).toBe(false);
 	});
 });

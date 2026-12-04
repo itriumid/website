@@ -17,13 +17,36 @@ export const LINK_LIMIT = 64 * 1024;
 export const LINKS_PER_VISITOR = 10;
 export const LINKS_PER_DAY = 200;
 
-/** A link's code: 16 characters from an alphabet with no look-alikes, 80 bits, as Flint's. */
+/**
+ * A link's code: 16 random characters from an alphabet with no look-alikes (80 bits, as Flint's),
+ * then 6 that sign them. A code that doesn't carry its own signature is refused before any stored
+ * link is looked up, so made-up codes cost nothing but the check.
+ */
 const ALPHABET = '23456789abcdefghjkmnpqrstuvwxyz';
-export const CODE = /^[2-9a-hjkmnp-z]{16}$/;
+export const CODE = /^[2-9a-hjkmnp-z]{22}$/;
+const RANDOM = 16;
 
-export function newCode(random: (bytes: Uint8Array) => Uint8Array): string {
-	const bytes = random(new Uint8Array(16));
-	return [...bytes].map((byte) => ALPHABET[byte % ALPHABET.length]).join('');
+const letters = (bytes: Uint8Array) =>
+	[...bytes].map((byte) => ALPHABET[byte % ALPHABET.length]).join('');
+
+async function tag(random: string, secret: string): Promise<string> {
+	const mac = await crypto.subtle.sign('HMAC', await key(secret), new TextEncoder().encode(random));
+	return letters(new Uint8Array(mac).slice(0, CODE_TAG));
+}
+const CODE_TAG = 22 - RANDOM;
+
+export async function newCode(
+	random: (bytes: Uint8Array) => Uint8Array,
+	secret: string
+): Promise<string> {
+	const start = letters(random(new Uint8Array(RANDOM)));
+	return start + (await tag(start, secret));
+}
+
+/** Whether a code is one this Worker made. */
+export async function genuine(code: string, secret: string): Promise<boolean> {
+	if (!CODE.test(code)) return false;
+	return (await tag(code.slice(0, RANDOM), secret)) === code.slice(RANDOM);
 }
 
 async function key(secret: string): Promise<CryptoKey> {
