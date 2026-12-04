@@ -80,7 +80,7 @@ export const AMBER: FreeItem = {
 export const FLINT: FreeItem = {
 	name: 'Flint',
 	summary:
-		'Small tools for everyday jobs: a fair way to split a bill, and a WhatsApp chat link from any number. Works offline.',
+		'Small tools for everyday jobs: split a bill, make a QR code or a password, shrink a PDF, pick someone at random, and more. Works offline, with no account.',
 	platforms: 'In any browser',
 	url: 'https://flint.itrium.id',
 	label: 'Open Flint',
@@ -533,7 +533,7 @@ export const TALL_ORDER = {
 	highlights: [
 		{
 			title: 'You steer, the cat fights',
-			body: "Tompel's weapons aim and strike on their own, one in his mouth and one in his tail, while you move him, dodge, and choose what he grows into. Every level brings a choice of three cards: a new weapon, gear he wears where you can see it, or a new trick for his dodge.",
+			body: "Tompel's weapons aim and strike on their own, one in his mouth and one in his tail, while you move him, dodge, and choose what he grows into. Every level brings a choice of three cards: a new weapon, gear he wears where you can see it, or a new trick for his dodge. Play with a keyboard or an Xbox, PlayStation or Nintendo controller, and change any key or button.",
 			image: 'fight',
 			alt: 'Tompel in a fight, with three upgrade cards to choose from'
 		},
@@ -781,7 +781,7 @@ export const LINTECH = {
 	highlights: [
 		{
 			title: 'Every project, with its photos',
-			body: "Fourteen projects, grouped as repairs, new building and shipments, each with its own page: what was done, for whom and when, with a row of photos from the yard. We picked them from the company's own folders and videos, cropped off the burned-in timestamps, and stripped the location data that drone photos carry.",
+			body: "Sixteen projects, each with its own page, under the company's three lines of business: ship repair, new building and shipping. Each line has a page of its own too, so a customer who comes for one sees only that. Every project shows what was done, for whom and when, with a row of photos from the yard. We picked them from the company's own folders and videos, cropped off the burned-in timestamps, and stripped the location data that drone photos carry.",
 			image: 'drajat',
 			alt: 'The page for the ferry KMP Drajat, opening with a drone photo of the ship on the slipway'
 		},
