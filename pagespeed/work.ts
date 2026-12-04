@@ -120,12 +120,12 @@ export type Outcome = {
 };
 
 /**
- * One site's daily turn. Ours is measured; a client's only when its build file names a commit
+ * One site's daily measuring. Ours is measured; a client's only when its build file names a commit
  * other than the one measured last. A day counts as failed when anything that should have been
  * measured couldn't be, or a client's build file couldn't be read: the last trusted scores stay
- * either way, and after `TELL_AFTER` such days the owner is told.
+ * either way. `kept` is the site's record afterwards, new or not.
  */
-export async function daily(
+export async function measureDay(
 	world: World,
 	site: Site,
 	ends = Infinity
@@ -140,75 +140,79 @@ export async function daily(
 		if (!live) reasons.push('its build file could not be read');
 	}
 
-	let result: Outcome['result'];
-	let record = kept;
-	if (reasons.length) {
-		result = 'failed';
-	} else if (site.kind === 'client' && kept && kept.commit === live) {
-		result = 'unchanged';
-	} else {
-		const next: Partial<Kept> = { ...kept, ...(live ? { commit: live } : {}) };
-		let complete = true;
-		for (const strategy of STRATEGIES) {
-			const { keep, reasons: why } = await measureSite(
-				world,
-				site.url,
-				strategy,
-				kept?.[strategy],
-				ends
-			);
-			reasons.push(...why.map((reason) => `${strategy}: ${reason}`));
-			if (keep) next[strategy] = keep;
-			else complete = false;
-		}
-		// Our own sites keep whichever strategy was measured, each dated. A client's scores change
-		// only when both are measured for the new commit, so its record never mixes two builds, and
-		// a half-measured change is measured again tomorrow.
-		if (next.mobile && next.desktop && (complete || site.kind !== 'client')) {
-			record = next as Kept;
-			await world.store.put(scoresKey(site.id), JSON.stringify(record));
-		}
-		result = complete ? 'measured' : 'failed';
+	if (reasons.length) return { id: site.id, result: 'failed', reasons, kept };
+	if (site.kind === 'client' && kept && kept.commit === live) {
+		return { id: site.id, result: 'unchanged', reasons, kept };
 	}
+	const next: Partial<Kept> = { ...kept, ...(live ? { commit: live } : {}) };
+	let complete = true;
+	for (const strategy of STRATEGIES) {
+		const { keep, reasons: why } = await measureSite(
+			world,
+			site.url,
+			strategy,
+			kept?.[strategy],
+			ends
+		);
+		reasons.push(...why.map((reason) => `${strategy}: ${reason}`));
+		if (keep) next[strategy] = keep;
+		else complete = false;
+	}
+	// A client deployed while it was measured may have one strategy from each build.
+	if (site.kind === 'client' && complete && (await readBuild(world, site.build)) !== live) {
+		complete = false;
+		reasons.push('its build changed while it was measured');
+	}
+	// Our own sites keep whichever strategy was measured, each dated. A client's scores change
+	// only when both are measured for the same new commit, so its record never mixes two builds,
+	// and a half-measured change is measured again tomorrow.
+	let record = kept;
+	if (next.mobile && next.desktop && (complete || site.kind !== 'client')) {
+		record = next as Kept;
+		await world.store.put(scoresKey(site.id), JSON.stringify(record));
+	}
+	return { id: site.id, result: complete ? 'measured' : 'failed', reasons, kept: record };
+}
 
+/**
+ * Counts a site's day toward its run of failures, and after `TELL_AFTER` failed days tells the
+ * owner, once, until it recovers. The record changes only after an email is sent, so one that
+ * fails is sent again next time.
+ */
+export async function report(world: World, site: Site, outcome: Outcome, kept: Kept | undefined) {
+	const { reasons } = outcome;
 	const failuresStored = await world.store.get(failuresKey(site.id));
 	const failures: Failures | undefined = failuresStored ? JSON.parse(failuresStored) : undefined;
 	const now = world.now().toISOString();
-	const { failures: after, tell } = tally(failures, result !== 'failed', now);
-	// The record changes only after the email is sent, so one that fails is sent again tomorrow.
+	const { failures: after, tell } = tally(failures, outcome.result !== 'failed', now);
+	const send = (subject: string, text: string) =>
+		world.tell(subject, text).then(
+			() => true,
+			() => false
+		);
 	let keepFailures = after;
 	if (tell === 'failing') {
-		const sent = await world
-			.tell(
-				`${site.name}'s scores haven't been measured since ${after!.since.slice(0, 10)}`,
-				[
-					`PageSpeed couldn't measure ${site.url} for ${after!.count} days in a row.`,
-					`itrium.id still shows the last scores it trusted, measured ${measuredAt(kept)}.`,
-					'',
-					'What went wrong today:',
-					...reasons.map((reason) => `- ${reason}`),
-					'',
-					"You'll get one more email when it measures again."
-				].join('\n')
-			)
-			.then(
-				() => true,
-				() => false
-			);
+		const sent = await send(
+			`${site.name}'s scores haven't been measured since ${after!.since.slice(0, 10)}`,
+			[
+				`PageSpeed couldn't measure ${site.url} for ${after!.count} days in a row.`,
+				`itrium.id still shows the last scores it trusted, measured ${measuredAt(kept)}.`,
+				'',
+				'What went wrong today:',
+				...reasons.map((reason) => `- ${reason}`),
+				'',
+				"You'll get one more email when it measures again."
+			].join('\n')
+		);
 		if (!sent) {
 			keepFailures = { ...after!, told: false };
 			reasons.push('the email to the owner could not be sent');
 		}
 	} else if (tell === 'recovered') {
-		const sent = await world
-			.tell(
-				`${site.name}'s scores are being measured again`,
-				`PageSpeed measured ${site.url} again today, and itrium.id shows the new scores.`
-			)
-			.then(
-				() => true,
-				() => false
-			);
+		const sent = await send(
+			`${site.name}'s scores are being measured again`,
+			`PageSpeed measured ${site.url} again today, and itrium.id shows the new scores.`
+		);
 		if (!sent) {
 			keepFailures = failures;
 			reasons.push('the email to the owner could not be sent');
@@ -216,41 +220,63 @@ export async function daily(
 	}
 	if (keepFailures) await world.store.put(failuresKey(site.id), JSON.stringify(keepFailures));
 	else if (failures) await world.store.delete(failuresKey(site.id));
-	return { id: site.id, result, reasons, kept: record };
+}
+
+/** One site's whole daily turn: measured, then counted and told. */
+export async function daily(
+	world: World,
+	site: Site,
+	ends = Infinity
+): Promise<Outcome & { kept: Kept | undefined }> {
+	const outcome = await measureDay(world, site, ends);
+	await report(world, site, outcome, outcome.kept);
+	return outcome;
 }
 
 /**
- * Every site's daily turn, one after another, so one site's trouble can't stop the others, and
- * within `BUDGET`, so a slow day still records every site's outcome and writes the board. The
- * board is built from the records the turns kept, not read back from KV, which may not show a
- * write at once.
+ * Every site's daily turn, in three steps. Each site is measured, one after another, so one site's
+ * trouble can't stop the others, and within `BUDGET`, so a slow day still gets through every
+ * step. Then the board is written, from the records the turns kept (not read back from KV, which
+ * may not show a write at once), on top of the last board, so a site that couldn't be read keeps
+ * its place. Only then is each day counted and the owner told, so a recovery email goes out with
+ * the new scores already shown, and a site whose turn broke counts as a failed day too.
  */
 export async function everyDay(world: World, sites: readonly Site[] = SITES): Promise<Outcome[]> {
 	const ends = world.now().getTime() + BUDGET;
-	const outcomes: Outcome[] = [];
-	const board: Board = {};
+	const turns: { site: Site; outcome: Outcome; kept: Kept | undefined }[] = [];
 	for (const site of sites) {
 		try {
-			const { kept, ...outcome } = await daily(world, site, ends);
-			outcomes.push(outcome);
-			if (kept) board[site.id] = kept;
+			const { kept, ...outcome } = await measureDay(world, site, ends);
+			turns.push({ site, outcome, kept });
 		} catch (error) {
-			outcomes.push({
-				id: site.id,
-				result: 'failed',
-				reasons: [error instanceof Error ? error.message : 'unknown']
+			const reason = error instanceof Error ? error.message : 'unknown';
+			turns.push({
+				site,
+				outcome: { id: site.id, result: 'failed', reasons: [reason] },
+				kept: undefined
 			});
-			// One site's trouble leaves it with its last stored scores, or off the board.
-			try {
-				const stored = await world.store.get(scoresKey(site.id));
-				if (stored) board[site.id] = JSON.parse(stored);
-			} catch {
-				continue;
-			}
 		}
 	}
-	await world.store.put(BOARD, JSON.stringify(board));
-	return outcomes;
+	let board: Board = {};
+	try {
+		const last = JSON.parse((await world.store.get(BOARD)) ?? '{}') as Board;
+		for (const { id } of sites) if (last[id]) board[id] = last[id];
+	} catch {
+		board = {};
+	}
+	for (const { site, kept } of turns) if (kept) board[site.id] = kept;
+	// Nothing at all to show is never written over what's shown now.
+	if (Object.keys(board).length) await world.store.put(BOARD, JSON.stringify(board));
+	for (const { site, outcome, kept } of turns) {
+		try {
+			await report(world, site, outcome, kept);
+		} catch (error) {
+			outcome.reasons.push(
+				`its failures could not be counted: ${error instanceof Error ? error.message : 'unknown'}`
+			);
+		}
+	}
+	return turns.map(({ outcome }) => outcome);
 }
 
 /**
