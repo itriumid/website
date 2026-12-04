@@ -10,5 +10,6 @@
 				"reason": "False positive: DESIGN.md declares 'Plus Jakarta Sans Variable'; decision sketches load the same face's static Google Fonts family"
 			}
 		]
-	}
+	},
+	"buildPath": "code"
 }

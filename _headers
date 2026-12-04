@@ -2,11 +2,14 @@
 # no-transform on Cache-Control tells it not to. That keeps "no analytics" true of this
 # site's own code, whatever the dashboard says. Everything else in the value is the default
 # for pages, to always check for a newer one.
+# Referrer-Policy is same-origin, not no-referrer: no other site is ever told which page sent a
+# visitor, but the site checker's forms post to itrium.id itself, and under no-referrer browsers
+# send those posts with Origin: null, which SvelteKit refuses as a cross-site form.
 # connect-src 'self' lets audits such as Lighthouse fetch /robots.txt from inside the page. Only
 # scripts make such requests, and the policy allows none, so it opens nothing for visitors.
 /*
-  Content-Security-Policy: default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
-  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Referrer-Policy: same-origin
   X-Content-Type-Options: nosniff
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin

@@ -1,0 +1,40 @@
+/**
+ * PageSpeed scores for itrium.id: a Worker that measures our sites each day and checks visitors'
+ * sites on request. It has no address of its own (no workers.dev, no route, no preview URLs):
+ * only itrium.id reaches it, through a service binding, and asks it for the scores it keeps in KV
+ * (`/scores`); the site has no binding to KV of its own. https://developers.cloudflare.com/workers/wrangler/configuration/
+ *
+ * Secrets, put with `wrangler secret put … --config pagespeed/wrangler.jsonc`, never committed:
+ * PAGESPEED_API_KEY (Google's key, PageSpeed Insights only) and OWNER_EMAIL (where a run of failed
+ * measurements is reported; a verified destination address; the account's Email Sending is set up for notification.itrium.id)
+ * and LINK_SECRET (random; signs results so a link can't be forged).
+ *
+ * Its own Workers Builds project deploys it: branch main, deploy command
+ * `npx wrangler deploy --config pagespeed/wrangler.jsonc`, build watch path `pagespeed/*`.
+ */
+{
+	"$schema": "../node_modules/wrangler/config-schema.json",
+	"name": "itrium-backend-pagespeed",
+	"main": "index.ts",
+	"compatibility_date": "2026-10-26",
+	"workers_dev": false,
+	"preview_urls": false,
+	// 03:00 in Jakarta, when fewest people are checking their own sites.
+	"triggers": { "crons": ["0 20 * * *"] },
+	"durable_objects": {
+		"bindings": [
+			{ "name": "GATE", "class_name": "Gate" },
+			{ "name": "MEASURER", "class_name": "Measurer" },
+			{ "name": "LINK", "class_name": "Link" }
+		]
+	},
+	"migrations": [
+		{ "tag": "v1", "new_sqlite_classes": ["Gate", "Measurer"] },
+		{ "tag": "v2", "new_sqlite_classes": ["Link"] }
+	],
+	"kv_namespaces": [{ "binding": "SCORES", "id": "fdb1aa8a86ba41a99855298c82aa3a3a" }],
+	"send_email": [{ "name": "EMAIL" }],
+	"secrets": { "required": ["PAGESPEED_API_KEY", "OWNER_EMAIL", "LINK_SECRET"] },
+	// Logs only the daily outcomes for our own sites; no request is logged.
+	"observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}

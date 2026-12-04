@@ -18,6 +18,7 @@
 	import honkPadDark from '#lib/screenshots/honk-pad-dark.webp?w=400;558&enhanced';
 	import honkDark from '#lib/screenshots/main-dark.webp?w=400;800;1200;1600;2224&enhanced';
 	import { buttonStack, primaryButton, secondaryButton, sectionHeading } from '#lib/styles.js';
+	import { measured, shows, toolScore } from '#lib/scores.js';
 	import {
 		AMBER,
 		CONTACT_BODY,
@@ -41,6 +42,7 @@
 		THREADS_URL,
 		TITLE,
 		FLINT,
+		SCORES,
 		WORK
 	} from '#lib/content.js';
 
@@ -76,6 +78,18 @@
 			dark: honkDark
 		}
 	];
+	const { data } = $props();
+	const now = $derived(new Date(data.now));
+	// itrium.id's own phone measurement, said under How we work.
+	const site = $derived(data.scores?.itrium?.mobile);
+	const lintech = $derived(data.scores?.lintech?.mobile);
+
+	/** A free tool's line: how soon it shows on a phone, and when Google said so. */
+	const toolLine = (name: string) => {
+		const speed = toolScore(data.scores, name);
+		return speed ? SCORES.toolDated(shows(speed), measured(speed.measuredAt, now).when) : null;
+	};
+
 	const others = [AMBER, FLINT, RHODONITE_ITEM];
 	/** A row in the list of the rest: the same for a page of this site and for an outside one. */
 	const otherRow =
@@ -195,7 +209,7 @@
 <section id="work" class="scroll-mt-8 border-t border-border">
 	<div class="mx-auto max-w-5xl px-5 py-20 sm:px-8">
 		<h2 class={sectionHeading}>{WORK.label}</h2>
-		<div class="reveal mt-8"><WorkCard /></div>
+		<div class="reveal mt-8"><WorkCard speed={lintech} /></div>
 	</div>
 </section>
 
@@ -239,7 +253,12 @@
 				<!-- A page of this site, or an outside one: two links, so an outside one always says so. -->
 				{#snippet other()}
 					<span class="font-semibold sm:w-44 sm:shrink-0">{item.name}</span>
-					<span class="flex-1 text-muted">{item.summary}</span>
+					<span class="flex-1 text-muted">
+						{item.summary}
+						{#if toolLine(item.name)}
+							<span class="mt-1 block text-sm tabular-nums">{toolLine(item.name)}</span>
+						{/if}
+					</span>
 					<!-- Where it runs, and for what leaves this site, where it goes. -->
 					<span class="text-sm text-muted sm:w-56 sm:shrink-0 sm:text-right">
 						{item.platforms}
@@ -278,6 +297,23 @@
 				<img src={mark} alt="" width="96" height="96" class="size-8" />
 			</span>{NAME_STORY}
 		</p>
+		{#if site}
+			{@const age = measured(site.measuredAt, now)}
+			<!-- Our own site, measured like any other: the proof under the claim, and the way to the
+			     checker for anyone who wants theirs measured the same way. -->
+			<p class="mt-8 max-w-2xl leading-relaxed text-muted">
+				{SCORES.site(shows(site), site.scores.performance)}
+				{age.fresh ? SCORES.daily(age.when) : SCORES.stale(age.when)}
+			</p>
+			<p class="mt-4">
+				<a
+					href={resolve('/check')}
+					class="inline-flex min-h-11 items-center font-semibold underline decoration-accent-edge decoration-2 underline-offset-4 hover:text-accent-text"
+				>
+					{SCORES.checkYours}
+				</a>
+			</p>
+		{/if}
 	</div>
 </section>
 

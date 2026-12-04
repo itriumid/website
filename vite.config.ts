@@ -13,7 +13,7 @@ export default defineConfig({
 	build: { assetsInlineLimit: 0 },
 	test: {
 		expect: { requireAssertions: true },
-		include: ['src/**/*.test.ts'],
+		include: ['src/**/*.test.ts', 'pagespeed/**/*.test.ts'],
 		environment: 'node'
 	}
 });

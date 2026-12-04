@@ -166,3 +166,156 @@ html {
 		translate: 0 2rem;
 	}
 }
+
+/*
+ * The site checker, with no JavaScript. The result page is one HTML response that arrives in
+ * pieces: the wait screen first, then a line each time the check's state changes, then the result.
+ * Each piece lands as the wait screen's last child, so CSS decides what shows:
+ * - only the newest status line (each older one has a newer one after it);
+ * - once a result or message arrives, only that, with the wait screen's panel gone.
+ */
+.check-wait > .status:has(~ .status) {
+	display: none;
+}
+
+.check-wait:has(> .check-final) {
+	display: block;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+}
+
+.check-wait-outer:has(.check-final) {
+	padding-bottom: 0;
+}
+
+.check-wait:has(> .check-final) > :not(.check-final) {
+	display: none;
+}
+
+/* Phone or Computer: two radio buttons above the receipt switch every measured part of a result. */
+.check-result:has(.check-tab[value='desktop']:checked) [data-strategy='mobile'],
+.check-result:not(:has(.check-tab[value='desktop']:checked)) [data-strategy='desktop'] {
+	display: none;
+}
+
+/* Facts while waiting: stacked in one place, each shown for seven of the cycle's 56 seconds. */
+.check-facts > li {
+	grid-area: 1 / 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.check-facts > li {
+		animation: check-fact 56s infinite both;
+	}
+
+	.check-facts > li:nth-child(2) {
+		animation-delay: 7s;
+	}
+	.check-facts > li:nth-child(3) {
+		animation-delay: 14s;
+	}
+	.check-facts > li:nth-child(4) {
+		animation-delay: 21s;
+	}
+	.check-facts > li:nth-child(5) {
+		animation-delay: 28s;
+	}
+	.check-facts > li:nth-child(6) {
+		animation-delay: 35s;
+	}
+	.check-facts > li:nth-child(7) {
+		animation-delay: 42s;
+	}
+	.check-facts > li:nth-child(8) {
+		animation-delay: 49s;
+	}
+
+	/* The page being measured, drawn piece by piece on a phone, again and again. */
+	.check-phone > * {
+		animation: check-piece 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite both;
+	}
+	.check-phone > :nth-child(2) {
+		animation-delay: 0.35s;
+	}
+	.check-phone > :nth-child(3) {
+		animation-delay: 0.7s;
+	}
+	.check-phone > :nth-child(4) {
+		animation-delay: 0.9s;
+	}
+	.check-phone > :nth-child(5) {
+		animation-delay: 1.1s;
+	}
+	.check-phone > :nth-child(6) {
+		animation-delay: 1.5s;
+	}
+}
+
+/* Without motion, every fact is listed, one after another. */
+@media (prefers-reduced-motion: reduce) {
+	.check-facts {
+		gap: 1rem;
+	}
+	.check-facts > li {
+		grid-area: auto;
+	}
+}
+
+@keyframes check-fact {
+	0% {
+		opacity: 0;
+		translate: 0 0.5rem;
+	}
+	1.5%,
+	11% {
+		opacity: 1;
+		translate: 0 0;
+	}
+	12.5%,
+	100% {
+		opacity: 0;
+		translate: 0 -0.5rem;
+	}
+}
+
+@keyframes check-piece {
+	0% {
+		opacity: 0;
+		translate: 0 0.75rem;
+		filter: blur(4px);
+	}
+	12%,
+	80% {
+		opacity: 1;
+		translate: 0 0;
+		filter: blur(0);
+	}
+	92%,
+	100% {
+		opacity: 0;
+	}
+}
+
+/* On paper: the result, both measurements, and nothing to press. */
+@media print {
+	header,
+	footer,
+	.check-result form,
+	.check-result fieldset,
+	.check-noprint {
+		display: none !important;
+	}
+	.check-result [data-strategy] {
+		display: block !important;
+	}
+	.check-result details::details-content {
+		content-visibility: visible;
+		display: block;
+	}
+	.band {
+		background: none;
+	}
+}
