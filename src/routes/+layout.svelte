@@ -46,7 +46,7 @@
 	</a>
 	<nav aria-label="Main" class="w-full sm:w-auto">
 		<ul
-			class="flex flex-wrap items-center justify-between gap-x-4 text-sm font-medium whitespace-nowrap text-muted sm:justify-start sm:gap-7"
+			class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-sm font-medium whitespace-nowrap text-muted sm:justify-start sm:gap-7"
 		>
 			<li>
 				<a
