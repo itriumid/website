@@ -33,17 +33,22 @@
 	Skip to content
 </a>
 
-<header class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-6 sm:px-8">
+<!-- On phones the links take their own row under the logo: all four don't fit beside it, and a
+     menu that opens and closes would need a script. -->
+<header
+	class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-6 sm:flex-nowrap sm:px-8"
+>
 	<a href={resolve('/')} class="shrink-0">
 		<picture>
 			<source srcset={lockupOnDark} media="(prefers-color-scheme: dark)" />
 			<img src={lockupOnLight} alt="Itrium" width="131" height="40" class="h-10 w-auto" />
 		</picture>
 	</a>
-	<nav aria-label="Main">
-		<ul class="flex items-center gap-5 text-sm font-medium whitespace-nowrap text-muted sm:gap-7">
-			<!-- Hidden on phones with "Our work": only two items fit beside the logo there. -->
-			<li class="hidden sm:block">
+	<nav aria-label="Main" class="w-full sm:w-auto">
+		<ul
+			class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-sm font-medium whitespace-nowrap text-muted sm:justify-start sm:gap-7"
+		>
+			<li>
 				<a
 					href={resolve('/services')}
 					class="-my-1 inline-flex min-h-11 items-center transition-colors hover:text-text"
@@ -51,7 +56,7 @@
 					Services
 				</a>
 			</li>
-			<li class="hidden sm:block">
+			<li>
 				<a
 					href={resolve('/work')}
 					class="-my-1 inline-flex min-h-11 items-center transition-colors hover:text-text"
