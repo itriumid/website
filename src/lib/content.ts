@@ -35,8 +35,10 @@ export const DESK = {
 		heading: "What we've made",
 		lintech: 'A website for a shipyard',
 		tallOrder: 'Our game, free',
-		amber: 'Our list app, free',
-		flint: 'Everyday web tools, free',
+		amber: 'Our list app, free, in your browser',
+		flint: 'Everyday web tools, free, in your browser',
+		// Read out after an outside frame's name, where the outward arrow shows it leaves this site.
+		opens: (host: string) => `, opens ${host}`,
 		honk: 'A soundboard, free'
 	},
 	values: {

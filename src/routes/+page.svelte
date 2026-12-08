@@ -225,7 +225,11 @@
 									sizes="(min-width: 80rem) 16rem, (min-width: 48rem) 30vw, 15rem"
 									class="aspect-[8/5] rounded-xl object-cover object-top"
 								/>
-								<span class="mt-2.5 block px-1 font-semibold">{frame.name}</span>
+								<span class="mt-2.5 block px-1 font-semibold">
+									{frame.name}{#if frame.url}<Arrow
+											class="ml-1 -rotate-45 align-[-0.125em] text-muted"
+										/><span class="sr-only">{DESK.made.opens(new URL(frame.url).host)}</span>{/if}
+								</span>
 								<span class="block px-1 text-sm text-muted">{frame.label}</span>
 							{/snippet}
 							<!-- A page of this site, or an outside one: two links, so an outside one says so. -->
