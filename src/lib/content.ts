@@ -117,11 +117,11 @@ export const RHODONITE_ITEM: FreeItem = {
 };
 
 export const FREE_STUFF = {
-	title: 'Free stuff: everything Itrium makes for free',
+	title: 'Freebies: everything Itrium makes for free',
 	description:
 		'Free applications, tools and games from Itrium, for your browser, Mac, Windows and Linux. No account, no advertisements, and nothing that tracks you.',
 	label: 'Freebies',
-	heading: 'Everything we make for free',
+	heading: 'Freebies',
 	introduction:
 		'Applications, tools and games that anyone can use at no cost. No account, no advertisements, and nothing about you leaves your device. Some open right in your browser; others you download once.',
 	more: SEE_FREE_STUFF,
