@@ -3,10 +3,10 @@ name: itrium.id
 description: Graphite, with pink running through it. The front page of an Indonesian software studio.
 colors:
   graphite: '#2b2b2b'
-  graphite-surface: '#343434'
-  graphite-border: '#474747'
-  graphite-raised: '#3d3d3d'
-  graphite-raised-border: '#4f4f4f'
+  graphite-surface: '#352e31'
+  graphite-border: '#574a4f'
+  graphite-raised: '#41383c'
+  graphite-raised-border: '#574a4f'
   off-white: '#f2f2f2'
   muted-gray-on-dark: '#aaaaaa'
   pastel-pink: '#febfca'
@@ -33,12 +33,6 @@ typography:
     fontSize: '2.25rem'
     fontWeight: 700
     lineHeight: 1.1
-    letterSpacing: '-0.025em'
-  index-title:
-    fontFamily: "'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: '2.25rem'
-    fontWeight: 700
-    lineHeight: 1.25
     letterSpacing: '-0.025em'
   tagline:
     fontFamily: "'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif"
@@ -100,6 +94,9 @@ rounded:
   md: '0.75rem'
   lg: '1rem'
   xl: '1.5rem'
+  logo-tile: '1.4rem'
+  sticker: '1.6rem'
+  letter: '1.75rem'
   full: '9999px'
 spacing:
   gutter-panel: '0.75rem'
@@ -111,6 +108,11 @@ spacing:
   touch-target: '2.75rem'
   content-width: '64rem'
   panel-width: '72rem'
+  letter-width: '40rem'
+  desk-width: '80rem'
+  desk-dots: '22px'
+  frame-strip: '15rem'
+  sticker-rim: '5px'
 components:
   button-primary:
     backgroundColor: '{colors.pastel-pink}'
@@ -142,20 +144,40 @@ components:
     textColor: '{colors.off-white}'
     rounded: '{rounded.xl}'
     width: '{spacing.panel-width}'
-  index-row:
-    rounded: '{rounded.md}'
-    padding: '1.5rem 0.75rem'
-    typography: '{typography.index-title}'
-  index-row-hover:
-    backgroundColor: '{colors.graphite-raised}'
   chip-fact:
     textColor: '{colors.graphite}'
     rounded: '{rounded.full}'
     padding: '0.25rem 0.75rem'
-  mark-tile:
-    backgroundColor: '{colors.pastel-pink}'
-    rounded: '{rounded.sm}'
-    size: '3rem'
+  letter:
+    backgroundColor: '{colors.paper-surface}'
+    textColor: '{colors.graphite}'
+    rounded: '{rounded.letter}'
+    padding: '4rem 3rem 2.25rem'
+    width: '{spacing.letter-width}'
+  letter-dark:
+    backgroundColor: '{colors.graphite-surface}'
+    textColor: '{colors.off-white}'
+  photo-frame:
+    backgroundColor: '{colors.paper-surface}'
+    textColor: '{colors.graphite}'
+    rounded: '{rounded.lg}'
+    padding: '0.5rem 0.5rem 0.75rem'
+    width: '{spacing.frame-strip}'
+  photo-frame-dark:
+    backgroundColor: '{colors.off-white}'
+    textColor: '{colors.graphite}'
+  sticker:
+    backgroundColor: '{colors.paper-surface}'
+    textColor: '{colors.graphite}'
+    rounded: '{rounded.sticker}'
+    padding: '0.875rem 1.25rem'
+  sticker-dark:
+    backgroundColor: '{colors.graphite}'
+    textColor: '{colors.off-white}'
+  logo-tile:
+    backgroundColor: '{colors.graphite}'
+    rounded: '{rounded.logo-tile}'
+    size: '5rem'
   skip-link:
     backgroundColor: '{colors.pastel-pink}'
     textColor: '{colors.graphite}'
@@ -183,6 +205,25 @@ components:
   segmented-tab-selected:
     backgroundColor: '{colors.graphite}'
     textColor: '{colors.paper}'
+  ledger-row:
+    padding: '1rem 0'
+    typography: '{typography.body}'
+  ledger-price:
+    typography: '{typography.figure}'
+  ledger-row-link:
+    textColor: '{colors.rose-text}'
+    typography: '{typography.small}'
+    height: '{spacing.touch-target}'
+  work-column:
+    backgroundColor: '{colors.paper-elevated}'
+    textColor: '{colors.graphite}'
+    rounded: '{rounded.xl}'
+    padding: '{spacing.card-feature}'
+  work-column-dark:
+    backgroundColor: '{colors.graphite-surface}'
+    textColor: '{colors.off-white}'
+  screenshot-fanned:
+    rounded: '{rounded.md}'
 ---
 
 # Design System: itrium.id
@@ -192,22 +233,24 @@ components:
 **Creative North Star: "The Rhodonite Specimen"**
 
 The site is a polished slice of the mineral it takes its palette from: a graphite matrix with
-pink veins running through it. Graphite is the body of the stone. It's the panels that open and
-close every page, the dark theme, and the text in the light one. Pink is the vein, and a vein
-runs through the stone for a reason: it marks what a visitor should find, such as a link, the
-main action, focus, a name, or the arrow that says a row goes somewhere. Everything else stays in
-the grays, because the gray is the message: very little in software is one size fits all, and
-the honest answer usually starts with "it depends".
+pink veins running through it. Graphite is the body of the stone: the dark theme, the panels, and
+the text in the light theme. Pink is the vein, and a vein runs through the stone for a reason: it
+marks what a visitor should find, such as a link, the main action, focus, a name, or the arrow that
+says a row goes somewhere. Everything else stays in the grays, because the gray is the message:
+very little in software is one size fits all, and the honest answer usually starts with "it
+depends".
 
-It reads like a specimen on a bench, and like a letter left on it. The home page opens with a
-short signed note from the studio inside the panel, with real screenshots tucked behind
-it like enclosures, and an index of what the studio does underneath: four rows, each a door with
-a picture, a big title, one line and a drawn arrow. The real work does the persuading: client
-sites, applications and a game, shown as screenshots in their own themes. Text is kept light:
-one line where a paragraph used to be. The density is calm, with generous section spacing and a
-content column of about 64rem; the panels are a little wider, so they feel like slabs the content
-sits in. Components are soft and tactile: fully rounded buttons, cards with gently curved corners
-that lift and take a pink edge when a pointer touches them. Nothing performs for its own sake.
+The home page lays the specimen on a desk. A dotted desk surface holds a signed letter from the
+studio, a step off the desk and tilted a degree, with the studio's mark stuck on its corner.
+What the studio has made, for clients and for everyone, sits around the letter in photo frames;
+what it holds to is on die-cut stickers under it. The frames and stickers take the other theme's
+colors, which is what makes the page colorful without a second accent. The other pages keep the
+specimen's slabs: a panel opens and closes each one, and /services opens on its price list with
+the work it has bought beside it. Real work does the persuading everywhere: client sites,
+applications and a game, shown as screenshots in their own themes. Text is kept light: one line
+where a paragraph used to be. Components are soft and tactile: fully rounded buttons, gently
+curved cards, and on the desk, objects with soft shadows that straighten up when a pointer
+touches them. Nothing performs for its own sake.
 
 The system refuses five things. It isn't a generic SaaS landing page: no gradient text, stock 3D
 shapes, logo walls, "trusted by" strips, invented metrics, icon-card rows or values grids. It
@@ -217,15 +260,19 @@ label above it.
 
 **Key Characteristics:**
 
-- Panels (`.band`) open and close every page, a step off the page in either theme: graphite
-  surface in dark, paper elevated in light.
+- The home page is a desk: a dotted surface with the letter, photo frames and stickers laid on it.
+- Every other page closes with a panel (`.band`), a step off the page in either theme: graphite
+  surface in dark, paper elevated in light. Every page but /services opens with one too.
 - One accent, pastel pink, with a deep rose for text and a separate one for lines on light
   backgrounds.
+- On the desk, frames and stickers take the other theme's surface, so the page gets color without
+  a second accent.
 - Light and dark follow the visitor's system. There's no toggle, because there's no script.
 - Section headings are real headings in sentence case, never small uppercase labels.
-- Real screenshots are the imagery. They're the only things that cast shadows.
+- Real screenshots are the imagery. Only things laid loose on a surface cast shadows, and every
+  shadow is soft.
 - One drawn arrow, everywhere a link points onward.
-- Motion is CSS only: page cross-fades, sections rising into place, 4 px moves on hover, and one
+- Motion is CSS only: page cross-fades, sections rising into place, small hover moves, and one
   authored loop on the site checker's wait screen. All of it is off when a visitor asks for
   reduced motion.
 - No JavaScript, no inline styles, no `data:` URLs, nothing from another domain. Even the site
@@ -244,38 +291,45 @@ default and `prefers-color-scheme: light`. The binding rules come from the handb
 
 ### Primary
 
-- **Pastel pink** (`pastel-pink`): the accent, as a fill in both themes. It's the primary
-  button, the tile behind the studio mark, the selection highlight and the skip link, and the 25%
-  tint behind the work card's screenshots in the light theme. On graphite it's also the text color
-  for the studio's name in the greeting, links, arrows and bylines, and the focus outline.
-- **Deep rose** (`deep-rose`): pink as a line on light backgrounds (`--accent-edge`). Hover
-  borders on cards, link underlines, the outline of fact chips, and the short rule before the
-  letter's signature. It reaches 3:1 on white where pastel pink is 1.5:1.
+- **Pastel pink** (`pastel-pink`): the accent, as a fill in both themes. It's the primary button,
+  the highlighter stroke under the studio's name, the selection highlight and the skip link, and
+  the 25% tint behind the work card's screenshots in the light theme. On graphite it's also the
+  sticker dots, link underlines, the studio's name in the greeting, links, arrows and bylines, and
+  the focus outline.
+- **Deep rose** (`deep-rose`): pink as a line on light backgrounds (`--accent-edge`): hover
+  borders on cards, link underlines, the outline of fact chips, the sticker dots and the Freebies
+  sticker's underline in the light theme, and every pink line inside a photo frame in both
+  themes. It reaches 3:1 on white where pastel pink is 1.5:1.
 - **Rose text** (`rose-text`): pink as text on light backgrounds (`--accent-text`). A link's hover
   color, the client byline, "See more" and card action lines, and the arrows beside them. 4.8:1 on
-  off-white, 5.2:1 on the light page and 5.4:1 on white cards: level AA, with little headroom, so
-  never put it on a pink tint.
+  off-white, 5.2:1 on the light page and 5.4:1 on white: level AA, with little headroom, so never
+  put it on a pink tint.
 
 ### Neutral
 
-- **Graphite** (`graphite`): the dark theme's page, the light theme's text, and the text on pink,
-  always.
+- **Graphite** (`graphite`): the dark theme's page and desk, the light theme's text, the text on
+  pink, always, and the rim of a sticker and the logo tile in the light theme.
 - **Graphite surface** (`graphite-surface`) and **graphite border** (`graphite-border`): cards and
-  their edges on graphite. Inside a panel in the dark theme, the panel steps up to graphite
-  surface so it stays visible against the page. Its cards and rows, and an index row's hover
-  fill, then step up to **graphite raised** (`graphite-raised`) with **graphite raised border**
-  (`graphite-raised-border`).
-- **Off-white** (`off-white`): text on graphite.
+  their edges on graphite. In the dark theme a panel and the desk's letter step up to graphite
+  surface so they stay visible against the page. Their cards and rows, and the secondary
+  button's hover inside them, then step up to **graphite raised** (`graphite-raised`) with
+  **graphite raised border** (`graphite-raised-border`). All three come from `@itrium/palettes`
+  (0.4.0): a panel or letter takes the package's `--surface` as its background, and what sits
+  inside it takes `--elevated`, edged in the package's `--border`. Nothing in `src/app.css`
+  hard-codes them.
+- **Off-white** (`off-white`): text on graphite, the photo frames on the dark desk, and the rim of a
+  sticker and the logo tile in the dark theme.
 - **Muted gray on dark** (`muted-gray-on-dark`) and **muted gray on light** (`muted-gray-on-light`):
-  secondary text: introductions, the letter's note and signature, index notes, card bodies,
-  platform lines and the navigation. The lighter one is 4.6:1 on graphite raised, the darkest
-  surface it sits on.
+  secondary text: introductions, the letter's note, card and sticker bodies, frame labels, platform
+  lines and the navigation. The lighter one is 4.6:1 on graphite raised, the darkest surface it
+  sits on. The darker one is 4.9:1 on an off-white frame and 5.3:1 on white.
 - **Control edge on dark** (`control-edge-on-dark`) and **control edge on light**
   (`control-edge-on-light`): the border of a secondary button (`--control-border`), which people
   have to see to find it. It reaches 3:1 against the page, a card and a panel, where the
   softer border colors are about 1.5:1.
 - **Paper** (`paper`), **paper surface** (`paper-surface`) and **paper border** (`paper-border`):
-  the light theme's page, cards and dividers.
+  the light theme's page and desk, its cards, letter, stickers and frames, and its dividers. The
+  border color also draws the desk's dots in each theme.
 - **Paper elevated** (`paper-elevated`, `--elevated`): the panels in the light theme, from
   `@itrium/palettes`. A step down from paper, where everything a panel holds still passes: text
   12.5:1, muted 4.7:1, rose text 4.8:1, the deep rose line 3.4:1, the control edge 4.0:1.
@@ -289,17 +343,25 @@ tint.
 ### Named Rules
 
 **The Vein Rule.** Pink marks something: a link, the main action, focus, a name, or the way
-onward. If you can't say what a pink element marks, it should be gray.
+onward. A pink element that marks nothing should be gray. Pink is the one accent; the desk gets
+its color from the other theme's surfaces, never from a second hue.
 
 **The Graphite Text Rule.** Text on pink is graphite, never white. On light backgrounds, pink text
-is rose text and pink lines are deep rose. Pastel pink is never text or a line there.
+is rose text and pink lines are deep rose. Pastel pink is never text or a line there: on the light
+desk the highlighted name stays graphite over a pastel stroke.
+
+**The Flipped Frame Rule.** A photo frame is a light surface in both themes, so inside it the
+tokens flip to their light values: graphite text, muted gray on light, paper border, deep rose
+lines and rose text. Focus inside a frame is graphite, since pastel pink is 1.4:1 on the dark
+theme's off-white frame.
 
 **The Every-Surface Rule.** Contrast is checked on every surface text sits on, raised cards and
-rows inside a panel included, not only the page background. Body text needs 4.5:1, and focus
-outlines and lines that show a state need 3:1.
+rows inside a panel, frames and stickers included, not only the page background. Body text needs
+4.5:1, and focus outlines and lines that show a state need 3:1.
 
 **The Two Borders Rule.** `--border` is for lines nothing depends on: card edges, dividers,
-hairlines around screenshots. A button someone has to find gets `--control-border`.
+hairlines around screenshots, the desk's dots. A button someone has to find gets
+`--control-border`.
 
 **The Problem Rose Rule.** Code rose colors only a count or score that marks a problem: a score
 under 50, the number of places some people can't use. Everything else in a result stays in text
@@ -314,31 +376,32 @@ traffic lights.
 **Character:** one variable typeface, from the Indonesian foundry Tokotype, carries every role.
 Hierarchy comes from weight and size alone: bold, tightly tracked headings in sentence case and
 regular body text with relaxed leading. Nothing is set in uppercase. It's served from the site
-itself, and the Latin file is preloaded so the headings don't move when it arrives.
+itself, and the Latin file is preloaded so the headings don't move when it arrives. Until it does,
+Arial stands in, resized per weight to take the same room (`Plus Jakarta Sans Fallback`).
 
 ### Hierarchy
 
-- **Display** (`display`): every page's title in its panel, the home page's greeting
-  included, 3rem on phones and the token size from 640 px, balanced. In the greeting, the studio's
-  name is pink.
+- **Display** (`display`): every page's title, 3rem on phones and the token size from 640 px,
+  balanced. On the home page it's the letter's greeting, "Hi, we're Itrium.", with the studio's
+  name under the highlighter stroke; the name takes its own line on screens narrower than 422 px.
 - **Headline** (`headline`): section headings (`sectionHeading` in `src/lib/styles.ts`), the work
-  card's tagline and closing-panel headings, 1.875rem on phones. The home page's contact heading
-  steps up to 3rem on wide screens.
-- **Index title** (`index-title`): an index row's title, 1.25rem on phones, 1.875rem from 640 px
-  and the token size from 1024 px. The 404 page's destinations use the same bold, tight style at
-  1.25rem.
+  card's tagline and closing-panel headings, 1.875rem on phones. The home page's contact letter
+  steps its heading up to 3rem from 640 px.
 - **Tagline** (`tagline`): the pink line under a page title and the closing promise on free-stuff
   pages, 1.5rem on phones, medium weight.
-- **Subheading** (`subheading`): a highlight's heading beside its screenshot, and, in bold, a
-  free-stuff card's name and a download row's system.
+- **Subheading** (`subheading`): a highlight's heading beside its screenshot, the "How we work"
+  heading on its frame, and, in bold, a free-stuff card's name and a download row's system.
 - **Title** (`title`): small card headings, semibold. Feature headings use the same weight at body
   size.
 - **Lead** (`lead`): hero introductions and summaries, muted, at most about 42rem wide. The
-  letter's note rises to 1.25rem from 640 px.
-- **Body** (`body`): card bodies and feature descriptions, muted, with relaxed leading.
+  letter's two notes rise to 1.25rem from 640 px. The letter's signature, "The Itrium team", is
+  set at lead size in medium italic, the one italic on the site.
+- **Body** (`body`): card bodies and feature descriptions, muted, with relaxed leading. A frame's
+  name and a sticker's title are body size, semibold and bold.
 - **Button** (`button`): button labels, semibold. Navigation uses the same size at medium weight.
-- **Small** (`small`): bylines (semibold, pink, after the heading), the letter's signature
-  (medium, muted), platform lines, the first-launch step and footer text.
+- **Small** (`small`): bylines (semibold, pink, after the heading), a frame's label and a
+  sticker's line (muted), platform lines, the first-launch step, the quiet direct-message line
+  under the contact button, and footer text.
 - **Verdict** (`verdict`): the site checker's result headline, a plain sentence, 1.875rem on
   phones, balanced, with one figure underlined. The wait screen's heading and a check's message
   use the same bold, tight style at 1.875rem, rising to 3rem from 640 px.
@@ -362,25 +425,37 @@ right-aligned, so the figures compare at a glance.
 
 ## Layout
 
-- **Width:** content sits in a centered column of 64rem (`content-width`). Graphite panels are
-  wider, at 72rem (`panel-width`), and inset from the viewport by 0.75 to 1.25rem
-  (`gutter-panel`), so they read as slabs rather than full-bleed bands. Header and footer share
-  the content column.
+- **Width:** content sits in a centered column of 64rem (`content-width`). Panels are wider, at
+  72rem (`panel-width`), and inset from the viewport by 0.75 to 1.25rem (`gutter-panel`), so they
+  read as slabs rather than full-bleed bands. Header and footer share the content column. The
+  home page's desk runs full width; what's on it sits in 80rem (`desk-width`).
 - **Gutters:** 1.25rem on phones (`gutter-phone`) and 2rem from 640 px (`gutter-wide`). Inside
   panels, 1.5rem rising to 2.5rem.
-- **Rhythm:** sections are 5rem tall top and bottom (`section`) and separated by a hairline
-  border. Panels get 3.5rem to 6rem of internal padding. A section heading sits 2rem above its
-  content.
-- **Home:** the letter keeps to about 29rem on wide screens, and the enclosures take the right 55%
-  of the panel behind it, held to the top. Below 1024 px the enclosures are gone and the index's
-  pictures do their job. The index follows in the same panel, each row a three-column grid of
-  picture (4.5rem, then 8rem from 640 px), text and arrow.
-- **Lists over grids:** the index, the download rows and the 404 destinations are ruled lists,
-  one item per row, divided by hairlines. Free-stuff cards are one column, then two at 640 px (and
-  three on the home page at 1024 px). The work card splits 1 to 1.15 at 768 px. Highlights pair
-  text and screenshot in two columns at 768 px, alternating sides. The site checker's reasons are
-  a ruled list too: a text-colored rule on top, hairlines between, each reason's name in an 18rem
-  column beside its explanation from 768 px.
+- **Rhythm:** sections are 5rem tall top and bottom (`section`). Panels get 3.5rem to 6rem of
+  internal padding. A section heading sits 2rem above its content.
+- **Home, the desk:** the whole page sits on the dotted desk (dots on a 22 px grid,
+  `desk-dots`).
+  - **Phones (below 768 px):** the letter comes first, then the stickers stacked (side by side and
+    wrapping, centered, 15rem each from 640 px), then "What we've made" and the frames in a row
+    that scrolls sideways and snaps each frame to the start, running to the screen's edges, each
+    15rem wide (`frame-strip`), tilted 2 degrees either way.
+  - **768 to 1279 px:** the letter tilts 1 degree back. The frames wrap in rows of three, each a
+    third of the width less the 1.5rem gaps, and the last row is centered.
+  - **From 1280 px (xl):** a three-column grid: the letter in the middle at up to 40rem
+    (`letter-width`) over three rows, the stickers under it in one row sharing its width, and the
+    five frames spread on both sides at their own offsets and 4 to 6 degree tilts: a client's
+    site and our game on the left, Amber, Flint and a narrower Honk on the right. The "What we've
+    made" heading is visually hidden here; the frames speak for themselves.
+  - **Lower half:** still on the desk, "How we work" in a white frame beside the contact letter,
+    stacked on phones and 5 to 7 from 1024 px, the frame tilted 1 degree, the letter 1 degree
+    back.
+- **/services:** the price list opens the page instead of a panel (see the Ledger Rule).
+- **Lists over grids:** the download rows, the price list and the 404 destinations are ruled
+  lists, one item per row, divided by hairlines. Free-stuff cards are one column, then two at
+  640 px. The work card splits 1 to 1.15 at 768 px. Highlights pair text and screenshot in two
+  columns at 768 px, alternating sides. The site checker's reasons are a ruled list too: a
+  text-colored rule on top, hairlines between, each reason's name in an 18rem column beside its
+  explanation from 768 px.
 - **Site checker:** the address bar sits in a panel at the top, inside the page's hero before a
   check and in its own short panel with the checked address after one. The result is a grid in
   the 64rem column from 1024 px: the verdict and its actions on the left, the receipt card at
@@ -388,49 +463,75 @@ right-aligned, so the figures compare at a glance.
   actions. The details under it are three columns from 1024 px (scores, companies, what can't be
   used) and one above another on phones.
 - **Phones:** button pairs stack full width (`buttonStack`), because neither label fits half the
-  width. Every link and disclosure is at least 2.75rem tall (`touch-target`). The navigation drops
-  to its two most-needed links, "Free stuff" and "Contact".
-- **Breakpoints:** Tailwind's defaults, 640, 768 and 1024 px.
+  width. Every link and disclosure is at least 2.75rem tall (`touch-target`). The navigation's
+  three links take their own row under the logo.
+- **Breakpoints:** Tailwind's defaults, 640, 768, 1024 and 1280 px; the desk is the one layout that
+  changes at 1280.
 
-**The Slab Rule.** Every page opens with a panel and closes with one. Between them, the
-content sits on the page background in a narrower column.
+**The Desk Rule.** The home page is a desk, not a slab: the letter, frames and stickers are
+objects laid on a dotted surface, each a little off straight, and the page closes on the desk with
+the contact letter rather than a panel.
+
+**The Slab Rule.** Every page but the home page closes with a panel, and every page but the home
+page and /services opens with one. Between them, the content sits on the page background in a
+narrower column.
+
+**The Ledger Rule.** /services opens on its price list, not a panel: from 1024 px, the ledger
+column starts on the 5xl edge (the header's text edge) and the work column's panel runs beside it
+to the 6xl edge. Below 1024 px the ledger comes first, then the work. The ledger is not sticky;
+the steps of a project sit under the work panel to balance the columns.
 
 **The One Line Rule.** Text is as short as the job allows. Where a paragraph would explain, one
 line says it, and the picture or the next step does the rest.
 
 ## Elevation & Depth
 
-Surfaces are flat. Depth comes from tonal steps (page, then surface, then raised, inside panels)
-and from 1 px borders, not from shadows. The only shadows belong to screenshots that sit loose in
-a stack: they're physical objects laid on the specimen, so they cast deep, soft shadows, deeper
-the higher they sit. Screenshots that sit in a card or beside text lie flat, with a hairline edge.
-Nothing lights them from behind: a hero's picture and the home page's enclosures sit on the
-plain panel, and the work card's screenshots sit on the plain card in the dark theme, with no
-tint. There is no glow anywhere, in either theme. The site checker's receipt is flat like any
-card: a 1 px border on the surface color.
+Off the desk, surfaces are flat. Depth comes from tonal steps (page, then surface, then raised,
+inside panels) and from 1 px borders. The only shadows there belong to screenshots that sit loose
+in a stack, deeper the higher they sit; screenshots that sit in a card or beside text lie flat,
+with a hairline edge. On the desk, everything is a loose object, so everything casts a soft,
+blurred drop shadow in black: the letter deepest, the frames and the logo tile next, the stickers
+lightest. Nothing lights anything from behind, and there is no glow, in either theme. The site
+checker's receipt is flat like any card: a 1 px border on the surface color.
 
 ### Shadow Vocabulary
 
+- **Letter** (Tailwind `shadow-2xl` in black at 30%: `0 25px 50px -12px`): the desk's letter and
+  the contact letter.
+- **Frame** (`shadow-xl` in black at 30%: `0 20px 25px -5px, 0 8px 10px -6px`): every photo frame,
+  "How we work" included; the logo tile takes it at 40%.
+- **Sticker** (`shadow-lg` in black at 25%: `0 10px 15px -3px, 0 4px 6px -4px`): the stickers.
 - **Screenshot** (`0 25px 50px -12px`, in black at 25 to 50%): every loose screenshot in a stack,
-  the home page's enclosures and the work card's pair. Use the lower opacities on light cards and
-  the higher ones on graphite and for the top of a stack.
+  the work card's pair and the fanned pairs in the /services work column. Use the lower
+  opacities on light cards and the higher ones on graphite and for the top of a stack.
 
 ### Named Rules
 
-**The Only Screenshots Cast Shadows Rule.** Cards, buttons, rows and panels never get a drop
-shadow. When a card needs to respond, it lifts 4 px and takes a pink edge; a row fills with the
-surface color.
+**The Soft Shadow Rule.** Shadows are soft and blurred, cast by objects laid loose on a surface:
+the desk's letter, frames, stickers and logo tile, and loose screenshots. Never a hard offset
+shadow. Off the desk, cards, buttons, rows and panels get no shadow at all; when a card needs to
+respond, it lifts 4 px and takes a pink edge, and a row fills with the surface color.
+
+**The Fanned Pair Rule.** A work entry's pictures are two real screenshots fanned: the wider at
+top left behind, the narrower at bottom right in front, each with a hairline border and the
+screenshot shadow. Client sites show in their light theme; our own tools follow the visitor's.
 
 ## Shapes
 
 Soft and rounded everywhere, with the radius growing with the size of the object. Buttons and
-chips are pills (`full`). Index pictures, the mark tile and code blocks get 0.5rem (`sm`).
-Screenshots and index rows get 0.75rem (`md`), cards get 1rem (`lg`), and panels and the work card
-get 1.5rem (`xl`). The focus outline gets 4 px (`focus`), 3 px away from the element. Edges are
-1 px hairlines in the border color. The site checker's receipt gets 1rem (`lg`) like any card,
-and its address field and Phone or Computer switch are pills (`full`). Pictures in cards and rows are cropped to 4:3 from the top.
-The work card's picture area clips its screenshots, so they run off the card's edge as if the card
-were cut from a bigger sheet, and the home page's enclosures sit a few degrees off straight.
+chips are pills (`full`). Code blocks get 0.5rem (`sm`). Screenshots, inside a frame or not, get
+0.75rem (`md`), cards and photo frames get 1rem (`lg`), and panels and the work card get 1.5rem
+(`xl`). On the desk the objects are rounder: the logo tile 1.4rem (`logo-tile`), the stickers
+1.6rem (`sticker`), the letters 1.75rem (`letter`). The focus outline gets 4 px (`focus`), 3 px
+away from the element. Edges are 1 px hairlines in the border color; the one thick edge is a
+sticker's 5 px rim (`sticker-rim`), which the logo tile shares as a ring. The site checker's
+receipt gets 1rem (`lg`) like any card, and its address field and Phone or Computer switch are
+pills (`full`). Pictures in cards and rows are cropped to 4:3 from the top, pictures in frames
+to 8:5 from the top. The work card's picture area clips its screenshots, so they run off the
+card's edge as if the card were cut from a bigger sheet.
+
+Things on the desk sit a little off straight: the letters 1 degree, the stickers 1 to 2, the
+frames 2 on phones and tablets and 4 to 6 on wide screens, the logo tile 6.
 
 The arrow is drawn, not typed: one SVG (`src/lib/Arrow.svelte`), a 2-unit round-capped stroke in
 the current color, sized to the text beside it.
@@ -444,15 +545,79 @@ Pressable pills. There are only two kinds, and pink is the main action.
 - **Shape:** fully rounded (`full`), with 0.75rem by 1.5rem of padding.
 - **Primary:** pastel pink with graphite text, and a 1 px `--accent-edge` border: deep rose in the
   light theme, where pastel pink alone is 1.4:1 on a panel, and the fill itself in the dark theme,
-  where it doesn't show. One per view, for the main action. Wherever contact
-  appears, the primary is "Message us on Threads" and email is the secondary. The one exception is
-  the download section, where each system's row has its own primary, since a visitor picks one.
+  where it doesn't show. One per view, for the main action. The one exception is the download
+  section, where each system's row has its own primary, since a visitor picks one.
 - **Secondary:** transparent with a 1 px control-edge border (`--control-border`) and medium
-  weight. Every other action beside the
-  primary one. Leaving for a client's site is secondary.
+  weight. Every other action beside the primary one. Leaving for a client's site is secondary.
 - **Hover:** the primary fades to 85% opacity. The secondary fills with the surface color.
 - **Focus:** a 2 px outline 3 px away, pastel pink on graphite and graphite on light backgrounds.
 - **Pairs:** side by side from 640 px; stacked full width and centered on phones (`buttonStack`).
+
+### Contact
+
+`src/lib/ContactActions.svelte`, the same wherever contact appears: the letter, the contact
+letter and every closing panel. Email leads: a primary "Email us" button, the address beside it
+as plain medium-weight text that selects whole with one click, and under them one small muted
+line offering a direct message on Instagram or Threads, the two names as inline links with a
+1 px `--accent-edge` underline.
+
+### The desk (home)
+
+The signature surface of the home page: the page background with dots in the border color on a
+22 px grid, graphite in the dark theme and paper in the light one. Everything on it is a loose
+object with a soft shadow and a slight tilt.
+
+### The letter (home)
+
+A card a step off the desk: the surface color (white on the light desk, graphite surface on the
+dark one, with its raised steps inside), 1.75rem corners, the letter shadow, tilted 1 degree from
+768 px. It holds the greeting in display type, two muted notes, the signature in medium italic,
+and the contact actions. The contact letter at the foot of the desk is the same object, with a
+headline instead of the greeting.
+
+- **Logo tile:** the studio's mark (graphite with a pink monogram), stuck on the letter's top
+  corner like a sticker: 5rem, rising to 6rem from 640 px and 7rem from 1280 px, 1.4rem corners,
+  a 5 px ring in the text color (off-white on the dark desk, graphite on the light one), the frame
+  shadow at 40%, and tilted 6 degrees. It sits over the top right on phones and tablets and over
+  the top left on wide screens. It's decoration, hidden from assistive technology.
+- **Highlighter stroke:** under the studio's name, a pink bar tilted 1.5 degrees behind the
+  word's lower part. In the light theme the bar is solid pastel pink, a third of the type's height,
+  and the word stays graphite. In the dark theme the word itself is pink and the bar is a thin
+  stroke at 40% opacity. One per page, on the name.
+
+### Photo frame (home)
+
+What the studio has made, as a photo on the desk. A frame is a link (to a page of this site, or
+to an outside one, marked `rel="external"`) holding an 8:5 screenshot cropped from the top with
+0.75rem corners, then the name (semibold) and one muted line saying what it is ("A website for a
+shipyard", "Our game, free").
+
+- **Surface:** the other theme's: white on the light desk, off-white (`off-white`) on the dark
+  one, with the tokens flipped inside it (the Flipped Frame Rule). 1rem corners, 0.5rem of
+  padding and 0.75rem under the label, the frame shadow.
+- **Hover:** with motion allowed, the frame straightens to 0 degrees and grows to 103% over
+  300 ms, easing out.
+- **Focus:** the frame itself takes the site's focus outline, drawn on the desk (pink on dark,
+  graphite on light). Anything focusable inside a frame is outlined in graphite.
+- **"How we work"** in the lower half is a frame too, with text instead of a picture: the
+  subheading, one line, itrium.id's own phone score, and a link to the site checker underlined in
+  `--accent-edge`.
+
+### Sticker (home)
+
+What the studio holds to: three die-cut stickers under the letter, "Honest", "Privacy first" and
+"Freebies".
+
+- **Surface:** the page's own surface inside a 5 px rim in the other theme's color: white with a
+  graphite rim on the light desk, graphite with an off-white rim on the dark one, so a sticker
+  never reads as a photo frame. 1.6rem corners, 0.875rem by 1.25rem of padding, the sticker
+  shadow, each at its own tilt.
+- **Content:** a bold title after a small pink dot (0.5rem, `--accent-edge`: pastel pink on dark,
+  deep rose on light), then one small muted line.
+- **Freebies:** the one sticker that is a link, to /free-stuff. Its title is underlined 2 px in
+  `--accent-edge`, 4 px below the text, with an arrow after it. On hover the inside fills with
+  `--elevated`. Its focus outline is drawn inside the rim (offset -6 px), so it follows the
+  sticker's shape instead of the rim's edge.
 
 ### Cards
 
@@ -469,36 +634,36 @@ Pressable pills. There are only two kinds, and pink is the main action.
 
 ### Panel
 
-The signature component. `PageHero` and `ClosingPanel` in `src/lib/`, the home page and the 404
-page all use it. A `.band` is a step off the page in either theme, rounded, inset and wider than
-the content: graphite surface in dark mode, paper elevated in light. It was graphite in both
-themes until that made the light theme a dark site with a light middle, every page's darkest
-shape its title. The pink primary button carries a deep rose edge, which is what gives it a shape
-on a light panel. A hero holds the title, an optional pink tagline, the introduction,
-buttons, and optionally the page's main picture on the plain panel, or a list of destinations
-(404). It
-never holds a label above the title. A closing panel ends the page with the next step.
+`PageHero` and `ClosingPanel` in `src/lib/`, the site checker's panels and the 404 page all use
+it. A `.band` is a step off the page in either theme, with 1.5rem corners, inset and wider than
+the content: graphite surface in dark mode, paper elevated in light. The pink primary button
+carries a deep rose edge, which is what gives it a shape on a light panel. A hero holds the title,
+an optional pink tagline, the introduction, buttons, and optionally the page's main picture on the
+plain panel, or a list of destinations (404). It never holds a label above the title. A closing
+panel ends the page with the next step.
 
-### The letter (home)
+### Price list (/services)
 
-The home panel opens with a greeting in display type, the studio's name in pink, then one muted
-note and a signature line: a short deep-rose rule and "The Itrium team" in small muted type. The
-contact pair follows. On wide screens three real screenshots, a client's site, the game and an
-application, sit behind the letter's right edge, tilted and shadowed, on the plain panel.
+A ruled two-currency ledger, not plan cards: column heads over one rule in the text color,
+hairline `--border` rows, a semibold group name, and each price right-aligned in bold tabular
+figures with a small muted "from" inline before it. A row whose kind the studio has built carries
+a rose "See one we built" link with the drawn arrow, anchored to its entry in the work column. On
+phones the heads go and Rp and US$ say which is which.
 
-### Index
+### Work column (/services)
 
-Four rows in the home panel under the letter, one per thing the studio does. Each row is a link: a
-4:3 picture (the studio mark on pink for advice), a large title, one muted line, and the arrow in
-pink. Rows are divided by hairlines. On hover the row fills with the surface color and the arrow
-moves 4 px right. The 404 page uses the same ruled-list form without pictures.
+A panel beside the price list, running to the 6xl edge. Each entry is a heading (the tagline), a
+rose byline, one muted line, then two real screenshots fanned in a 6:5 frame (the Fanned Pair
+Rule): for Lintech two of its pages, for our own tools Amber behind and a 3:4 crop of Flint in
+front. The pictures are hidden from assistive technology; the entry's rose link with the arrow
+goes onward.
 
 ### Work card
 
-A client's site, opened up. Text is on the left: the tagline as the heading, the client's name as
-a pink byline after it, a summary, fact chips, and "See more" with the arrow. The right side has
-two screenshots fanned out and running off the edge, on a 25% pink tint in the light theme and on
-the plain card in the dark one, where a tint turns a muddy mauve.
+A client's site, opened up, on the client's own page. Text is on the left: the tagline as the
+heading, the client's name as a pink byline after it, a summary, fact chips, and "See more" with
+the arrow. The right side has two screenshots fanned out and running off the edge, on a 25% pink
+tint in the light theme and on the plain card in the dark one, where a tint turns a muddy mauve.
 Client sites always appear in their light theme. The card never repeats a screenshot the hero
 above it already shows.
 
@@ -518,15 +683,16 @@ of links to all releases, full steps and the source closes it.
 
 ### Navigation
 
-Four text links in the header, muted, turning to the text color on hover. There's no active
-state. On phones only "Free stuff" and "Contact" stay. A pink skip link sits off screen and drops
-in from the top on focus.
+Three text links in the header beside the logo, "Services", "Freebies" and "Contact", small,
+medium weight and muted, turning to the text color on hover, each at least 2.75rem tall. There's
+no active state. On phones all three take their own row under the logo; there's no menu, since a
+menu would need a script. A pink skip link sits off screen and drops in from the top on focus.
 
 ### Inline links
 
 Text links are underlined 2 px thick and 4 px below the text, in pink (deep rose on light
-backgrounds), and turn rose text on hover. Action lines ("See more", a card's action) are rose
-text with the arrow, which moves 4 px right on hover.
+backgrounds and inside frames), and turn rose text on hover. Action lines ("See more", a card's
+action) are rose text with the arrow, which moves 4 px right on hover.
 
 ### Address bar (site checker)
 
@@ -618,17 +784,28 @@ view.
 
 ### Do:
 
-- **Do** open and close every page with a panel, and keep the content between them in
-  the 64rem column.
+- **Do** lay the home page out as a desk: the letter in the middle, frames around it, stickers
+  under it, each a little off straight, with soft shadows.
+- **Do** give a desk object the other theme's surface when it should stand apart from the letter
+  (frames, sticker rims), and flip the tokens inside it.
+- **Do** close every page but the home page with a panel, and open every page but the home page
+  and /services with one; keep the content between them in the 64rem column.
+- **Do** give a price row whose kind we've built a rose "See one we built" link with the arrow,
+  anchored to its entry in the work column.
+- **Do** show work outside the desk as a fanned pair of real screenshots: wider behind at top
+  left, narrower in front at bottom right.
 - **Do** set section headings with `sectionHeading`: a real heading in sentence case, a clear size
   step above the text under it.
 - **Do** put a byline after its heading, never above it.
-- **Do** make Threads the primary action wherever contact appears, with email beside it.
+- **Do** lead every contact point with email: the pink "Email us" button and the address, with a
+  quiet line offering a direct message under them.
 - **Do** use the drawn arrow (`Arrow.svelte`) wherever a link points onward.
 - **Do** use real screenshots as the imagery, each in the theme that matches the visitor (or
   light, for client sites), with its width and height set so the page doesn't jump.
 - **Do** check every new color pairing against every surface it sits on, including raised cards
-  inside a panel in the dark theme.
+  inside a panel in the dark theme, frames and stickers.
+- **Do** keep focus visible on every surface: pink on graphite, graphite on light surfaces and
+  inside frames.
 - **Do** keep motion in CSS and gated on reduced motion (`prefers-reduced-motion: no-preference`
   or `motion-safe`), and movement only. A revealed section rises 2rem but never fades, so text
   below the fold keeps full contrast. The site checker's wait screen is the one exception: its
@@ -647,18 +824,22 @@ view.
 
 ### Don't:
 
-- **Don't** use pink as decoration: no pink backgrounds or borders that don't mark something.
-- **Don't** light pictures from behind with a glow or radial gradient; screenshots sit on the
-  plain panel.
+- **Don't** use pink as decoration: no pink backgrounds or borders that don't mark something, and
+  no second accent color.
+- **Don't** light pictures from behind with a glow or radial gradient. The desk's dots are the one
+  background pattern.
 - **Don't** put a small uppercase label, eyebrow or kicker above a heading.
 - **Don't** type arrows or chevrons as characters.
 - **Don't** use `#000000` or a pure black and white palette. Graphite is `#2b2b2b`.
 - **Don't** put white text on pink, or pastel pink text or lines on a light background.
+- **Don't** use pink for focus inside a photo frame; it's graphite there.
 - **Don't** add gradient text, stock 3D shapes, logo walls, "trusted by" strips, invented
-  metrics, rows of icon cards or a values grid.
+  metrics, rows of icon cards or a values grid. Values are stickers on the desk.
 - **Don't** write a paragraph where one line will do.
 - **Don't** add autoplaying full-bleed media, scroll-jacking, or type sized to show off.
-- **Don't** give cards, buttons, rows or panels drop shadows. Only screenshots cast them.
+- **Don't** use a hard offset shadow anywhere. Shadows are soft and blurred.
+- **Don't** give cards, buttons, rows or panels drop shadows off the desk. Only loose screenshots
+  cast them there.
 - **Don't** add a second typeface, inline styles, `data:` URLs, scripts, or anything loaded from
   another domain.
 - **Don't** fill an emphasized figure with pink or set it in pink; underline it.
