@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ContactActions from '#lib/ContactActions.svelte';
 	import type { Picture } from '@sveltejs/enhanced-img';
 	import Arrow from '#lib/Arrow.svelte';
 	import { resolve } from '$app/paths';
@@ -17,7 +18,7 @@
 	import honkPadLight from '#lib/screenshots/honk-pad-light.webp?w=400;558&enhanced';
 	import honkPadDark from '#lib/screenshots/honk-pad-dark.webp?w=400;558&enhanced';
 	import honkDark from '#lib/screenshots/main-dark.webp?w=400;800;1200;1600;2224&enhanced';
-	import { buttonStack, primaryButton, secondaryButton, sectionHeading } from '#lib/styles.js';
+	import { primaryButton, sectionHeading } from '#lib/styles.js';
 	import { measured, shows, toolScore } from '#lib/scores.js';
 	import {
 		AMBER,
@@ -128,10 +129,7 @@
 					<p class="mt-5 flex items-center gap-3 text-sm font-medium text-muted">
 						<span class="h-px w-8 bg-accent-edge" aria-hidden="true"></span>{LETTER.signature}
 					</p>
-					<div class="mt-9 {buttonStack}">
-						<a href={THREADS_URL} rel="external" class={primaryButton}>Message us on Threads</a>
-						<a href="mailto:{EMAIL}" class={secondaryButton}>Email us</a>
-					</div>
+					<div class="mt-9"><ContactActions /></div>
 				</div>
 				<!-- The enclosures: a client's site, a game and an application, tucked behind the note's
 				     right edge. Only where there's room; on phones the index's pictures do this job.
@@ -333,11 +331,7 @@
 				{CONTACT_HEADING}
 			</h2>
 			<p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{CONTACT_BODY}</p>
-			<div class="mt-8 {buttonStack}">
-				<!-- Threads leads: most clients first meet us there. Email is for whoever prefers it. -->
-				<a href={THREADS_URL} rel="external" class={primaryButton}>Message us on Threads</a>
-				<a href="mailto:{EMAIL}" class={secondaryButton}>{EMAIL}</a>
-			</div>
+			<div class="mt-8"><ContactActions /></div>
 			<p class="mt-6 max-w-xl leading-relaxed text-muted">{CONTACT_HINT}</p>
 		</div>
 	</div>

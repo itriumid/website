@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import Arrow from '#lib/Arrow.svelte';
 	import ClosingPanel from '#lib/ClosingPanel.svelte';
+	import ContactActions from '#lib/ContactActions.svelte';
 	import Screenshot from '#lib/Screenshot.svelte';
 	import Seo from '#lib/Seo.svelte';
 	import amberDark from '#lib/screenshots/amber-dark.webp?w=400;800;1200;1440&enhanced';
@@ -11,19 +12,17 @@
 	import lintechFacility from '#lib/screenshots/lintech-facility-light.webp?w=400;800;1200;1440&enhanced';
 	import splitBillDark from '#lib/screenshots/split-bill-dark.webp?w=400;800;1200;1440&enhanced';
 	import splitBillLight from '#lib/screenshots/split-bill-light.webp?w=400;800;1200;1440&enhanced';
-	import { buttonStack, primaryButton, secondaryButton, sectionHeading } from '#lib/styles.js';
+	import { secondaryButton, sectionHeading } from '#lib/styles.js';
 	import {
 		AMBER,
 		BUILT,
 		CONTACT_BODY,
 		CONTACT_HEADING,
 		CONTACT_HINT,
-		EMAIL,
 		FLINT,
 		LINTECH,
 		PRICING,
 		SCORES,
-		THREADS_URL,
 		WORK
 	} from '#lib/content.js';
 
@@ -72,10 +71,7 @@
 		</p>
 		<p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">{PRICING.introduction}</p>
 		<p class="mt-4 max-w-xl font-medium">{PRICING.currencies}</p>
-		<div class="mt-8 {buttonStack}">
-			<a href={THREADS_URL} rel="external" class={primaryButton}>Message us on Threads</a>
-			<a href="mailto:{EMAIL}" class={secondaryButton}>{EMAIL}</a>
-		</div>
+		<div class="mt-8"><ContactActions /></div>
 
 		<!-- One ruled list, like a printed price list: rupiah and dollars side by side. On phones the
 		     column heads go, and Rp and US$ say which is which; screen readers hear each price's column. -->
@@ -320,10 +316,6 @@
 		{CONTACT_HEADING}
 	</h2>
 	<p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{CONTACT_BODY}</p>
-	<div class="mt-8 {buttonStack}">
-		<!-- Threads leads: most clients first meet us there. Email is for whoever prefers it. -->
-		<a href={THREADS_URL} rel="external" class={primaryButton}>Message us on Threads</a>
-		<a href="mailto:{EMAIL}" class={secondaryButton}>{EMAIL}</a>
-	</div>
+	<div class="mt-8"><ContactActions /></div>
 	<p class="mt-6 max-w-xl leading-relaxed text-muted">{CONTACT_HINT}</p>
 </ClosingPanel>

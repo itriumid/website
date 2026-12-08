@@ -167,6 +167,12 @@ export const FREE_PROMISE =
 export const GRAY_AREA =
 	'The honest answer in software usually starts with "it depends". That\'s why our color is graphite, not black: a gray, with pink running through it.';
 
+// How to reach us, wherever a page asks: email first, a direct message offered under it.
+export const CONTACT = {
+	email: 'Email us',
+	dm: { before: "Rather send a DM? We're on ", and: ' and ', after: '.' }
+};
+
 export const CONTACT_HEADING = "Tell us what you're stuck on.";
 export const CONTACT_BODY = "We'll tell you honestly whether we can help.";
 // Under the contact buttons: what to send, so a first message doesn't need a second one.
