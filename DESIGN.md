@@ -183,6 +183,25 @@ components:
   segmented-tab-selected:
     backgroundColor: '{colors.graphite}'
     textColor: '{colors.paper}'
+  ledger-row:
+    padding: '1rem 0'
+    typography: '{typography.body}'
+  ledger-price:
+    typography: '{typography.figure}'
+  ledger-row-link:
+    textColor: '{colors.rose-text}'
+    typography: '{typography.small}'
+    height: '{spacing.touch-target}'
+  work-column:
+    backgroundColor: '{colors.paper-elevated}'
+    textColor: '{colors.graphite}'
+    rounded: '{rounded.xl}'
+    padding: '{spacing.card-feature}'
+  work-column-dark:
+    backgroundColor: '{colors.graphite-surface}'
+    textColor: '{colors.off-white}'
+  screenshot-fanned:
+    rounded: '{rounded.md}'
 ---
 
 # Design System: itrium.id
@@ -203,7 +222,9 @@ Rules:
 - The Two Borders Rule. `--border` is for lines nothing depends on: card edges, dividers,
 - The One Typeface Rule. Plus Jakarta Sans does everything.
 - The No Kicker Rule. A heading is the first thing in its block.
-- The Slab Rule. Every page opens with a panel and closes with one.
+- The Slab Rule. Every page closes with a panel, and every page but /services opens with one.
+- The Ledger Rule. /services opens on its price list, not a panel: the ledger on the left from the 5xl edge, the work column's panel beside it to the 6xl edge.
+- The Fanned Pair Rule. A work entry shows two screenshots fanned: the wider behind at top left, the narrower in front at bottom right.
 - The One Line Rule. Text is as short as the job allows.
 - The Only Screenshots Cast Shadows Rule. Cards, buttons, rows and panels never get a drop shadow.
 - The Problem Rose Rule. Code rose colors only a count or score that marks a problem: a score
@@ -211,7 +232,7 @@ Rules:
 - The Tabular Figures Rule. A number that lines up with others is bold, tabular and
 - The Streamed Page Rule. A page that waits on work still runs no script. It answers with one
   Elevation:
-- Screenshot: 0 25px 50px -12px
+- Screenshot: 0 25px 50px -12px (the only shadow; front of a fanned pair at 0.3, behind at 0.25)
   Don't:
 - Don't use pink as decoration: no pink backgrounds or borders that don't mark something.
 - Don't light pictures from behind with a glow or radial gradient; screenshots sit on the
@@ -235,4 +256,6 @@ Rules:
   Map: src/lib/
   Map: src/lib/Downloads.svelte
   Map: src/lib/check/
+  Map: src/routes/services/+page.svelte
   Full: .impeccable/design-full.md (read a section when you need its detail)
+  Newer here: where design-full.md disagrees with this file or the sidecar, these win. As of 2026-12-08: /services opens on the ledger beside the work column, not a panel; the price list's "from" sits inline; the header has three links (Services, Free stuff, Contact), all shown on phones; /work redirects to /services#built.

@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 2,
-	"generatedAt": "2026-12-03T12:00:00Z",
+	"generatedAt": "2026-12-08T12:00:00Z",
 	"title": "Design System: itrium.id",
 	"extensions": {
 		"colorMeta": {
@@ -143,7 +143,7 @@
 		"typographyMeta": {
 			"display": {
 				"displayName": "Display",
-				"purpose": "Every page's title in its panel, the home greeting included; 3rem on phones. In the greeting the studio's name is pink."
+				"purpose": "Every page's title, the home greeting included; 3rem on phones. In its panel on every page but /services, where \"Services\" sits on the page at the top of the ledger column. In the greeting the studio's name is pink."
 			},
 			"headline": {
 				"displayName": "Headline",
@@ -159,11 +159,11 @@
 			},
 			"subheading": {
 				"displayName": "Subheading",
-				"purpose": "A highlight's heading beside its screenshot; bold for free-stuff card names and download systems; semibold for a price list's group names."
+				"purpose": "A highlight's heading beside its screenshot, and a work entry's tagline in the /services work column; bold for free-stuff card names and download systems. A price list's group names step down to 1.25rem semibold."
 			},
 			"title": {
 				"displayName": "Title",
-				"purpose": "Small card headings and a price list's item names, semibold."
+				"purpose": "Small card headings and a price list's item names, semibold (1.125rem on phones, 1rem from 768 px beside the prices)."
 			},
 			"lead": {
 				"displayName": "Lead",
@@ -187,7 +187,7 @@
 			},
 			"figure": {
 				"displayName": "Figure",
-				"purpose": "Numbers people compare (receipt lines, scores, prices): bold, tabular, right-aligned."
+				"purpose": "Numbers people compare (receipt lines, scores, prices): bold, tabular, right-aligned. Ledger prices rise to 1.125rem from 768 px, with a small muted \"from\" inline before them."
 			},
 			"figure-total": {
 				"displayName": "Figure total",
@@ -198,7 +198,7 @@
 			{
 				"name": "screenshot",
 				"value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
-				"purpose": "Loose screenshots in a stack: the home enclosures and the work card pair. Raise to 0.4 or 0.5 on graphite and for the top of a stack. Nothing else casts a shadow, and nothing glows behind them."
+				"purpose": "Loose screenshots in a stack: the home enclosures, the work card pair, and the fanned pairs in the /services work column (behind at 0.25, front at 0.3). Raise to 0.4 or 0.5 on graphite and for the top of a stack. Nothing else casts a shadow, and nothing glows behind them."
 			}
 		],
 		"motion": [
@@ -301,9 +301,17 @@
 		{
 			"name": "Price List",
 			"kind": "custom",
-			"description": "A ruled two-currency list on /pricing, not plan cards: column heads over one graphite (--text) rule, hairline --border rows, a semibold group name, and each price right-aligned in bold tabular numerals with a small muted \"from\" above. On phones the heads go and both prices sit under the name.",
-			"html": "<div class=\"ds-prices\"><div class=\"ds-prices-row ds-prices-head\" aria-hidden=\"true\"><span>What we build</span><span>In Indonesia</span><span>Outside Indonesia</span></div><h2 class=\"ds-prices-group\">Build</h2><ul class=\"ds-prices-list\"><li class=\"ds-prices-row\"><div class=\"ds-prices-name\"><h3>Company website</h3><p>Up to eight pages, in light and dark, quick on a phone.</p></div><p class=\"ds-prices-cell\"><span class=\"ds-prices-from\">from</span><span class=\"ds-prices-amount\">Rp 3,500,000</span></p><p class=\"ds-prices-cell\"><span class=\"ds-prices-from\">from</span><span class=\"ds-prices-amount\">US$500</span></p></li></ul></div>",
-			"css": ".ds-prices { max-width: 64rem; font-family: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif; color: var(--text, #f2f2f2); } .ds-prices-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 2rem; } .ds-prices-head { display: none; padding-bottom: 0.75rem; border-bottom: 1px solid var(--text, #f2f2f2); font-size: 0.875rem; font-weight: 600; color: var(--muted, #aaaaaa); } .ds-prices-group { margin: 2rem 0 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; } .ds-prices-list { list-style: none; margin: 0.5rem 0 0; padding: 0; } .ds-prices-list .ds-prices-row { align-items: baseline; padding: 1.25rem 0; border-bottom: 1px solid var(--border, #474747); } .ds-prices-name { grid-column: span 2; } .ds-prices-name h3 { margin: 0; font-size: 1.125rem; font-weight: 600; } .ds-prices-name p { margin: 0.25rem 0 0; max-width: 36rem; line-height: 1.625; color: var(--muted, #aaaaaa); } .ds-prices-cell { margin: 0; } .ds-prices-cell:last-child { text-align: right; } .ds-prices-from { margin-right: 0.25rem; font-size: 0.875rem; color: var(--muted, #aaaaaa); } .ds-prices-amount { font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; } @media (min-width: 768px) { .ds-prices-row { grid-template-columns: 1fr 11rem 11rem; gap: 0.75rem 2rem; } .ds-prices-head { display: grid; } .ds-prices-head span + span, .ds-prices-cell { text-align: right; } .ds-prices-name { grid-column: auto; } .ds-prices-name h3 { font-size: 1.25rem; } .ds-prices-from { display: block; margin-right: 0; } .ds-prices-amount { font-size: 1.25rem; } }"
+			"description": "A ruled two-currency ledger on /services, not plan cards: column heads over one graphite (--text) rule, hairline --border rows, a semibold group name, and each price right-aligned in bold tabular numerals with a small muted \"from\" inline before it. A row whose kind we've built carries a rose \"See one we built\" link with the drawn arrow, anchored to its entry in the work column. On phones the heads go and Rp and US$ say which is which.",
+			"html": "<div class=\"ds-prices\"><div class=\"ds-prices-row ds-prices-head\" aria-hidden=\"true\"><span>What we build</span><span>In Indonesia</span><span>Outside Indonesia</span></div><h2 class=\"ds-prices-group\">Build</h2><ul class=\"ds-prices-list\"><li class=\"ds-prices-row\"><h3 class=\"ds-prices-name\">Company website</h3><p class=\"ds-prices-cell\"><span class=\"ds-prices-from\">from</span> <span class=\"ds-prices-amount\">Rp 3,500,000</span></p><p class=\"ds-prices-cell\"><span class=\"ds-prices-from\">from</span> <span class=\"ds-prices-amount\">US$500</span></p><p class=\"ds-prices-body\">Up to eight pages, in light and dark, quick on a phone.</p><a class=\"ds-prices-link\" href=\"#lintech\">See one we built <svg class=\"ds-arrow\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 10h13M11 4.5 16.5 10 11 15.5\"/></svg></a></li></ul></div>",
+			"css": ".ds-prices { max-width: 40rem; font-family: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif; color: var(--text, #f2f2f2); } .ds-prices-row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; } .ds-prices-head { display: none; padding-bottom: 0.75rem; border-bottom: 1px solid var(--text, #f2f2f2); font-size: 0.875rem; font-weight: 600; color: var(--muted, #aaaaaa); } .ds-prices-group { margin: 3rem 0 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.025em; } .ds-prices-list { list-style: none; margin: 0.25rem 0 0; padding: 0; } .ds-prices-list .ds-prices-row { align-items: baseline; row-gap: 0.25rem; padding: 1rem 0; border-bottom: 1px solid var(--border, #474747); } .ds-prices-name { grid-column: span 2; margin: 0; font-size: 1.125rem; font-weight: 600; } .ds-prices-cell { margin: 0; white-space: nowrap; } .ds-prices-cell + .ds-prices-cell { text-align: right; } .ds-prices-from { font-size: 0.875rem; color: var(--muted, #aaaaaa); } .ds-prices-amount { font-weight: 700; font-variant-numeric: tabular-nums; } .ds-prices-body { grid-column: span 2; margin: 0; max-width: 36rem; line-height: 1.625; color: var(--muted, #aaaaaa); } .ds-prices-link { grid-column: span 2; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin: -0.5rem 0; font-size: 0.875rem; font-weight: 600; color: var(--accent-text, #febfca); text-decoration: underline; text-decoration-color: var(--accent-edge, #febfca); text-decoration-thickness: 2px; text-underline-offset: 4px; } .ds-prices-link:focus-visible { outline: 2px solid var(--focus, #febfca); outline-offset: 3px; border-radius: 4px; } .ds-arrow { display: inline-block; width: 1em; height: 1em; flex-shrink: 0; } @media (min-width: 768px) { .ds-prices-row { grid-template-columns: minmax(0,1fr) 10rem 8.5rem; } .ds-prices-head { display: grid; } .ds-prices-head span + span, .ds-prices-cell { text-align: right; } .ds-prices-name { grid-column: auto; font-size: 1rem; } .ds-prices-amount { font-size: 1.125rem; } .ds-prices-body, .ds-prices-link { grid-column: span 3; } }"
+		},
+		{
+			"name": "Work Column with Fanned Pair",
+			"kind": "custom",
+			"refersTo": "work-column",
+			"description": "The /services work column: a .band panel beside the ledger, running to the 6xl edge. Each entry is a heading (tagline), a rose byline, one muted line, then two real screenshots fanned in a 6:5 frame: the wider at top left behind, the narrower at bottom right in front (Lintech: two pages; ours: Amber behind, a 3:4 crop of Flint in front). The pictures are aria-hidden; the entry's rose link with the arrow goes onward.",
+			"html": "<section class=\"ds-work\"><h2>What we've built</h2><article><h3>Shipping, booked from a phone</h3><p class=\"ds-work-by\">Lintech Shipping</p><p class=\"ds-work-note\">A two-language site for a shipping company.</p><div class=\"ds-fan\" aria-hidden=\"true\"><span class=\"ds-fan-back\"></span><span class=\"ds-fan-front\"></span></div><a class=\"ds-work-link\" href=\"#\">See more <svg class=\"ds-arrow\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 10h13M11 4.5 16.5 10 11 15.5\"/></svg></a></article></section>",
+			"css": ".ds-work { max-width: 30rem; background: #f1f1f1; color: #2b2b2b; border-radius: 1.5rem; padding: 2.5rem; font-family: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif; } .ds-work h2 { margin: 0; font-size: 2.25rem; font-weight: 700; letter-spacing: -0.025em; } .ds-work h3 { margin: 2.5rem 0 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; } .ds-work-by { margin: 0.5rem 0 0; font-size: 0.875rem; font-weight: 600; color: #a84d60; } .ds-work-note { margin: 0.75rem 0 0; line-height: 1.625; color: #6b6b6b; } .ds-fan { position: relative; margin-top: 2rem; aspect-ratio: 6/5; } .ds-fan span { position: absolute; display: block; border-radius: 0.75rem; border: 1px solid #e4e4e4; background: #ffffff; } .ds-fan-back { top: 0; left: 0; width: 90%; aspect-ratio: 16/10; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); } .ds-fan-front { right: 0; bottom: 0; width: 44%; aspect-ratio: 3/4; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.3); } .ds-work-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin-top: 1rem; font-weight: 600; color: #a84d60; text-decoration: underline; text-decoration-color: #c46475; text-decoration-thickness: 2px; text-underline-offset: 4px; } .ds-work-link:focus-visible { outline: 2px solid #2b2b2b; outline-offset: 3px; border-radius: 4px; } .ds-arrow { display: inline-block; width: 1em; height: 1em; } @media (prefers-color-scheme: dark) { .ds-work { background: #343434; color: #f2f2f2; } .ds-work-by, .ds-work-link { color: #febfca; } .ds-work-link { text-decoration-color: #febfca; } .ds-work-note { color: #aaaaaa; } .ds-fan span { border-color: #4f4f4f; background: #3d3d3d; } .ds-work-link:focus-visible { outline-color: #febfca; } }"
 		},
 		{
 			"name": "Fact Chip",
@@ -316,8 +324,8 @@
 		{
 			"name": "Header Navigation",
 			"kind": "nav",
-			"description": "Four muted text links beside the logo, turning to the text color on hover; at least 44 px tall. Phones keep only Free stuff and Contact.",
-			"html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\">What we do</a><a href=\"#\">Our work</a><a href=\"#\">Free stuff</a><a href=\"#\">Contact</a></nav>",
+			"description": "Three muted text links beside the logo (Services, Free stuff, Contact), turning to the text color on hover; at least 44 px tall. On phones all three take their own row under the logo, spread across it; no menu, since a menu would need a script.",
+			"html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\">Services</a><a href=\"#\">Free stuff</a><a href=\"#\">Contact</a></nav>",
 			"css": ".ds-nav { display: flex; gap: 1.75rem; font-family: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; white-space: nowrap; } .ds-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted, #aaaaaa); text-decoration: none; transition: color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-nav a:hover { color: var(--text, #f2f2f2); } .ds-nav a:focus-visible { outline: 2px solid var(--focus, #febfca); outline-offset: 3px; border-radius: 4px; }"
 		},
 		{
@@ -347,12 +355,13 @@
 	],
 	"narrative": {
 		"northStar": "The Rhodonite Specimen",
-		"overview": "The site is a polished slice of the mineral it takes its palette from: a graphite matrix with pink veins running through it. Graphite is the body of the stone. It's the panels that open and close every page, the dark theme, and the text in the light one. Pink is the vein, and a vein runs through the stone for a reason: it marks what a visitor should find, such as a link, the main action, focus, a name, or the arrow that says a row goes somewhere. Everything else stays in the grays, because the gray is the message: very little in software is one size fits all, and the honest answer usually starts with \"it depends\".\n\nIt reads like a specimen on a bench, and like a letter left on it. The home page opens with a short signed note from the studio inside the panel, with real screenshots tucked behind it like enclosures, and an index of what the studio does underneath: four rows, each a door with a picture, a big title, one line and a drawn arrow. The real work does the persuading: client sites, applications and a game, shown as screenshots in their own themes. Text is kept light: one line where a paragraph used to be. The density is calm, with generous section spacing and a content column of about 64rem; the panels are a little wider, so they feel like slabs the content sits in. Components are soft and tactile: fully rounded buttons, cards with gently curved corners that lift and take a pink edge when a pointer touches them. Nothing performs for its own sake.\n\nThe system refuses five things. It isn't a generic SaaS landing page: no gradient text, stock 3D shapes, logo walls, \"trusted by\" strips, invented metrics, icon-card rows or values grids. It isn't an agency showreel: no autoplaying full-bleed media, no scroll-jacking, no type sized to show off. It's never pure black and white. Pink is never decoration. And no heading wears a small label above it.",
+		"overview": "The site is a polished slice of the mineral it takes its palette from: a graphite matrix with pink veins running through it. Graphite is the body of the stone. It's the panels that open and close the pages, the dark theme, and the text in the light one. Pink is the vein, and a vein runs through the stone for a reason: it marks what a visitor should find, such as a link, the main action, focus, a name, or the arrow that says a row goes somewhere. Everything else stays in the grays, because the gray is the message: very little in software is one size fits all, and the honest answer usually starts with \"it depends\".\n\nIt reads like a specimen on a bench, and like a letter left on it. The home page opens with a short signed note from the studio inside the panel, with real screenshots tucked behind it like enclosures, and an index of what the studio does underneath: four rows, each a door with a picture, a big title, one line and a drawn arrow. The real work does the persuading: client sites, applications and a game, shown as screenshots in their own themes. On /services the price list sits beside the work it has bought, so a visitor reads a price and sees one we built in the same glance. Text is kept light: one line where a paragraph used to be. The density is calm, with generous section spacing and a content column of about 64rem; the panels are a little wider, so they feel like slabs the content sits in. Components are soft and tactile: fully rounded buttons, cards with gently curved corners that lift and take a pink edge when a pointer touches them. Nothing performs for its own sake.\n\nThe system refuses five things. It isn't a generic SaaS landing page: no gradient text, stock 3D shapes, logo walls, \"trusted by\" strips, invented metrics, icon-card rows or values grids. It isn't an agency showreel: no autoplaying full-bleed media, no scroll-jacking, no type sized to show off. It's never pure black and white. Pink is never decoration. And no heading wears a small label above it.",
 		"keyCharacteristics": [
-			"Panels (`.band`) open and close every page, a step off the page in either theme: graphite surface in dark, paper elevated in light.",
+			"Panels (`.band`) close every page and open every page but /services, a step off the page in either theme: graphite surface in dark, paper elevated in light. /services opens on its price ledger, with the work column's panel beside it.",
 			"One accent, pastel pink, with a deep rose for text and a separate one for lines on light backgrounds.",
 			"Light and dark follow the visitor's system. There's no toggle, because there's no script.",
 			"Section headings are real headings in sentence case, never small uppercase labels.",
+			"Work is shown as fanned screenshot pairs: the wider behind at top left, the narrower in front at bottom right.",
 			"Real screenshots are the imagery. They're the only things that cast shadows.",
 			"One drawn arrow, everywhere a link points onward.",
 			"Motion is CSS only: page cross-fades, sections rising into place, 4 px moves on hover, and one authored loop on the site checker's wait screen. All of it is off when a visitor asks for reduced motion.",
@@ -406,8 +415,18 @@
 			},
 			{
 				"name": "The Slab Rule",
-				"body": "Every page opens with a panel and closes with one. Between them, the content sits on the page background in a narrower column.",
+				"body": "Every page closes with a panel, and every page but /services opens with one. Between them, the content sits on the page background in a narrower column.",
 				"section": "layout"
+			},
+			{
+				"name": "The Ledger Rule",
+				"body": "/services opens on its price list, not a panel: from 1024 px, the ledger column starts on the 5xl edge (the header's text edge) and the work column's panel runs beside it to the 6xl edge. Below 1024 px the ledger comes first, then the work. The ledger is not sticky; the steps of a project sit under the work panel to balance the columns.",
+				"section": "layout"
+			},
+			{
+				"name": "The Fanned Pair Rule",
+				"body": "A work entry's pictures are two real screenshots fanned: the wider at top left behind, the narrower at bottom right in front, each with a hairline border and the screenshot shadow. Client sites show in their light theme; our own tools follow the visitor's.",
+				"section": "elevation"
 			},
 			{
 				"name": "The One Line Rule",
@@ -426,7 +445,9 @@
 			}
 		],
 		"dos": [
-			"Do open and close every page with a panel, and keep the content between them in the 64rem column.",
+			"Do close every page with a panel, and open every page but /services with one; keep the content between them in the 64rem column.",
+			"Do give a price row whose kind we've built a rose \"See one we built\" link with the arrow, anchored to its entry in the work column.",
+			"Do show work as a fanned pair of real screenshots: wider behind at top left, narrower in front at bottom right.",
 			"Do set section headings with `sectionHeading`: a real heading in sentence case, a clear size step above the text under it.",
 			"Do put a byline after its heading, never above it.",
 			"Do make Threads the primary action wherever contact appears, with email beside it.",
