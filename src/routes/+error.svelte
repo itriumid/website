@@ -8,7 +8,7 @@
 	const missing = $derived(page.status === 404);
 	// Where a stale link most likely meant to go.
 	const places = [
-		{ label: 'Free stuff', href: resolve('/free-stuff') },
+		{ label: 'Freebies', href: resolve('/free-stuff') },
 		{ label: 'Services', href: resolve('/services') },
 		{ label: 'Contact', href: resolve('/#contact') },
 		{ label: 'Home', href: resolve('/') }

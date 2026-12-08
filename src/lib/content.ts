@@ -26,33 +26,26 @@ export const LETTER = {
 // The free stuff link's label, under the home page's free stuff section and on /free-stuff.
 const SEE_FREE_STUFF = 'See everything we make for free';
 
-// Under the note, one row per thing we do, each leading to what comes next: a conversation, our
-// work, the free stuff, or the game. Each row's picture is set in the markup.
-type IndexRow = { id: string; title: string; note: string } & (
-	{ page: '/services' | '/tall-order' } | { hash: `#${string}` }
-);
-
-export const INDEX: IndexRow[] = [
-	{
-		id: 'advice',
-		title: 'Advice',
-		note: 'Plain answers. The first conversation is free.',
-		hash: '#contact'
+// The home page is a desk: the letter in the middle, what we've made around it in white frames,
+// and what we hold to on stickers under it. `made` labels each framed picture (the picture
+// itself is set in the markup); `values` are the stickers, the last of which leads to the free
+// stuff. Each claim must stay true of the site: "Privacy first" repeats NO_TRACKING's promise.
+export const DESK = {
+	made: {
+		heading: "What we've made",
+		lintech: 'A website for a shipyard',
+		tallOrder: 'Our game, free',
+		amber: 'Our list app, free',
+		flint: 'Everyday web tools, free',
+		honk: 'A soundboard, free'
 	},
-	{
-		id: 'projects',
-		title: 'Websites and applications',
-		note: "Built to order. Before we start, we agree on the price and on what it will and won't do.",
-		page: '/services'
-	},
-	{
-		id: 'free',
-		title: 'Free applications and tools',
-		note: 'Amber, Honk, Hindsight and more. No account, no advertisements.',
-		hash: '#free-stuff'
-	},
-	{ id: 'games', title: 'Games', note: 'Felterra: Tall Order, free to play.', page: '/tall-order' }
-];
+	values: {
+		heading: 'What we hold to',
+		honest: { title: 'Honest', body: "The price, and what it won't do, agreed before we start." },
+		privacy: { title: 'Privacy first', body: 'No cookies, no analytics, no trackers here.' },
+		free: { title: 'Freebies', body: 'Apps, tools and a game, free for anyone.' }
+	}
+};
 
 // Everything we make for free, grouped by where it runs rather than by what it is: whether
 // something is an application or a tool matters less to a visitor than whether they have to
@@ -127,7 +120,7 @@ export const FREE_STUFF = {
 	title: 'Free stuff: everything Itrium makes for free',
 	description:
 		'Free applications, tools and games from Itrium, for your browser, Mac, Windows and Linux. No account, no advertisements, and nothing that tracks you.',
-	label: 'Free stuff',
+	label: 'Freebies',
 	heading: 'Everything we make for free',
 	introduction:
 		'Applications, tools and games that anyone can use at no cost. No account, no advertisements, and nothing about you leaves your device. Some open right in your browser; others you download once.',

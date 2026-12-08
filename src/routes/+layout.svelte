@@ -46,7 +46,7 @@
 	</a>
 	<nav aria-label="Main" class="w-full sm:w-auto">
 		<ul
-			class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-sm font-medium whitespace-nowrap text-muted sm:justify-start sm:gap-7"
+			class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium whitespace-nowrap text-muted sm:gap-7"
 		>
 			<li>
 				<a
@@ -61,7 +61,7 @@
 					href={resolve('/free-stuff')}
 					class="-my-1 inline-flex min-h-11 items-center transition-colors hover:text-text"
 				>
-					Free stuff
+					Freebies
 				</a>
 			</li>
 			<li>

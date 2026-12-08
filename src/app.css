@@ -192,6 +192,107 @@ html {
 }
 
 /*
+ * The home page's desk: a dotted graphite (or paper) surface, the letter on it, and what we've
+ * made around it in photo frames. The frames take the other theme's surface, which is what makes
+ * the page colorful without a second accent: off-white frames on the dark desk, white ones on the
+ * paper desk. Inside a frame the tokens flip too, so text-muted stays readable: muted gray
+ * #6B6B6B is 4.9:1 on the dark mode frame (#F2F2F2) and 5.3:1 on white.
+ */
+.desk {
+	background-image: radial-gradient(var(--border) 1px, transparent 1.5px);
+	background-size: 22px 22px;
+}
+
+.letter {
+	--bg: var(--surface);
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+	.letter {
+		--bg: #343434;
+		--surface: #3d3d3d;
+		--border: #4f4f4f;
+	}
+}
+
+.frame {
+	--bg: #ffffff;
+	--text: #2b2b2b;
+	--muted: #6b6b6b;
+	--border: #e4e4e4;
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+	.frame {
+		--bg: #f2f2f2;
+	}
+}
+
+/*
+ * A die-cut sticker: the page's own surface inside a thick rim in the other theme's color, so it
+ * never reads as one of the photo frames. The dot before its title is pink on dark and deep rose
+ * on light (3.4:1 on white), as a pink line is.
+ */
+.sticker {
+	border: 5px solid #2b2b2b;
+	background-color: var(--surface);
+	color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+	.sticker {
+		border-color: #f2f2f2;
+		background-color: var(--bg);
+	}
+}
+
+.sticker-dot::before {
+	content: '';
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-right: 0.5rem;
+	border-radius: 9999px;
+	background-color: var(--accent-edge);
+	vertical-align: middle;
+}
+
+/*
+ * A highlighter stroke under a word. On dark the word is pink over a faint pink stroke; on light
+ * it stays graphite over a solid pastel stroke, since pastel pink text can't be read on paper.
+ */
+.highlight {
+	position: relative;
+	isolation: isolate;
+}
+
+.highlight::after {
+	content: '';
+	position: absolute;
+	inset: auto -0.1em 0.08em -0.06em;
+	z-index: -1;
+	height: 0.36em;
+	border-radius: 0.2em;
+	background-color: var(--accent);
+	rotate: -1.5deg;
+}
+
+@media (prefers-color-scheme: dark) {
+	.highlight {
+		color: var(--accent);
+	}
+
+	.highlight::after {
+		height: 0.16em;
+		opacity: 0.4;
+	}
+}
+
+/*
  * Motion, in CSS only, and only for visitors who haven't asked for less. Pages cross-fade into
  * each other, and sections rise into place as they scroll in. Content is visible throughout:
  * a browser without scroll-driven animations simply shows it, never a blank page.
