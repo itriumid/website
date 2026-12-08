@@ -115,6 +115,7 @@
 		'Plus Jakarta Sans Variable', 'Plus Jakarta Sans Fallback', ui-sans-serif, system-ui, sans-serif;
 	--color-bg: var(--bg);
 	--color-surface: var(--surface);
+	--color-elevated: var(--elevated);
 	--color-border: var(--border);
 	--color-text: var(--text);
 	--color-muted: var(--muted);
@@ -233,6 +234,12 @@ html {
 	.frame {
 		--bg: #f2f2f2;
 	}
+}
+
+/* Focus inside a frame is graphite, since pink is 1.4:1 on the dark mode frame. A frame that is
+   itself a link keeps the pink outline: that outline is drawn on the desk, not on the frame. */
+.frame :focus-visible {
+	outline-color: var(--text);
 }
 
 /*

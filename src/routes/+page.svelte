@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Arrow from '#lib/Arrow.svelte';
 	import ContactActions from '#lib/ContactActions.svelte';
 	import type { Picture } from '@sveltejs/enhanced-img';
 	import { resolve } from '$app/paths';
@@ -76,7 +77,7 @@
 			page: '/work/lintech-shipping',
 			light: lintechHome,
 			tilt: '-rotate-2 xl:-rotate-6',
-			place: 'xl:col-start-1 xl:row-start-1 xl:mt-6 xl:mr-6'
+			place: 'xl:col-start-1 xl:row-start-1 xl:mt-16 xl:mr-6'
 		},
 		{
 			name: AMBER.name,
@@ -111,7 +112,7 @@
 			light: honkPadLight,
 			dark: honkPadDark,
 			tilt: '-rotate-2 xl:rotate-6',
-			place: 'xl:col-start-3 xl:row-start-3 xl:row-span-2 xl:mt-10 xl:ml-24 xl:w-48'
+			place: 'xl:col-start-3 xl:row-start-3 xl:row-span-2 xl:mt-10 xl:ml-12 xl:w-48 2xl:ml-24'
 		}
 	];
 
@@ -141,7 +142,7 @@
 			>
 				<!-- Our mark, stuck on the letter's corner like a sticker. -->
 				<span
-					class="absolute -top-7 right-6 size-20 rotate-6 overflow-hidden rounded-[1.4rem] shadow-xl ring-[5px] shadow-black/40 ring-text sm:size-24 xl:-top-12 xl:right-auto xl:-left-12 xl:size-28 xl:-rotate-6"
+					class="absolute -top-7 right-6 size-20 rotate-6 overflow-hidden rounded-[1.4rem] shadow-xl ring-[5px] shadow-black/40 ring-text sm:size-24 xl:-top-12 xl:right-auto xl:-left-8 xl:size-28 xl:-rotate-6"
 					aria-hidden="true"
 				>
 					<img src={mark} alt="" width="112" height="112" class="size-full scale-[1.07]" />
@@ -171,13 +172,21 @@
 							]}"
 						>
 							{#snippet text()}
-								<span class="sticker-dot block font-bold">{value.title}</span>
+								<span class="sticker-dot block font-bold">
+									<span
+										class={value.free
+											? 'underline decoration-accent-edge decoration-2 underline-offset-4'
+											: ''}
+									>
+										{value.title}
+									</span>{#if value.free}<Arrow class="ml-1.5 align-[-0.125em]" />{/if}
+								</span>
 								<span class="mt-1 block text-sm leading-snug text-muted">{value.body}</span>
 							{/snippet}
 							{#if value.free}
 								<a
 									href={resolve('/free-stuff')}
-									class="block rounded-[1.25rem] px-5 py-3.5 transition-colors hover:bg-surface"
+									class="block rounded-[1.25rem] px-5 py-3.5 transition-colors hover:bg-elevated focus-visible:outline-offset-[-6px]"
 								>
 									{@render text()}
 								</a>
@@ -189,7 +198,7 @@
 				</ul>
 			</section>
 
-			<!-- What we've made: one list, a swiped row on phones, a grid on tablets, and on wide
+			<!-- What we've made: one list, a swiped row on phones, a grid on tablets (its last row centered), and on wide
 		     screens spread around the letter (the list steps aside with display: contents, so each
 		     frame takes its own place in the desk's grid). -->
 			<section aria-labelledby="made" class="mt-14 xl:contents">
@@ -201,17 +210,19 @@
 					{DESK.made.heading}
 				</h2>
 				<ul
-					class="-mx-3 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pt-6 pb-8 sm:-mx-5 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-2 xl:contents"
+					class="-mx-3 flex snap-x snap-mandatory scroll-px-5 gap-6 overflow-x-auto px-5 pt-6 pb-8 sm:-mx-5 sm:scroll-px-8 sm:px-8 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-2 xl:contents"
 				>
 					{#each made as frame (frame.name)}
-						<li class="w-60 shrink-0 snap-start md:w-auto {frame.place}">
+						<li
+							class="w-60 shrink-0 snap-start md:w-auto md:max-xl:w-[calc((100%-3rem)/3)] {frame.place}"
+						>
 							{#snippet picture()}
 								<Screenshot
 									light={frame.light}
 									dark={frame.dark}
 									alt=""
 									lazy={false}
-									sizes="(min-width: 80rem) 16rem, 15rem"
+									sizes="(min-width: 80rem) 16rem, (min-width: 48rem) 30vw, 15rem"
 									class="aspect-[8/5] rounded-xl object-cover object-top"
 								/>
 								<span class="mt-2.5 block px-1 font-semibold">{frame.name}</span>
@@ -249,7 +260,7 @@
 		<section
 			id="how-we-work"
 			aria-labelledby="how"
-			class="frame reveal mx-auto w-full max-w-xl scroll-mt-8 rounded-2xl p-7 shadow-xl shadow-black/30 sm:p-9 md:rotate-2 lg:mt-20"
+			class="frame reveal mx-auto w-full max-w-xl scroll-mt-8 rounded-2xl p-7 shadow-xl shadow-black/30 sm:p-9 md:rotate-1 lg:mt-20"
 		>
 			<h2 id="how" class="text-2xl font-bold tracking-tight">How we work</h2>
 			<p class="mt-4 text-lg leading-relaxed">{GRAY_AREA}</p>
