@@ -33,7 +33,7 @@
 	Skip to content
 </a>
 
-<!-- On phones the links take their own row under the logo: all four don't fit beside it, and a
+<!-- On phones the links take their own row under the logo: they don't fit beside it, and a
      menu that opens and closes would need a script. -->
 <header
 	class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-6 sm:flex-nowrap sm:px-8"
@@ -54,14 +54,6 @@
 					class="-my-1 inline-flex min-h-11 items-center transition-colors hover:text-text"
 				>
 					Services
-				</a>
-			</li>
-			<li>
-				<a
-					href={resolve('/work')}
-					class="-my-1 inline-flex min-h-11 items-center transition-colors hover:text-text"
-				>
-					Our work
 				</a>
 			</li>
 			<li>

@@ -9,7 +9,7 @@
 	// Where a stale link most likely meant to go.
 	const places = [
 		{ label: 'Free stuff', href: resolve('/free-stuff') },
-		{ label: 'Our work', href: resolve('/work') },
+		{ label: 'Services', href: resolve('/services') },
 		{ label: 'Contact', href: resolve('/#contact') },
 		{ label: 'Home', href: resolve('/') }
 	];

@@ -68,16 +68,16 @@ type FreeItem = {
 	sourceUrl: string;
 } & ({ page: '/honk' | '/hindsight' | '/rhodonite' | '/tall-order' } | { url: string });
 
-export const AMBER: FreeItem = {
+export const AMBER = {
 	name: 'Amber',
 	summary: 'Lists for to-dos and bucket lists that stay on your device.',
 	platforms: 'In any browser',
 	url: 'https://amber.itrium.id',
 	label: 'Open Amber',
 	sourceUrl: 'https://github.com/itriumid/amber'
-};
+} satisfies FreeItem;
 
-export const FLINT: FreeItem = {
+export const FLINT = {
 	name: 'Flint',
 	summary:
 		'Small tools for everyday jobs: split a bill, make a QR code or a password, shrink a PDF, pick someone at random, and more. Works offline, with no account.',
@@ -85,7 +85,7 @@ export const FLINT: FreeItem = {
 	url: 'https://flint.itrium.id',
 	label: 'Open Flint',
 	sourceUrl: 'https://github.com/itriumid/flint'
-};
+} satisfies FreeItem;
 
 export const HONK_ITEM: FreeItem = {
 	name: 'Honk',
@@ -642,9 +642,9 @@ export const TALL_ORDER = {
 	sourceUrl: 'https://github.com/itriumid/felterra-tall-order'
 };
 
-// Client work, shown with each client's permission. /work lists every entry, and the home page's
-// "Our work" section shows them too, each with its `summary`; each has its own page at
-// /work/<slug>. Facts about a client (what they do, when the site went live) come from them, and
+// Client work, shown with each client's permission. /services lists every entry beside the price
+// list (/work redirects there), and the home page's "Our work" section shows them too, each with
+// its `summary`; each has its own page at /work/<slug>. Facts about a client (what they do, when the site went live) come from them, and
 // the page says only what we did. The process describes steps, never prices: an estimate is
 // written per project.
 // Tall Order's privacy policy and terms, at /tall-order/privacy and /tall-order/terms, linked
@@ -733,6 +733,20 @@ export const WORK = {
 		'What we have built for clients, shown with their permission. Each has its own page: what they needed, and what we made.'
 };
 
+// What we've built, beside the price list on /services: client work first, then the web tools we
+// build for ourselves, which show the same work. Each entry says which row of the list it is, from
+// the public list only: never what a client paid.
+export const BUILT = {
+	heading: "What we've built",
+	// A price row's link to its example beside the list.
+	rowLink: { lintech: 'See one we built', ours: 'See ones we built for ourselves' },
+	kind: (name: string, idr: string, usd: string) =>
+		`${name}, like this one, starts from ${idr}, or ${usd} outside Indonesia.`,
+	ours: 'And for ourselves',
+	oursBody: 'Web tools we build the same way and run ourselves. Anyone can use them, free.',
+	rest: 'Everything else we make for free'
+};
+
 export const LINTECH = {
 	title: 'Lintech Energy Shipping: a company website by Itrium',
 	description:
@@ -741,7 +755,7 @@ export const LINTECH = {
 	summary:
 		'A company website for a shipyard in East Java: two languages, a 360° view of the yard, and articles its team can publish themselves.',
 	tagline: 'A shipyard, online in two languages.',
-	// Shown as chips on its card, on the home page and on /work.
+	// Shown as chips on its card, on the home page.
 	facts: [
 		'Company website',
 		'Indonesian and English',
@@ -877,7 +891,8 @@ export const PRICING = {
 				{
 					name: 'A website your team updates',
 					body: 'Your team writes articles in an online editor, and the site publishes them by itself.',
-					price: { idr: 'Rp 7,500,000', usd: 'US$1,000' }
+					price: { idr: 'Rp 7,500,000', usd: 'US$1,000' },
+					example: 'lintech'
 				},
 				{
 					name: 'An online shop on Shopify',
@@ -897,7 +912,8 @@ export const PRICING = {
 				{
 					name: 'A shop or application built to order',
 					body: 'No platform fee, and it does exactly what you need. It costs more to build, so we estimate it after we talk.',
-					price: { ask: 'After a conversation' }
+					price: { ask: 'After a conversation' },
+					example: 'ours'
 				}
 			]
 		},
@@ -931,8 +947,11 @@ export const PRICING = {
 				}
 			]
 		}
-	] satisfies { heading: string; items: { name: string; body: string; price: Price }[] }[],
-	onward: 'Found yours? Tell us about your project on Threads',
+	] satisfies {
+		heading: string;
+		// `example` names an entry in BUILT, beside the list, that shows this kind of work.
+		items: { name: string; body: string; price: Price; example?: 'lintech' | 'ours' }[];
+	}[],
 	changes:
 		'Every project includes two rounds of changes. After that, changes come with looking after it, or are estimated one by one.',
 	// How we host a company website: a selling point, not something we sell, so it's kept out of the
