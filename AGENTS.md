@@ -77,12 +77,12 @@ conventions above.
 
 ## This repository
 
-The itrium.id website: pages (home, `/services`, `/free-stuff`, a page per free application or game, `/work` with a page per client, and the site checker at `/check`), SvelteKit with TypeScript and Tailwind CSS v4, on
+The itrium.id website: pages (home, `/services`, `/free-stuff`, a page per free application or game, a page per client under `/work` (`/work` itself redirects to `/services`, where client work sits beside the price list), and the site checker at `/check`), SvelteKit with TypeScript and Tailwind CSS v4, on
 Cloudflare Workers through `@sveltejs/adapter-cloudflare`. Cloudflare's Workers Builds deploys
 `main`, so **anything merged ships.**
 
 - **Most pages are prerendered; a few are rendered by the Worker.** The pages that show PageSpeed
-  scores (home, `/services`, `/free-stuff`, `/work`, `/work/lintech-shipping`) set
+  scores (home, `/services`, `/free-stuff`, `/work/lintech-shipping`) set
   `prerender = false` and ask the PageSpeed Worker for the scores on each visit
   (`src/lib/server/scores.ts`); the site has no binding to the KV namespace they're kept in, so
   nothing on it, previews included, can change them. `src/hooks.server.ts` gives those responses the headers `_headers` gives static files, so

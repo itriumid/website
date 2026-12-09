@@ -115,6 +115,7 @@
 		'Plus Jakarta Sans Variable', 'Plus Jakarta Sans Fallback', ui-sans-serif, system-ui, sans-serif;
 	--color-bg: var(--bg);
 	--color-surface: var(--surface);
+	--color-elevated: var(--elevated);
 	--color-border: var(--border);
 	--color-text: var(--text);
 	--color-muted: var(--muted);
@@ -174,8 +175,11 @@ html {
  * down to the palette's elevated off-white (#F1F1F1), where everything it holds still passes: text
  * 12.5:1, muted 4.7:1, rose text 4.8:1, the deep rose line 3.4:1, the control edge 4.0:1 and the
  * focus outline 12.5:1. It was graphite in both themes until that made light mode a dark site with
- * a light middle. In dark mode the page is graphite already, so the panel steps up to the card
- * gray to stay visible. Muted gray on the panel's cards (#3D3D3D) is 4.6:1, still level AA.
+ * a light middle. In dark mode the page is graphite already, so the panel steps up to the
+ * palette's rose-tinted surface (#352E31), and the cards inside it step up again to its elevated
+ * one (#41383C), where muted gray is 4.9:1 and the control edge 3.3:1. The cards' color is set on
+ * the panel's children, not the panel: --bg reads --surface on the element it's set on, so
+ * overriding both there would paint the panel itself the card color.
  */
 .band {
 	--bg: var(--elevated);
@@ -185,9 +189,125 @@ html {
 
 @media (prefers-color-scheme: dark) {
 	.band {
-		--bg: #343434;
-		--surface: #3d3d3d;
-		--border: #4f4f4f;
+		--bg: var(--surface);
+	}
+
+	.band > *,
+	.letter > * {
+		--surface: var(--elevated);
+	}
+}
+
+/*
+ * The home page's desk: a dotted graphite (or paper) surface, the letter on it, and what we've
+ * made around it in photo frames. The frames take the other theme, which is what makes the page
+ * colorful without a second accent: off-white frames on the dark desk, graphite ones on the paper
+ * desk, each holding the other theme's screenshot. Inside a frame every token flips with it, so
+ * text, muted text, links and focus read as they do on that theme's own page: muted gray #6B6B6B
+ * is 4.9:1 on the off-white frame (#F2F2F2), and #AAAAAA 6.6:1 on the graphite one (#2B2B2B).
+ */
+.desk {
+	background-image: radial-gradient(var(--border) 1px, transparent 1.5px);
+	background-size: 22px 22px;
+}
+
+.letter {
+	--bg: var(--surface);
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+/* In light mode a frame is graphite, with Rhodonite's dark text, and pastel pink for its lines and
+   links, as on the dark page. */
+.frame {
+	--bg: #2b2b2b;
+	--text: #f2f2f2;
+	--muted: #aaaaaa;
+	--border: #574a4f;
+	--accent-edge: #febfca;
+	--accent-text: #febfca;
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+/* In dark mode it is off-white, with the light theme's text, and deep rose for lines and text,
+   since pastel pink can't be read on it. */
+@media (prefers-color-scheme: dark) {
+	.frame {
+		--bg: #f2f2f2;
+		--text: #2b2b2b;
+		--muted: #6b6b6b;
+		--border: #e4e4e4;
+		--accent-edge: #c46475;
+		--accent-text: #a84d60;
+	}
+}
+
+/* Focus inside a frame takes the frame's text color, since the page's focus color is the frame's
+   own color turned around (pink is 1.4:1 on the off-white frame, graphite 1:1 on the graphite
+   one). A frame that is itself a link keeps the page's outline: that outline is drawn on the desk,
+   not on the frame. */
+.frame :focus-visible {
+	outline-color: var(--text);
+}
+
+/*
+ * A die-cut sticker: the page's own surface inside a thick rim in the other theme's color, so it
+ * never reads as one of the photo frames. The dot before its title is pink on dark and deep rose
+ * on light (3.4:1 on white), as a pink line is.
+ */
+.sticker {
+	border: 5px solid #2b2b2b;
+	background-color: var(--surface);
+	color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+	.sticker {
+		border-color: #f2f2f2;
+		background-color: var(--bg);
+	}
+}
+
+.sticker-dot::before {
+	content: '';
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-right: 0.5rem;
+	border-radius: 9999px;
+	background-color: var(--accent-edge);
+	vertical-align: middle;
+}
+
+/*
+ * A highlighter stroke under a word. On dark the word is pink over a faint pink stroke; on light
+ * it stays graphite over a solid pastel stroke, since pastel pink text can't be read on paper.
+ */
+.highlight {
+	position: relative;
+	isolation: isolate;
+}
+
+.highlight::after {
+	content: '';
+	position: absolute;
+	inset: auto -0.1em 0.08em -0.06em;
+	z-index: -1;
+	height: 0.36em;
+	border-radius: 0.2em;
+	background-color: var(--accent);
+	rotate: -1.5deg;
+}
+
+@media (prefers-color-scheme: dark) {
+	.highlight {
+		color: var(--accent);
+	}
+
+	.highlight::after {
+		height: 0.16em;
+		opacity: 0.4;
 	}
 }
 

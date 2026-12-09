@@ -26,33 +26,28 @@ export const LETTER = {
 // The free stuff link's label, under the home page's free stuff section and on /free-stuff.
 const SEE_FREE_STUFF = 'See everything we make for free';
 
-// Under the note, one row per thing we do, each leading to what comes next: a conversation, our
-// work, the free stuff, or the game. Each row's picture is set in the markup.
-type IndexRow = { id: string; title: string; note: string } & (
-	{ page: '/services' | '/tall-order' } | { hash: `#${string}` }
-);
-
-export const INDEX: IndexRow[] = [
-	{
-		id: 'advice',
-		title: 'Advice',
-		note: 'Plain answers. The first conversation is free.',
-		hash: '#contact'
+// The home page is a desk: the letter in the middle, what we've made around it in white frames,
+// and what we hold to on stickers under it. `made` labels each framed picture (the picture
+// itself is set in the markup); `values` are the stickers, the last of which leads to the free
+// stuff. Each claim must stay true of the site: "Privacy first" repeats NO_TRACKING's promise.
+export const DESK = {
+	made: {
+		heading: "What we've made",
+		lintech: 'A website for a shipyard',
+		tallOrder: 'Our game, free',
+		amber: 'Our list app, free, in your browser',
+		flint: 'Everyday web tools, free, in your browser',
+		// Read out after an outside frame's name, where the outward arrow shows it leaves this site.
+		opens: (host: string) => `, opens ${host}`,
+		honk: 'A soundboard, free'
 	},
-	{
-		id: 'projects',
-		title: 'Websites and applications',
-		note: "Built to order. Before we start, we agree on the price and on what it will and won't do.",
-		page: '/services'
-	},
-	{
-		id: 'free',
-		title: 'Free applications and tools',
-		note: 'Amber, Honk, Hindsight and more. No account, no advertisements.',
-		hash: '#free-stuff'
-	},
-	{ id: 'games', title: 'Games', note: 'Felterra: Tall Order, free to play.', page: '/tall-order' }
-];
+	values: {
+		heading: 'What we hold to',
+		honest: { title: 'Honest', body: "The price, and what it won't do, agreed before we start." },
+		privacy: { title: 'Privacy first', body: 'No cookies, no analytics, no trackers here.' },
+		free: { title: 'Freebies', body: 'Apps, tools and a game, free for anyone.' }
+	}
+};
 
 // Everything we make for free, grouped by where it runs rather than by what it is: whether
 // something is an application or a tool matters less to a visitor than whether they have to
@@ -68,16 +63,16 @@ type FreeItem = {
 	sourceUrl: string;
 } & ({ page: '/honk' | '/hindsight' | '/rhodonite' | '/tall-order' } | { url: string });
 
-export const AMBER: FreeItem = {
+export const AMBER = {
 	name: 'Amber',
 	summary: 'Lists for to-dos and bucket lists that stay on your device.',
 	platforms: 'In any browser',
 	url: 'https://amber.itrium.id',
 	label: 'Open Amber',
 	sourceUrl: 'https://github.com/itriumid/amber'
-};
+} satisfies FreeItem;
 
-export const FLINT: FreeItem = {
+export const FLINT = {
 	name: 'Flint',
 	summary:
 		'Small tools for everyday jobs: split a bill, make a QR code or a password, shrink a PDF, pick someone at random, and more. Works offline, with no account.',
@@ -85,7 +80,7 @@ export const FLINT: FreeItem = {
 	url: 'https://flint.itrium.id',
 	label: 'Open Flint',
 	sourceUrl: 'https://github.com/itriumid/flint'
-};
+} satisfies FreeItem;
 
 export const HONK_ITEM: FreeItem = {
 	name: 'Honk',
@@ -124,11 +119,11 @@ export const RHODONITE_ITEM: FreeItem = {
 };
 
 export const FREE_STUFF = {
-	title: 'Free stuff: everything Itrium makes for free',
+	title: 'Freebies: everything Itrium makes for free',
 	description:
 		'Free applications, tools and games from Itrium, for your browser, Mac, Windows and Linux. No account, no advertisements, and nothing that tracks you.',
-	label: 'Free stuff',
-	heading: 'Everything we make for free',
+	label: 'Freebies',
+	heading: 'Freebies',
 	introduction:
 		'Applications, tools and games that anyone can use at no cost. No account, no advertisements, and nothing about you leaves your device. Some open right in your browser; others you download once.',
 	more: SEE_FREE_STUFF,
@@ -166,6 +161,12 @@ export const FREE_PROMISE =
 // "How we work" in one line: why our color is a gray.
 export const GRAY_AREA =
 	'The honest answer in software usually starts with "it depends". That\'s why our color is graphite, not black: a gray, with pink running through it.';
+
+// How to reach us, wherever a page asks: email first, a direct message offered under it.
+export const CONTACT = {
+	email: 'Email us',
+	dm: { before: "Rather send a DM? We're on ", and: ' and ', after: '.' }
+};
 
 export const CONTACT_HEADING = "Tell us what you're stuck on.";
 export const CONTACT_BODY = "We'll tell you honestly whether we can help.";
@@ -642,9 +643,9 @@ export const TALL_ORDER = {
 	sourceUrl: 'https://github.com/itriumid/felterra-tall-order'
 };
 
-// Client work, shown with each client's permission. /work lists every entry, and the home page's
-// "Our work" section shows them too, each with its `summary`; each has its own page at
-// /work/<slug>. Facts about a client (what they do, when the site went live) come from them, and
+// Client work, shown with each client's permission. /services lists every entry beside the price
+// list (/work redirects there), and the home page's "Our work" section shows them too, each with
+// its `summary`; each has its own page at /work/<slug>. Facts about a client (what they do, when the site went live) come from them, and
 // the page says only what we did. The process describes steps, never prices: an estimate is
 // written per project.
 // Tall Order's privacy policy and terms, at /tall-order/privacy and /tall-order/terms, linked
@@ -733,19 +734,33 @@ export const WORK = {
 		'What we have built for clients, shown with their permission. Each has its own page: what they needed, and what we made.'
 };
 
+// What we've built, beside the price list on /services: client work first, then the web tools we
+// build for ourselves, which show the same work. Each entry says which row of the list it is, from
+// the public list only: never what a client paid.
+export const BUILT = {
+	heading: "What we've built",
+	// A price row's link to its example beside the list.
+	rowLink: { lintech: 'See one we built', ours: 'See ones we built for ourselves' },
+	kind: (name: string, idr: string, usd: string) =>
+		`${name}, like this one, starts from ${idr}, or ${usd} outside Indonesia.`,
+	ours: 'And for ourselves',
+	oursBody: 'Web tools we build the same way and run ourselves. Anyone can use them, free.',
+	rest: 'Everything else we make for free'
+};
+
 export const LINTECH = {
 	title: 'Lintech Energy Shipping: a company website by Itrium',
 	description:
-		'The website we built for PT. Lintech Energy Shipping, a shipyard and energy logistics company in East Java: two languages, light and dark, a 360° view of its shipyard, and articles its team can publish themselves.',
+		'The website we built for PT. Lintech Energy Shipping, a shipyard and energy logistics company in East Java: two languages, light and dark, a 360° view of its shipyard, and articles and job openings its team publishes themselves.',
 	name: 'Lintech Energy Shipping',
 	summary:
-		'A company website for a shipyard in East Java: two languages, a 360° view of the yard, and articles its team can publish themselves.',
+		'A company website for a shipyard in East Java: two languages, a 360° view of the yard, and articles and job openings its team publishes itself.',
 	tagline: 'A shipyard, online in two languages.',
-	// Shown as chips on its card, on the home page and on /work.
+	// Shown as chips on its card, on the home page.
 	facts: [
 		'Company website',
 		'Indonesian and English',
-		'Articles by its own team',
+		'Articles and jobs by its team',
 		'Live since October 2026'
 	],
 	introduction:
@@ -780,6 +795,14 @@ export const LINTECH = {
 		{
 			title: 'Articles without us',
 			body: 'The team writes articles in an online editor. The site rebuilds itself and publishes them within a few minutes.'
+		},
+		{
+			title: 'Job openings, posted by HR',
+			body: "HR posts an opening in the same editor. It gets its own page, which search engines can show as a job, sends applicants to the company's own application form, and leaves the site by itself after its last day."
+		},
+		{
+			title: 'Plans, labeled as plans',
+			body: 'The shipping page shows how a heavy load is moved, in drawings captioned as plans, with names and figures left out, so none of them passes for finished work.'
 		},
 		{
 			title: 'No new bills',
@@ -877,7 +900,8 @@ export const PRICING = {
 				{
 					name: 'A website your team updates',
 					body: 'Your team writes articles in an online editor, and the site publishes them by itself.',
-					price: { idr: 'Rp 7,500,000', usd: 'US$1,000' }
+					price: { idr: 'Rp 7,500,000', usd: 'US$1,000' },
+					example: 'lintech'
 				},
 				{
 					name: 'An online shop on Shopify',
@@ -897,7 +921,8 @@ export const PRICING = {
 				{
 					name: 'A shop or application built to order',
 					body: 'No platform fee, and it does exactly what you need. It costs more to build, so we estimate it after we talk.',
-					price: { ask: 'After a conversation' }
+					price: { ask: 'After a conversation' },
+					example: 'ours'
 				}
 			]
 		},
@@ -931,8 +956,11 @@ export const PRICING = {
 				}
 			]
 		}
-	] satisfies { heading: string; items: { name: string; body: string; price: Price }[] }[],
-	onward: 'Found yours? Tell us about your project on Threads',
+	] satisfies {
+		heading: string;
+		// `example` names an entry in BUILT, beside the list, that shows this kind of work.
+		items: { name: string; body: string; price: Price; example?: 'lintech' | 'ours' }[];
+	}[],
 	changes:
 		'Every project includes two rounds of changes. After that, changes come with looking after it, or are estimated one by one.',
 	// How we host a company website: a selling point, not something we sell, so it's kept out of the

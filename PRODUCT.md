@@ -14,7 +14,8 @@ wins by default: a page serves the audience it was made for, and the home page s
 - **Potential clients.** People and small businesses, mostly in Indonesia, who need help with
   software: a plain answer to a question, or an application, website or landing page built to
   order. Their job is to decide whether Itrium can help and is worth talking to. Success: they get
-  in touch, by email (`hello@itrium.id`) or a message on Threads; Discord is offered too.
+  in touch: by email first (`hello@itrium.id`), the one place to write at length; a direct
+  message on Instagram or Threads is offered quietly under it.
 - **Free-stuff users.** Anyone, anywhere, who wants a small application, tool or game that costs
   nothing and leaves their data alone. Their job is to find out what something does, check that it
   runs on their system, and get it. Success: they open it in the browser, or download and install
@@ -43,8 +44,9 @@ pink running through it.
 - Most clients find Itrium on Threads (`@itriumid`): the team replies to posts from people
   looking for a web developer, and the visitor follows that reply to the site, usually on a
   phone. The first thing they check is whether Itrium really builds websites, so a website is the
-  first proof they should see, and a reply on Threads is their most natural next step. Itrium is
-  also on Instagram (`@itriumid`), Discord and GitHub.
+  first proof they should see. Their next step is an email, where they can describe the job, add a
+  screenshot or a link, and get a considered answer; anyone who'd rather stay in the app they came
+  from can send a DM instead. Itrium is also on Instagram (`@itriumid`), Discord and GitHub.
 - Visitors arrive at a prerendered, script-free site on phones and computers. Every interaction is
   plain HTML: links, anchors, downloads, selectable text. Nothing on the page runs code.
 - Browser tools (Amber, Flint) need JavaScript, so they run on their own subdomains

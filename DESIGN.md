@@ -3,10 +3,10 @@ name: itrium.id
 description: Graphite, with pink running through it. The front page of an Indonesian software studio.
 colors:
   graphite: '#2b2b2b'
-  graphite-surface: '#343434'
-  graphite-border: '#474747'
-  graphite-raised: '#3d3d3d'
-  graphite-raised-border: '#4f4f4f'
+  graphite-surface: '#352e31'
+  graphite-border: '#574a4f'
+  graphite-raised: '#41383c'
+  graphite-raised-border: '#574a4f'
   off-white: '#f2f2f2'
   muted-gray-on-dark: '#aaaaaa'
   pastel-pink: '#febfca'
@@ -33,12 +33,6 @@ typography:
     fontSize: '2.25rem'
     fontWeight: 700
     lineHeight: 1.1
-    letterSpacing: '-0.025em'
-  index-title:
-    fontFamily: "'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: '2.25rem'
-    fontWeight: 700
-    lineHeight: 1.25
     letterSpacing: '-0.025em'
   tagline:
     fontFamily: "'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif"
@@ -100,6 +94,9 @@ rounded:
   md: '0.75rem'
   lg: '1rem'
   xl: '1.5rem'
+  logo-tile: '1.4rem'
+  sticker: '1.6rem'
+  letter: '1.75rem'
   full: '9999px'
 spacing:
   gutter-panel: '0.75rem'
@@ -111,6 +108,11 @@ spacing:
   touch-target: '2.75rem'
   content-width: '64rem'
   panel-width: '72rem'
+  letter-width: '40rem'
+  desk-width: '80rem'
+  desk-dots: '22px'
+  frame-strip: '15rem'
+  sticker-rim: '5px'
 components:
   button-primary:
     backgroundColor: '{colors.pastel-pink}'
@@ -142,20 +144,40 @@ components:
     textColor: '{colors.off-white}'
     rounded: '{rounded.xl}'
     width: '{spacing.panel-width}'
-  index-row:
-    rounded: '{rounded.md}'
-    padding: '1.5rem 0.75rem'
-    typography: '{typography.index-title}'
-  index-row-hover:
-    backgroundColor: '{colors.graphite-raised}'
   chip-fact:
     textColor: '{colors.graphite}'
     rounded: '{rounded.full}'
     padding: '0.25rem 0.75rem'
-  mark-tile:
-    backgroundColor: '{colors.pastel-pink}'
-    rounded: '{rounded.sm}'
-    size: '3rem'
+  letter:
+    backgroundColor: '{colors.paper-surface}'
+    textColor: '{colors.graphite}'
+    rounded: '{rounded.letter}'
+    padding: '4rem 3rem 2.25rem'
+    width: '{spacing.letter-width}'
+  letter-dark:
+    backgroundColor: '{colors.graphite-surface}'
+    textColor: '{colors.off-white}'
+  photo-frame:
+    backgroundColor: '{colors.graphite}'
+    textColor: '{colors.off-white}'
+    rounded: '{rounded.lg}'
+    padding: '0.5rem 0.5rem 0.75rem'
+    width: '{spacing.frame-strip}'
+  photo-frame-dark:
+    backgroundColor: '{colors.off-white}'
+    textColor: '{colors.graphite}'
+  sticker:
+    backgroundColor: '{colors.paper-surface}'
+    textColor: '{colors.graphite}'
+    rounded: '{rounded.sticker}'
+    padding: '0.875rem 1.25rem'
+  sticker-dark:
+    backgroundColor: '{colors.graphite}'
+    textColor: '{colors.off-white}'
+  logo-tile:
+    backgroundColor: '{colors.graphite}'
+    rounded: '{rounded.logo-tile}'
+    size: '5rem'
   skip-link:
     backgroundColor: '{colors.pastel-pink}'
     textColor: '{colors.graphite}'
@@ -183,6 +205,25 @@ components:
   segmented-tab-selected:
     backgroundColor: '{colors.graphite}'
     textColor: '{colors.paper}'
+  ledger-row:
+    padding: '1rem 0'
+    typography: '{typography.body}'
+  ledger-price:
+    typography: '{typography.figure}'
+  ledger-row-link:
+    textColor: '{colors.rose-text}'
+    typography: '{typography.small}'
+    height: '{spacing.touch-target}'
+  work-column:
+    backgroundColor: '{colors.paper-elevated}'
+    textColor: '{colors.graphite}'
+    rounded: '{rounded.xl}'
+    padding: '{spacing.card-feature}'
+  work-column-dark:
+    backgroundColor: '{colors.graphite-surface}'
+    textColor: '{colors.off-white}'
+  screenshot-fanned:
+    rounded: '{rounded.md}'
 ---
 
 # Design System: itrium.id
@@ -190,49 +231,68 @@ components:
 <!-- impeccable:design-map -->
 
 Name: itrium.id
-Colors: primary: pastel-pink #febfca; neutral: graphite #2b2b2b; primary: deep-rose #c46475; primary: rose-text #a84d60; neutral: graphite-surface #343434; neutral: graphite-border #474747 (+13 more in the sidecar)
-Fonts: Plus Jakarta Sans Variable (display, headline, index-title, tagline, subheading, title, lead, body, button, small, verdict, figure, figure-total)
-Spacing: gutter-panel 0.75rem, gutter-phone 1.25rem, gutter-wide 2rem, card 1.5rem, card-feature 2.5rem, section 5rem, touch-target 2.75rem, content-width 64rem, panel-width 72rem
-Radius: focus 4px, sm 0.5rem, md 0.75rem, lg 1rem, xl 1.5rem, full 9999px
+Colors: primary: pastel-pink #febfca; neutral: graphite #2b2b2b; primary: deep-rose #c46475; primary: rose-text #a84d60; neutral: graphite-surface #352e31; neutral: off-white #f2f2f2; neutral: paper-surface #ffffff (+12 more in the sidecar)
+Fonts: Plus Jakarta Sans Variable (display, headline, tagline, subheading, title, lead, body, button, small, verdict, figure, figure-total)
+Spacing: gutter-panel 0.75rem, gutter-phone 1.25rem, gutter-wide 2rem, card 1.5rem, card-feature 2.5rem, section 5rem, touch-target 2.75rem, content-width 64rem, panel-width 72rem, letter-width 40rem, desk-width 80rem, desk-dots 22px, frame-strip 15rem, sticker-rim 5px
+Radius: focus 4px, sm 0.5rem, md 0.75rem, lg 1rem, xl 1.5rem, logo-tile 1.4rem, sticker 1.6rem, letter 1.75rem, full 9999px
 North Star: "The Rhodonite Specimen"
 Rules:
 
-- The Vein Rule. Pink marks something: a link, the main action, focus, a name, or the way
-- The Graphite Text Rule. Text on pink is graphite, never white.
-- The Every-Surface Rule. Contrast is checked on every surface text sits on, raised cards and
-- The Two Borders Rule. `--border` is for lines nothing depends on: card edges, dividers,
+- The Vein Rule. Pink marks something: a link, the main action, focus, a name, or the way onward. Pink is the one accent: the primary button, the highlighter stroke, the sticker dots, link underlines.
+- The Graphite Text Rule. Text on pink is graphite, never white. On light backgrounds pink text is rose text (`--accent-text`) and pink lines are deep rose (`--accent-edge`); pastel pink is never text or a line there.
+- The Flipped Frame Rule. A photo frame takes the other theme: graphite #2b2b2b on the light desk, off-white #f2f2f2 on the dark one. Every token flips with it (text, muted, border, pink lines and text), it shows the other theme's screenshot, and focus inside it takes the frame's text color.
+- The Every-Surface Rule. Contrast is checked on every surface text sits on: raised cards and rows inside a panel, frames and stickers included.
+- The Two Borders Rule. `--border` is for lines nothing depends on: card edges, dividers, hairlines, the desk's dots. A button someone has to find gets `--control-border`.
 - The One Typeface Rule. Plus Jakarta Sans does everything.
 - The No Kicker Rule. A heading is the first thing in its block.
-- The Slab Rule. Every page opens with a panel and closes with one.
+- The Desk Rule. The home page is a desk, not a slab: a dotted surface with the letter (a step off the desk, tilted a degree), photo frames around it and die-cut stickers under it, closing on the contact letter.
+- The Slab Rule. Every page but home closes with a panel, and every page but home and /services opens with one.
+- The Ledger Rule. /services opens on its price list, not a panel: the ledger on the left from the 5xl edge, the work column's panel beside it to the 6xl edge.
+- The Fanned Pair Rule. A work entry shows two screenshots fanned: the wider behind at top left, the narrower in front at bottom right.
 - The One Line Rule. Text is as short as the job allows.
-- The Only Screenshots Cast Shadows Rule. Cards, buttons, rows and panels never get a drop shadow.
-- The Problem Rose Rule. Code rose colors only a count or score that marks a problem: a score
-- The One Figure Rule. A headline emphasizes one figure at most, the one its sentence leans on,
-- The Tabular Figures Rule. A number that lines up with others is bold, tabular and
-- The Streamed Page Rule. A page that waits on work still runs no script. It answers with one
+- The Soft Shadow Rule. Only loose objects cast shadows, always soft: the desk's letter, frames, stickers and logo tile, and loose screenshots. Never a hard offset shadow. Off the desk, cards, buttons, rows and panels are flat.
+- The Problem Rose Rule. Code rose colors only a count or score that marks a problem.
+- The One Figure Rule. A headline emphasizes one figure at most, the one its sentence leans on, with a 4 px `--accent-edge` underline.
+- The Tabular Figures Rule. A number that lines up with others is bold, tabular and right-aligned.
+- The Streamed Page Rule. A page that waits on work still runs no script. It answers with one streamed HTML response, and CSS (`:has`) shows the newest piece.
+  Desk (home):
+- Desk: the page background dotted in `--border` on a 22 px grid.
+- Letter: `--surface` from @itrium/palettes (white on light, graphite surface on dark), with `--elevated` and `--border` for what sits inside it, 1.75rem corners, tilted 1 degree from 768 px. The logo tile is stuck on its corner with a 5 px ring in the text color.
+- Photo frame: graphite on the light desk, off-white on the dark one, 1rem corners, an 8:5 screenshot, name and one muted line. Straightens and grows to 103% on hover, with motion allowed.
+- Sticker: the page's own surface inside a 5 px rim in the other theme's color (graphite on light, off-white on dark), 1.6rem corners, a pink dot (deep rose on light) before the bold title. Freebies is the one link: a 2 px `--accent-edge` underline, an arrow, a hover fill of `--elevated`, a focus ring drawn inside the rim.
+- Highlighter: on light, a solid pastel stroke under a graphite word; on dark, the word pink over a thin 40% stroke.
+- Layout: phones, the frames are a sideways scroll-snap strip (15rem each); 768 to 1279 px, a wrapped row of thirds with the last row centered; from 1280 px, spread around the letter in a three-column grid, the stickers in one row under it.
   Elevation:
-- Screenshot: 0 25px 50px -12px
+- Letter: shadow-2xl, black at 30% (0 25px 50px -12px)
+- Frame: shadow-xl, black at 30%; the logo tile at 40%
+- Sticker: shadow-lg, black at 25%
+- Screenshot: 0 25px 50px -12px (front of a fanned pair at 0.3, behind at 0.25)
   Don't:
-- Don't use pink as decoration: no pink backgrounds or borders that don't mark something.
-- Don't light pictures from behind with a glow or radial gradient; screenshots sit on the
+- Don't use pink as decoration, or add a second accent color.
+- Don't light pictures from behind with a glow or radial gradient; the desk's dots are the one background pattern.
 - Don't put a small uppercase label, eyebrow or kicker above a heading.
 - Don't type arrows or chevrons as characters.
 - Don't use `#000000` or a pure black and white palette.
 - Don't put white text on pink, or pastel pink text or lines on a light background.
-- Don't add gradient text, stock 3D shapes, logo walls, "trusted by" strips, invented
+- Don't use pink for focus inside a photo frame.
+- Don't add gradient text, stock 3D shapes, logo walls, "trusted by" strips, invented metrics, rows of icon cards or a values grid.
 - Don't write a paragraph where one line will do.
 - Don't add autoplaying full-bleed media, scroll-jacking, or type sized to show off.
-- Don't give cards, buttons, rows or panels drop shadows.
-- Don't add a second typeface, inline styles, `data:` URLs, scripts, or anything loaded from
+- Don't use a hard offset shadow anywhere, or give cards, buttons, rows or panels a shadow off the desk.
+- Don't add a second typeface, inline styles, `data:` URLs, scripts, or anything loaded from another domain.
 - Don't fill an emphasized figure with pink or set it in pink; underline it.
-- Don't show scores as gauges or in traffic-light colors. Code rose marks a problem figure,
+- Don't show scores as gauges or in traffic-light colors.
 - Don't make a check's own button pink beside a result; the result's main action is.
   Map: node_modules/@itrium/palettes/dist/palettes.css
   Map: src/app.css
   Map: .handbook/itrium/brand.md
   Map: src/lib/styles.ts
   Map: src/lib/Arrow.svelte
+  Map: src/lib/ContactActions.svelte
   Map: src/lib/
   Map: src/lib/Downloads.svelte
   Map: src/lib/check/
-  Full: .impeccable/design-full.md (read a section when you need its detail)
+  Map: src/routes/+page.svelte
+  Map: src/routes/services/+page.svelte
+  Full: .impeccable/design-full.md (read a section for its detail)
+  Current as of 2026-12-08: design-full.md, this file and the sidecar agree. The home page is the desk; contact leads with "Email us" everywhere; the header's links are Services, Freebies and Contact, all shown on phones; /work redirects to /services#built.

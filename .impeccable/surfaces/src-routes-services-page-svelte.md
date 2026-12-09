@@ -2,25 +2,25 @@
 version: 1
 slug: 'src-routes-services-page-svelte'
 primary_target: 'src/routes/services/+page.svelte'
-related_targets: []
+related_targets: ['src/routes/work/+page.svelte', 'src/lib/WorkCard.svelte']
 ---
 
-# /services (was /pricing)
+# /services (was /pricing; /work merged in on 2026-12-08)
 
-Mode: Persuade. Audience: potential clients, mostly Indonesian small businesses arriving from a Threads reply on a phone, and some overseas companies. Job: see what a site costs before writing to us, trust that the price buys quality, and get in touch. Action: message us on Threads (primary), email, or send a site for the free check. Proof: the page itself (no scripts, AA, fast), Lintech's case study, Flint and Amber. Constraints: every price is a starting estimate; no claims PRODUCT.md's evidence can't back; never mention any client's price or terms.
+Mode: Persuade. Audience: potential clients, mostly Indonesian small businesses arriving from a Threads reply on a phone, and some overseas companies. Job: see what a site costs and what we have actually built, trust that the price buys quality, and get in touch. Action: message us on Threads (primary), email, or send a site for the free check. Proof: client work (Lintech today, more later), Flint and Amber as web tools we built and run, the page itself (no scripts, AA, fast). Constraints: every price is a starting estimate; no claims PRODUCT.md's evidence can't back; never mention any client's price or terms ("a site like this starts from" quotes the public list only); /work redirects here, /work/<client> case studies stay; free-stuff items appear only where they prove a service, the rest stays on /free-stuff.
 
-Unresolved: none; every price and sentence was approved by the owner on 2026-12-03.
+Unresolved: none. The owner approved the work column's copy on 2026-12-08, with the built-to-order row's link reading "See ones we built for ourselves".
 
 ## Direction contract
 
-THESIS: The price list is the page. Every starting price sits on one ruled list, rupiah and dollars side by side, like a printed bilingual price list; it refuses the category default of three same-size plan cards with a highlighted "popular" tier.
+THESIS: The ledger beside the work. The price list stays on screen as a ruled index while the work it buys scrolls beside it; it refuses both three plan cards and a portfolio grid parked under a price table.
 
-OWN-WORLD: Rhodonite as on every itrium.id page: graphite text on off-white, the hero and closing as `.band` panels, Plus Jakarta Sans only. The list is hairline-ruled (`--border` rows, one graphite rule under the column heads), prices in bold tabular numerals right-aligned, group names as graphite text-2xl headings (rose would mark nothing), "from" set small and muted above each price. No cards, no shadows, no badges.
+OWN-WORLD: Rhodonite as on every itrium.id page. Left: the hairline-ruled two-currency ledger, graphite rule under the column heads, bold tabular prices, "from" small and muted. Right: the work column on the `.band` panel, rounded 24px, holding real screenshots (the only shadows on the page). Rows with an example carry a rose "see one we built" link to its entry. No cards inside cards, no badges, no kickers.
 
-STORY: The visitor learns these are starting estimates, finds their kind of project and its price in their own currency (new sites, a Shopify shop, a new version of an old site, fixing one, smaller jobs on their own such as business email or a second language, and looking after it), reads why hosting costs them nothing (a cost-saving choice, its own section after the list, handed over if we don't look after the site), what every site comes with and why it matters (AA, privacy, speed, ownership, with Shopify's exception said), what moves the price and what's paid to others, and messages us, right after the list or at the close, or asks for the free check.
+STORY: The visitor reads what things cost in their currency, sees beside it what we built (client work first, then Flint and Amber as what we build for ourselves), learns what a site like each starts from, reads how a project goes, hosting, what every site comes with, what moves the price, and messages us or runs the free check.
 
-FIRST VIEWPORT: Desktop 1440: header, then the hero panel with "Prices" at the site's page-title scale, the rose tagline, the estimate sentence and the currency line; the list's column heads (What we build / In Indonesia / Outside Indonesia) and its first Build rows start inside the fold. Phone: the hero, then rows stacked with both prices under each name. Primary action (Message us on Threads) closes the page in the closing panel, as on /work.
+FIRST VIEWPORT: Desktop 1440: header; left column on the 5xl edge with "Services" at page-title scale, rose tagline, estimate and currency lines, then Message us on Threads and the email button (above the list, since under a 1,900px list they would miss the fold), then the ledger's column heads and first Build rows; right, the panel out to the 6xl edge with "What we've built", Lintech's tagline and name in rose, and its two screenshots fanned large. The ledger is not sticky: the list is taller than any viewport, so "How a project goes" sits under the work panel to balance the columns instead. Phone: hero and buttons, the full ledger, then the work and the steps stacked. The closing panel repeats the action.
 
-FORM: The two-currency price list, position 3 on my ordered list of six, dealt as the lead. seed:9292b58aa6edaa77
+FORM: The ledger beside the work, position 6 on my ordered list of seven, dealt as the lead. seed:3706b05a3234c67d
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

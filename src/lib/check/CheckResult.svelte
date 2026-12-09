@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { CHECK, THREADS_URL } from '#lib/content.js';
+	import { CHECK, EMAIL } from '#lib/content.js';
 	import { primaryButton, secondaryButton } from '#lib/styles.js';
 	import { day, receipt, verdict, when } from '#lib/verdict.js';
 	import type { Result } from '../../../pagespeed/links.js';
@@ -85,8 +85,8 @@
 		<!-- On phones the receipt comes between the verdict and these; beside both on wide screens. -->
 		<div class="max-lg:order-last lg:col-start-1 lg:row-start-2">
 			<div class="check-noprint flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-				<!-- Threads leads wherever contact appears: most clients first meet us there. -->
-				<a href={THREADS_URL} rel="external" class="{primaryButton} justify-center">
+				<!-- Email leads wherever contact appears. -->
+				<a href="mailto:{EMAIL}" class="{primaryButton} justify-center">
 					{CHECK.actions.ask}
 				</a>
 				{#if signature}

@@ -33,7 +33,7 @@
 	Skip to content
 </a>
 
-<!-- On phones the links take their own row under the logo: all four don't fit beside it, and a
+<!-- On phones the links take their own row under the logo: they don't fit beside it, and a
      menu that opens and closes would need a script. -->
 <header
 	class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-6 sm:flex-nowrap sm:px-8"
@@ -46,7 +46,7 @@
 	</a>
 	<nav aria-label="Main" class="w-full sm:w-auto">
 		<ul
-			class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-sm font-medium whitespace-nowrap text-muted sm:justify-start sm:gap-7"
+			class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium whitespace-nowrap text-muted sm:gap-7"
 		>
 			<li>
 				<a
@@ -58,18 +58,10 @@
 			</li>
 			<li>
 				<a
-					href={resolve('/work')}
-					class="-my-1 inline-flex min-h-11 items-center transition-colors hover:text-text"
-				>
-					Our work
-				</a>
-			</li>
-			<li>
-				<a
 					href={resolve('/free-stuff')}
 					class="-my-1 inline-flex min-h-11 items-center transition-colors hover:text-text"
 				>
-					Free stuff
+					Freebies
 				</a>
 			</li>
 			<li>

@@ -22,7 +22,7 @@
      pink panel that runs off the card's edge (on graphite, the plain card: a pink tint there turns a
      muddy mauve). It shows pages the home page's hero doesn't, so the same
      screenshot never appears twice in one scroll. The whole card links to the case study. Shown on the
-     home page and on /work. Client sites are shown in their light theme, whatever ours. -->
+     home page. Client sites are shown in their light theme, whatever ours. -->
 <a
 	href={resolve('/work/lintech-shipping')}
 	class="group grid overflow-hidden rounded-3xl border border-border bg-surface transition hover:border-accent-edge motion-safe:hover:-translate-y-1 md:grid-cols-[1fr_1.15fr]"
