@@ -158,8 +158,8 @@ components:
     backgroundColor: '{colors.graphite-surface}'
     textColor: '{colors.off-white}'
   photo-frame:
-    backgroundColor: '{colors.paper-surface}'
-    textColor: '{colors.graphite}'
+    backgroundColor: '{colors.graphite}'
+    textColor: '{colors.off-white}'
     rounded: '{rounded.lg}'
     padding: '0.5rem 0.5rem 0.75rem'
     width: '{spacing.frame-strip}'
@@ -600,7 +600,8 @@ shipyard", "Our game, free").
 - **Hover:** with motion allowed, the frame straightens to 0 degrees and grows to 103% over
   300 ms, easing out.
 - **Focus:** the frame itself takes the site's focus outline, drawn on the desk (pink on dark,
-  graphite on light). Anything focusable inside a frame is outlined in graphite.
+  graphite on light). Anything focusable inside a frame is outlined in the frame's text color:
+  off-white in the graphite frame, graphite in the off-white one.
 - **"How we work"** in the lower half is a frame too, with text instead of a picture: the
   subheading, one line, itrium.id's own phone score, and a link to the site checker underlined in
   `--accent-edge`.
