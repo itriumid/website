@@ -807,8 +807,8 @@ view.
   light, for client sites), with its width and height set so the page doesn't jump.
 - **Do** check every new color pairing against every surface it sits on, including raised cards
   inside a panel in the dark theme, frames and stickers.
-- **Do** keep focus visible on every surface: pink on graphite, graphite on light surfaces and
-  inside frames.
+- **Do** keep focus visible on every surface: pink on graphite, graphite on light surfaces, and
+  the frame's text color inside a frame.
 - **Do** keep motion in CSS and gated on reduced motion (`prefers-reduced-motion: no-preference`
   or `motion-safe`), and movement only. A revealed section rises 2rem but never fades, so text
   below the fold keeps full contrast. The site checker's wait screen is the one exception: its
@@ -835,7 +835,7 @@ view.
 - **Don't** type arrows or chevrons as characters.
 - **Don't** use `#000000` or a pure black and white palette. Graphite is `#2b2b2b`.
 - **Don't** put white text on pink, or pastel pink text or lines on a light background.
-- **Don't** use pink for focus inside a photo frame; it's graphite there.
+- **Don't** use pink for focus inside a photo frame; it takes the frame's text color there.
 - **Don't** add gradient text, stock 3D shapes, logo walls, "trusted by" strips, invented
   metrics, rows of icon cards or a values grid. Values are stickers on the desk.
 - **Don't** write a paragraph where one line will do.
