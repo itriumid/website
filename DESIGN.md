@@ -158,8 +158,8 @@ components:
     backgroundColor: '{colors.graphite-surface}'
     textColor: '{colors.off-white}'
   photo-frame:
-    backgroundColor: '{colors.paper-surface}'
-    textColor: '{colors.graphite}'
+    backgroundColor: '{colors.graphite}'
+    textColor: '{colors.off-white}'
     rounded: '{rounded.lg}'
     padding: '0.5rem 0.5rem 0.75rem'
     width: '{spacing.frame-strip}'
@@ -240,7 +240,7 @@ Rules:
 
 - The Vein Rule. Pink marks something: a link, the main action, focus, a name, or the way onward. Pink is the one accent: the primary button, the highlighter stroke, the sticker dots, link underlines.
 - The Graphite Text Rule. Text on pink is graphite, never white. On light backgrounds pink text is rose text (`--accent-text`) and pink lines are deep rose (`--accent-edge`); pastel pink is never text or a line there.
-- The Flipped Frame Rule. A photo frame is a light surface in both themes (white on the light desk, off-white #f2f2f2 on the dark one), so its tokens flip to the light values inside it, and focus inside it is graphite.
+- The Flipped Frame Rule. A photo frame takes the other theme: graphite #2b2b2b on the light desk, off-white #f2f2f2 on the dark one. Every token flips with it (text, muted, border, pink lines and text), it shows the other theme's screenshot, and focus inside it takes the frame's text color.
 - The Every-Surface Rule. Contrast is checked on every surface text sits on: raised cards and rows inside a panel, frames and stickers included.
 - The Two Borders Rule. `--border` is for lines nothing depends on: card edges, dividers, hairlines, the desk's dots. A button someone has to find gets `--control-border`.
 - The One Typeface Rule. Plus Jakarta Sans does everything.
@@ -258,7 +258,7 @@ Rules:
   Desk (home):
 - Desk: the page background dotted in `--border` on a 22 px grid.
 - Letter: `--surface` from @itrium/palettes (white on light, graphite surface on dark), with `--elevated` and `--border` for what sits inside it, 1.75rem corners, tilted 1 degree from 768 px. The logo tile is stuck on its corner with a 5 px ring in the text color.
-- Photo frame: white on the light desk, off-white on the dark one, 1rem corners, an 8:5 screenshot, name and one muted line. Straightens and grows to 103% on hover, with motion allowed.
+- Photo frame: graphite on the light desk, off-white on the dark one, 1rem corners, an 8:5 screenshot, name and one muted line. Straightens and grows to 103% on hover, with motion allowed.
 - Sticker: the page's own surface inside a 5 px rim in the other theme's color (graphite on light, off-white on dark), 1.6rem corners, a pink dot (deep rose on light) before the bold title. Freebies is the one link: a 2 px `--accent-edge` underline, an arrow, a hover fill of `--elevated`, a focus ring drawn inside the rim.
 - Highlighter: on light, a solid pastel stroke under a graphite word; on dark, the word pink over a thin 40% stroke.
 - Layout: phones, the frames are a sideways scroll-snap strip (15rem each); 768 to 1279 px, a wrapped row of thirds with the last row centered; from 1280 px, spread around the letter in a three-column grid, the stickers in one row under it.

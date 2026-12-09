@@ -350,10 +350,12 @@ its color from the other theme's surfaces, never from a second hue.
 is rose text and pink lines are deep rose. Pastel pink is never text or a line there: on the light
 desk the highlighted name stays graphite over a pastel stroke.
 
-**The Flipped Frame Rule.** A photo frame is a light surface in both themes, so inside it the
-tokens flip to their light values: graphite text, muted gray on light, paper border, deep rose
-lines and rose text. Focus inside a frame is graphite, since pastel pink is 1.4:1 on the dark
-theme's off-white frame.
+**The Flipped Frame Rule.** A photo frame takes the other theme: graphite on the light desk,
+off-white on the dark one. Inside it every token flips with it, so it reads like that theme's own
+page: on the graphite frame, off-white text, muted #aaaaaa, pastel pink lines and links; on the
+off-white frame, graphite text, muted #6b6b6b, deep rose lines and rose text. It shows the other
+theme's screenshot too. Focus inside a frame takes the frame's text color, since the page's focus
+color is the frame's own color turned around.
 
 **The Every-Surface Rule.** Contrast is checked on every surface text sits on, raised cards and
 rows inside a panel, frames and stickers included, not only the page background. Body text needs
@@ -446,7 +448,7 @@ right-aligned, so the figures compare at a glance.
     five frames spread on both sides at their own offsets and 4 to 6 degree tilts: a client's
     site and our game on the left, Amber, Flint and a narrower Honk on the right. The "What we've
     made" heading is visually hidden here; the frames speak for themselves.
-  - **Lower half:** still on the desk, "How we work" in a white frame beside the contact letter,
+  - **Lower half:** still on the desk, "How we work" in a frame beside the contact letter,
     stacked on phones and 5 to 7 from 1024 px, the frame tilted 1 degree, the letter 1 degree
     back.
 - **/services:** the price list opens the page instead of a panel (see the Ledger Rule).
@@ -592,8 +594,8 @@ to an outside one, marked `rel="external"`) holding an 8:5 screenshot cropped fr
 0.75rem corners, then the name (semibold) and one muted line saying what it is ("A website for a
 shipyard", "Our game, free").
 
-- **Surface:** the other theme's: white on the light desk, off-white (`off-white`) on the dark
-  one, with the tokens flipped inside it (the Flipped Frame Rule). 1rem corners, 0.5rem of
+- **Surface:** the other theme's: graphite on the light desk, off-white (`off-white`) on the dark
+  one, holding the other theme's screenshot, with the tokens flipped inside it (the Flipped Frame Rule). 1rem corners, 0.5rem of
   padding and 0.75rem under the label, the frame shadow.
 - **Hover:** with motion allowed, the frame straightens to 0 degrees and grows to 103% over
   300 ms, easing out.

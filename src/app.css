@@ -194,10 +194,11 @@ html {
 
 /*
  * The home page's desk: a dotted graphite (or paper) surface, the letter on it, and what we've
- * made around it in photo frames. The frames take the other theme's surface, which is what makes
- * the page colorful without a second accent: off-white frames on the dark desk, white ones on the
- * paper desk. Inside a frame the tokens flip too, so text-muted stays readable: muted gray
- * #6B6B6B is 4.9:1 on the dark mode frame (#F2F2F2) and 5.3:1 on white.
+ * made around it in photo frames. The frames take the other theme, which is what makes the page
+ * colorful without a second accent: off-white frames on the dark desk, graphite ones on the paper
+ * desk, each holding the other theme's screenshot. Inside a frame every token flips with it, so
+ * text, muted text, links and focus read as they do on that theme's own page: muted gray #6B6B6B
+ * is 4.9:1 on the off-white frame (#F2F2F2), and #AAAAAA 6.6:1 on the graphite one (#2B2B2B).
  */
 .desk {
 	background-image: radial-gradient(var(--border) 1px, transparent 1.5px);
@@ -218,26 +219,36 @@ html {
 	}
 }
 
+/* In light mode a frame is graphite, with Rhodonite's dark text, and pastel pink for its lines and
+   links, as on the dark page. */
 .frame {
-	--bg: #ffffff;
-	--text: #2b2b2b;
-	--muted: #6b6b6b;
-	--border: #e4e4e4;
-	/* Pink on a light surface: deep rose for lines and text, in both themes. */
-	--accent-edge: #c46475;
-	--accent-text: #a84d60;
+	--bg: #2b2b2b;
+	--text: #f2f2f2;
+	--muted: #aaaaaa;
+	--border: #574a4f;
+	--accent-edge: #febfca;
+	--accent-text: #febfca;
 	background-color: var(--bg);
 	color: var(--text);
 }
 
+/* In dark mode it is off-white, with the light theme's text, and deep rose for lines and text,
+   since pastel pink can't be read on it. */
 @media (prefers-color-scheme: dark) {
 	.frame {
 		--bg: #f2f2f2;
+		--text: #2b2b2b;
+		--muted: #6b6b6b;
+		--border: #e4e4e4;
+		--accent-edge: #c46475;
+		--accent-text: #a84d60;
 	}
 }
 
-/* Focus inside a frame is graphite, since pink is 1.4:1 on the dark mode frame. A frame that is
-   itself a link keeps the pink outline: that outline is drawn on the desk, not on the frame. */
+/* Focus inside a frame takes the frame's text color, since the page's focus color is the frame's
+   own color turned around (pink is 1.4:1 on the off-white frame, graphite 1:1 on the graphite
+   one). A frame that is itself a link keeps the page's outline: that outline is drawn on the desk,
+   not on the frame. */
 .frame :focus-visible {
 	outline-color: var(--text);
 }

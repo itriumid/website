@@ -62,6 +62,7 @@
 		page?: '/work/lintech-shipping' | '/tall-order' | '/honk';
 		url?: string;
 		light: Picture;
+		/** The frame is the other theme's surface, so it shows the other theme's screenshot. */
 		dark?: Picture;
 		/** The frame's tilt: a little on phones, more on the desk. */
 		tilt: string;
@@ -206,7 +207,7 @@
 				<span id="free-stuff" class="block scroll-mt-8"></span>
 				<span id="tools" class="block scroll-mt-8"></span>
 				<span id="games" class="block scroll-mt-8"></span>
-				<h2 id="made" class="px-2 text-sm font-semibold text-muted xl:sr-only">
+				<h2 id="made" class="px-2 text-2xl font-bold tracking-tight xl:sr-only">
 					{DESK.made.heading}
 				</h2>
 				<ul
@@ -218,8 +219,8 @@
 						>
 							{#snippet picture()}
 								<Screenshot
-									light={frame.light}
-									dark={frame.dark}
+									light={frame.dark ?? frame.light}
+									dark={frame.light}
 									alt=""
 									lazy={false}
 									sizes="(min-width: 80rem) 16rem, (min-width: 48rem) 30vw, 15rem"
