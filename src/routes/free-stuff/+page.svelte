@@ -154,38 +154,82 @@
 		</p>
 	</header>
 
-	<!-- Two columns that run on from 1024px: the browser, then the game; the computer, then the
-	     theme. Each keeps its own rhythm, so neither waits for the other to end. Narrower, the
-	     columns open up and the four groups come in their order. -->
-	<div class="mt-12 grid items-start gap-x-10 gap-y-16 lg:mt-8 lg:grid-cols-2">
-		<div class="contents lg:grid lg:gap-16">
-			<!-- In your browser: each in a browser window, with its address. -->
-			<section
-				id={browser.id}
-				aria-labelledby="{browser.id}-heading"
-				class="order-1 scroll-mt-8 lg:order-none"
-			>
-				<h2 id="{browser.id}-heading" class="text-2xl font-bold tracking-tight">
-					{browser.heading}
-				</h2>
-				<p class="mt-1 text-muted lg:min-h-[4.5rem]">{browser.body}</p>
-				<ul class="mt-6 grid gap-5 sm:grid-cols-2">
-					{#each browser.items as item (item.name)}
-						<li class={windowFrame}>
+	<!-- The groups come in the order they're read and tabbed through: browser, computer, games,
+	     programmers. From 1024px they stand in two columns that each run on (the browser, then the
+	     game; the computer, then the theme): the first row is the browser's height, the last the
+	     theme's, and the middle one grows to whichever of the computer and the game needs more, so
+	     neither column waits for the other to end. -->
+	<div
+		class="mt-12 grid items-start gap-x-10 gap-y-16 lg:mt-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto]"
+	>
+		<!-- In your browser: each in a browser window, with its address. -->
+		<section
+			id={browser.id}
+			aria-labelledby="{browser.id}-heading"
+			class="scroll-mt-8 lg:col-start-1 lg:row-start-1"
+		>
+			<h2 id="{browser.id}-heading" class="text-2xl font-bold tracking-tight">
+				{browser.heading}
+			</h2>
+			<p class="mt-1 text-muted lg:min-h-[4.5rem]">{browser.body}</p>
+			<ul class="mt-6 grid gap-5 sm:grid-cols-2">
+				{#each browser.items as item (item.name)}
+					<li class={windowFrame}>
+						<div
+							class="flex h-8 items-center gap-1.5 border-b border-border px-3"
+							aria-hidden="true"
+						>
+							<span class="size-2.5 rounded-full bg-border"></span>
+							<span class="size-2.5 rounded-full bg-border"></span>
+							<span class="size-2.5 rounded-full bg-border"></span>
+							{#if 'url' in item}
+								<span class="ml-2 flex-1 truncate rounded-md bg-bg px-2 py-0.5 text-xs text-muted">
+									{new URL(item.url).host}
+								</span>
+							{/if}
+						</div>
+						{@render picture(
+							item,
+							'(min-width: 64rem) 32rem, (min-width: 40rem) 85vw, 190vw',
+							shot(item)
+						)}
+						{@render caption(item)}
+					</li>
+				{/each}
+			</ul>
+		</section>
+		<!-- On your computer: each in an application window, with Tompel on Hindsight's title bar. -->
+		<section
+			id={computer.id}
+			aria-labelledby="{computer.id}-heading"
+			class="deskmate-band scroll-mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+		>
+			<h2 id="{computer.id}-heading" class="text-2xl font-bold tracking-tight">
+				{computer.heading}
+			</h2>
+			<p class="mt-1 text-muted sm:pr-32 lg:min-h-[4.5rem]">{computer.body}</p>
+			<ul class="mt-6 grid gap-5 sm:grid-cols-2">
+				{#each windows as item (item.name)}
+					{@const tompelHere = item === HINDSIGHT_ITEM}
+					<li class="relative {tompelHere ? 'mt-16 sm:mt-0' : ''}">
+						{#if tompelHere}
+							<img
+								src={tompel}
+								alt=""
+								width="96"
+								height="80"
+								class="tompel pointer-events-none absolute -top-[4.6rem] right-3 [image-rendering:pixelated]"
+							/>
+						{/if}
+						<div class="{windowFrame} h-full">
 							<div
-								class="flex h-8 items-center gap-1.5 border-b border-border px-3"
+								class="flex h-8 items-center gap-1.5 bg-text px-3 text-xs font-medium text-bg dark:bg-bg dark:text-text"
 								aria-hidden="true"
 							>
-								<span class="size-2.5 rounded-full bg-border"></span>
-								<span class="size-2.5 rounded-full bg-border"></span>
-								<span class="size-2.5 rounded-full bg-border"></span>
-								{#if 'url' in item}
-									<span
-										class="ml-2 flex-1 truncate rounded-md bg-bg px-2 py-0.5 text-xs text-muted"
-									>
-										{new URL(item.url).host}
-									</span>
-								{/if}
+								<span class="size-2.5 rounded-full bg-muted/60"></span>
+								<span class="size-2.5 rounded-full bg-muted/60"></span>
+								<span class="size-2.5 rounded-full bg-muted/60"></span>
+								<span class="ml-2">{item.name}</span>
 							</div>
 							{@render picture(
 								item,
@@ -193,113 +237,67 @@
 								shot(item)
 							)}
 							{@render caption(item)}
-						</li>
-					{/each}
-				</ul>
-			</section>
-			<!-- Games: the game's own pixel field, framed, its label a plate set on it. -->
-			<section
-				id={games.id}
-				aria-labelledby="{games.id}-heading"
-				class="order-3 scroll-mt-8 lg:order-none"
-			>
-				<h2 id="{games.id}-heading" class="text-2xl font-bold tracking-tight">{games.heading}</h2>
-				<p class="mt-1 text-muted">{games.body}</p>
-				{#each games.items as item (item.name)}
-					<div
-						class="relative mt-6 overflow-hidden rounded-xl border-4 border-text bg-text dark:border-elevated"
-					>
-						{@render picture(
-							item,
-							'(min-width: 64rem) 38rem, 100vw',
-							'aspect-video w-full object-cover [image-rendering:pixelated] lg:aspect-square'
-						)}
-						<!-- The plate takes the other theme, like a photo frame on the home page. -->
-						<div class="frame sm:absolute sm:bottom-4 sm:left-4 sm:max-w-xs sm:rounded-lg">
-							{@render caption(item)}
 						</div>
-					</div>
+					</li>
 				{/each}
-			</section>
-		</div>
-		<div class="contents lg:grid lg:gap-16">
-			<!-- On your computer: each in an application window, with Tompel on Hindsight's title bar. -->
-			<section
-				id={computer.id}
-				aria-labelledby="{computer.id}-heading"
-				class="deskmate-band order-2 scroll-mt-8 lg:order-none"
-			>
-				<h2 id="{computer.id}-heading" class="text-2xl font-bold tracking-tight">
-					{computer.heading}
-				</h2>
-				<p class="mt-1 text-muted sm:pr-32 lg:min-h-[4.5rem]">{computer.body}</p>
-				<ul class="mt-6 grid gap-5 sm:grid-cols-2">
-					{#each windows as item (item.name)}
-						{@const tompelHere = item === HINDSIGHT_ITEM}
-						<li class="relative {tompelHere ? 'mt-16 sm:mt-0' : ''}">
-							{#if tompelHere}
-								<img
-									src={tompel}
-									alt=""
-									width="96"
-									height="80"
-									class="tompel pointer-events-none absolute -top-[4.6rem] right-3 [image-rendering:pixelated]"
-								/>
-							{/if}
-							<div class="{windowFrame} h-full">
-								<div
-									class="flex h-8 items-center gap-1.5 bg-text px-3 text-xs font-medium text-bg dark:bg-bg dark:text-text"
-									aria-hidden="true"
-								>
-									<span class="size-2.5 rounded-full bg-muted/60"></span>
-									<span class="size-2.5 rounded-full bg-muted/60"></span>
-									<span class="size-2.5 rounded-full bg-muted/60"></span>
-									<span class="ml-2">{item.name}</span>
-								</div>
-								{@render picture(
-									item,
-									'(min-width: 64rem) 32rem, (min-width: 40rem) 85vw, 190vw',
-									shot(item)
-								)}
-								{@render caption(item)}
-							</div>
-						</li>
-					{/each}
-				</ul>
-				<!-- Deskmate, under the windows he sits on. -->
-				<div class="mt-4 flex flex-wrap items-baseline gap-x-5 border-t border-border pt-3">
-					<h3 class="text-xl font-bold tracking-tight">{DESKMATE_ITEM.name}</h3>
-					<p class="text-muted">{FREE_STUFF.deskmateHere}</p>
-					<p class="mt-1 basis-full leading-snug text-muted">{DESKMATE_ITEM.summary}</p>
-					<p class="flex flex-wrap items-center gap-x-5">
-						<a href={resolve('/deskmate')} class="deskmate-link {action}">
-							{DESKMATE_ITEM.label}
-							<Arrow />
-						</a>
-						<a href={DESKMATE_ITEM.sourceUrl} rel="external" class={source}>
-							{DOWNLOADS.source}<span class="sr-only">: {DESKMATE_ITEM.name}</span>
-						</a>
-					</p>
-				</div>
-			</section>
-			<!-- For programmers: the theme in the editor it colors. -->
-			<section
-				id={programmers.id}
-				aria-labelledby="{programmers.id}-heading"
-				class="order-4 scroll-mt-8 lg:order-none"
-			>
-				<h2 id="{programmers.id}-heading" class="text-2xl font-bold tracking-tight">
-					{programmers.heading}
-				</h2>
-				<p class="mt-1 text-muted">{programmers.body}</p>
-				{#each programmers.items as item (item.name)}
-					<div class="{windowFrame} mt-6">
-						{@render picture(item, '(min-width: 64rem) 28rem, 100vw', shot(item))}
+			</ul>
+			<!-- Deskmate, under the windows he sits on. -->
+			<div class="mt-4 flex flex-wrap items-baseline gap-x-5 border-t border-border pt-3">
+				<h3 class="text-xl font-bold tracking-tight">{DESKMATE_ITEM.name}</h3>
+				<p class="text-muted">{FREE_STUFF.deskmateHere}</p>
+				<p class="mt-1 basis-full leading-snug text-muted">{DESKMATE_ITEM.summary}</p>
+				<p class="flex flex-wrap items-center gap-x-5">
+					<a href={resolve('/deskmate')} class="deskmate-link {action}">
+						{DESKMATE_ITEM.label}
+						<Arrow />
+					</a>
+					<a href={DESKMATE_ITEM.sourceUrl} rel="external" class={source}>
+						{DOWNLOADS.source}<span class="sr-only">: {DESKMATE_ITEM.name}</span>
+					</a>
+				</p>
+			</div>
+		</section>
+		<!-- Games: the game's own pixel field, framed, its label a plate set on it. -->
+		<section
+			id={games.id}
+			aria-labelledby="{games.id}-heading"
+			class="scroll-mt-8 lg:col-start-1 lg:row-span-2 lg:row-start-2"
+		>
+			<h2 id="{games.id}-heading" class="text-2xl font-bold tracking-tight">{games.heading}</h2>
+			<p class="mt-1 text-muted">{games.body}</p>
+			{#each games.items as item (item.name)}
+				<div
+					class="relative mt-6 overflow-hidden rounded-xl border-4 border-text bg-text dark:border-elevated"
+				>
+					{@render picture(
+						item,
+						'(min-width: 64rem) 38rem, 100vw',
+						'aspect-video w-full object-cover [image-rendering:pixelated] lg:aspect-square'
+					)}
+					<!-- The plate takes the other theme, like a photo frame on the home page. -->
+					<div class="frame sm:absolute sm:bottom-4 sm:left-4 sm:max-w-xs sm:rounded-lg">
 						{@render caption(item)}
 					</div>
-				{/each}
-			</section>
-		</div>
+				</div>
+			{/each}
+		</section>
+		<!-- For programmers: the theme in the editor it colors. -->
+		<section
+			id={programmers.id}
+			aria-labelledby="{programmers.id}-heading"
+			class="scroll-mt-8 lg:col-start-2 lg:row-start-3"
+		>
+			<h2 id="{programmers.id}-heading" class="text-2xl font-bold tracking-tight">
+				{programmers.heading}
+			</h2>
+			<p class="mt-1 text-muted">{programmers.body}</p>
+			{#each programmers.items as item (item.name)}
+				<div class="{windowFrame} mt-6">
+					{@render picture(item, '(min-width: 64rem) 28rem, 100vw', shot(item))}
+					{@render caption(item)}
+				</div>
+			{/each}
+		</section>
 	</div>
 </div>
 
