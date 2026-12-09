@@ -751,16 +751,16 @@ export const BUILT = {
 export const LINTECH = {
 	title: 'Lintech Energy Shipping: a company website by Itrium',
 	description:
-		'The website we built for PT. Lintech Energy Shipping, a shipyard and energy logistics company in East Java: two languages, light and dark, a 360° view of its shipyard, and articles its team can publish themselves.',
+		'The website we built for PT. Lintech Energy Shipping, a shipyard and energy logistics company in East Java: two languages, light and dark, a 360° view of its shipyard, and articles and job openings its team publishes themselves.',
 	name: 'Lintech Energy Shipping',
 	summary:
-		'A company website for a shipyard in East Java: two languages, a 360° view of the yard, and articles its team can publish themselves.',
+		'A company website for a shipyard in East Java: two languages, a 360° view of the yard, and articles and job openings its team publishes itself.',
 	tagline: 'A shipyard, online in two languages.',
 	// Shown as chips on its card, on the home page.
 	facts: [
 		'Company website',
 		'Indonesian and English',
-		'Articles by its own team',
+		'Articles and jobs by its team',
 		'Live since October 2026'
 	],
 	introduction:
@@ -795,6 +795,14 @@ export const LINTECH = {
 		{
 			title: 'Articles without us',
 			body: 'The team writes articles in an online editor. The site rebuilds itself and publishes them within a few minutes.'
+		},
+		{
+			title: 'Job openings, posted by HR',
+			body: "HR posts an opening in the same editor. It gets its own page, which search engines can show as a job, sends applicants to the company's own application form, and leaves the site by itself after its last day."
+		},
+		{
+			title: 'Plans, labeled as plans',
+			body: 'The shipping page shows how a heavy load is moved, in drawings captioned as plans, with names and figures left out, so none of them passes for finished work.'
 		},
 		{
 			title: 'No new bills',
