@@ -175,8 +175,11 @@ html {
  * down to the palette's elevated off-white (#F1F1F1), where everything it holds still passes: text
  * 12.5:1, muted 4.7:1, rose text 4.8:1, the deep rose line 3.4:1, the control edge 4.0:1 and the
  * focus outline 12.5:1. It was graphite in both themes until that made light mode a dark site with
- * a light middle. In dark mode the page is graphite already, so the panel steps up to the card
- * gray to stay visible. Muted gray on the panel's cards (#3D3D3D) is 4.6:1, still level AA.
+ * a light middle. In dark mode the page is graphite already, so the panel steps up to the
+ * palette's rose-tinted surface (#352E31), and the cards inside it step up again to its elevated
+ * one (#41383C), where muted gray is 4.9:1 and the control edge 3.3:1. The cards' color is set on
+ * the panel's children, not the panel: --bg reads --surface on the element it's set on, so
+ * overriding both there would paint the panel itself the card color.
  */
 .band {
 	--bg: var(--elevated);
@@ -186,9 +189,12 @@ html {
 
 @media (prefers-color-scheme: dark) {
 	.band {
-		--bg: #343434;
-		--surface: #3d3d3d;
-		--border: #4f4f4f;
+		--bg: var(--surface);
+	}
+
+	.band > *,
+	.letter > * {
+		--surface: var(--elevated);
 	}
 }
 
@@ -209,14 +215,6 @@ html {
 	--bg: var(--surface);
 	background-color: var(--bg);
 	color: var(--text);
-}
-
-@media (prefers-color-scheme: dark) {
-	.letter {
-		--bg: #343434;
-		--surface: #3d3d3d;
-		--border: #4f4f4f;
-	}
 }
 
 /* In light mode a frame is graphite, with Rhodonite's dark text, and pastel pink for its lines and
