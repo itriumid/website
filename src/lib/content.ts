@@ -61,7 +61,9 @@ type FreeItem = {
 	platforms: string;
 	label: string;
 	sourceUrl: string;
-} & ({ page: '/honk' | '/hindsight' | '/rhodonite' | '/tall-order' } | { url: string });
+} & (
+	{ page: '/honk' | '/hindsight' | '/deskmate' | '/rhodonite' | '/tall-order' } | { url: string }
+);
 
 export const AMBER = {
 	name: 'Amber',
@@ -513,6 +515,122 @@ export const RHODONITE = {
 }`
 	},
 	sourceUrl: 'https://github.com/itriumid/vscode-theme-rhodonite'
+};
+
+// The Felterra: Deskmate page, at /deskmate. Its files carry the version in their names
+// (Felterra.Deskmate_0.1.0_universal.dmg), so releases/latest/download/ can't serve them under one
+// name: these links point at one release, and move to the next when it's out.
+const DESKMATE_VERSION = '0.1.0';
+const deskmateFile = (name: string) =>
+	`https://github.com/itriumid/felterra-deskmate/releases/download/v${DESKMATE_VERSION}/Felterra.Deskmate${name.replaceAll('{v}', DESKMATE_VERSION)}`;
+
+export const DESKMATE = {
+	title: 'Felterra: Deskmate, a cat who keeps you company at your desk',
+	description:
+		'Felterra: Deskmate is a free, open source desktop companion for macOS, Windows and Linux: Tompel, from Felterra: Tall Order, sits on top of your windows and stomps along when you type. It knows that you type, never what.',
+	tagline: 'A cat on your windows who types when you type.',
+	introduction:
+		"Tompel, from Felterra: Tall Order, sits on top of your other windows. When you type, he stomps along: he kneads when you type slowly and goes into a frenzy when you're flying. When you stop, he looks about, washes his face, yawns, and after a few quiet minutes dozes off until you come back.",
+	poses:
+		'Tompel in six of his poses: sitting, pleased, typing, looking about, washing his face and yawning',
+	features: [
+		{
+			title: 'Pet him, move him',
+			body: "Click him to pet him, and drag him anywhere. On the Tiny size he fits on the taskbar. Clicks anywhere he hasn't drawn go through to whatever is behind him."
+		},
+		{
+			title: 'A timer',
+			body: "Set one from his menu: he counts down above his head and calls you when it's up."
+		},
+		{
+			title: 'Break reminders',
+			body: 'After a stretch of steady work, 50 minutes unless you change it, he suggests getting up. Five minutes away from the keyboard counts as a break.'
+		},
+		{
+			title: 'Starts with your computer, if asked',
+			body: "Off unless you switch it on. It makes one entry, in each system's own way, and switching it off takes that away."
+		}
+	],
+	privacy: {
+		heading: 'He knows that you type, never what',
+		body: "To stomp along, Deskmate has to be told when you type: the same kind of access a keylogger has. So the part that listens turns every key and click into one word, key or click, and that's all that leaves it. No key, no character, no text, and nothing is stored or counted up. And it can't send anything: it has no networking code and no permission to reach the internet. No account, no analytics, no update checks; updates come from wherever you downloaded it.",
+		link: 'What it sees, and where to check',
+		url: 'https://github.com/itriumid/felterra-deskmate/blob/main/PRIVACY.md'
+	},
+	typing: {
+		heading: 'Letting him see you type',
+		steps: [
+			{
+				system: 'macOS',
+				body: 'The first time, macOS asks for Input Monitoring. Switch on Felterra Deskmate there, and he notices the next key you press.'
+			},
+			{ system: 'Windows', body: 'Nothing to do.' },
+			{
+				system: 'Linux',
+				body: 'Add yourself to the input group, then log out and in again:',
+				command: 'sudo usermod -aG input $USER',
+				note: 'That group can read every key you press, for any program you run, so join it knowingly.'
+			}
+		],
+		without: 'Without it he does everything else: looks about, naps, and keeps your timers.',
+		wayland:
+			'Under Wayland he looks straight ahead instead of at your cursor, and GNOME can put him behind your windows; KDE Plasma, Sway and Hyprland keep him on top. Under X11 everything works.'
+	},
+	// The game's name between these is the link to its page.
+	fromTallOrder: { before: 'He comes from ', after: ', our game of cats against giants.' },
+	downloads: [
+		{
+			system: 'macOS',
+			note: 'One download for every Mac, Apple silicon or Intel.',
+			primary: { label: 'Download for Mac', url: deskmateFile('_{v}_universal.dmg') },
+			others: []
+		},
+		{
+			system: 'Windows',
+			note: 'Windows 10 or 11.',
+			primary: { label: 'Download for Windows', url: deskmateFile('_{v}_x64-setup.exe') },
+			others: [
+				{ label: 'Windows on ARM', url: deskmateFile('_{v}_arm64-setup.exe') },
+				{ label: '.msi', url: deskmateFile('_{v}_x64_en-US.msi') }
+			]
+		},
+		{
+			system: 'Linux',
+			note: 'Debian, Ubuntu, Fedora, openSUSE and the rest.',
+			primary: { label: 'Download .deb', url: deskmateFile('_{v}_amd64.deb') },
+			others: [
+				{ label: '.rpm', url: deskmateFile('-{v}-1.x86_64.rpm') },
+				{ label: 'AppImage', url: deskmateFile('_{v}_amd64.AppImage') },
+				{ label: 'ARM .deb', url: deskmateFile('_{v}_arm64.deb') },
+				{ label: 'ARM .rpm', url: deskmateFile('-{v}-1.aarch64.rpm') },
+				{ label: 'ARM AppImage', url: deskmateFile('_{v}_aarch64.AppImage') }
+			]
+		}
+	],
+	allDownloads: {
+		body: 'Portable Windows executables and every earlier version are on the releases page. The same builds are on itch.io.',
+		url: 'https://github.com/itriumid/felterra-deskmate/releases'
+	},
+	store: { label: 'Get it on itch.io', url: 'https://itrium.itch.io/felterra-deskmate' },
+	unsigned: {
+		heading: 'Your computer will ask you to confirm, once',
+		body: "Signing certificates cost money every year, and Deskmate is free, so it isn't signed by a verified developer yet. It's built from its public source code, on GitHub's machines, but your system can't know that, so it asks the first time.",
+		steps: [
+			{
+				system: 'macOS',
+				body: 'Open Deskmate once and click Done on the warning. Then open System Settings, go to Privacy & Security, and click Open Anyway next to the message about Felterra Deskmate.'
+			},
+			{
+				system: 'Windows',
+				body: 'When SmartScreen says "Windows protected your PC", click More info, then Run anyway.'
+			},
+			{
+				system: 'Linux',
+				body: 'No warning. For the AppImage, make it executable first: chmod +x, then run it.'
+			}
+		]
+	},
+	sourceUrl: 'https://github.com/itriumid/felterra-deskmate'
 };
 
 // The Felterra: Tall Order page, at /tall-order. Its builds are named without the version
