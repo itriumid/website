@@ -224,6 +224,23 @@ components:
     textColor: '{colors.off-white}'
   screenshot-fanned:
     rounded: '{rounded.md}'
+  window:
+    backgroundColor: '{colors.paper-surface}'
+    rounded: '{rounded.md}'
+  window-dark:
+    backgroundColor: '{colors.graphite-surface}'
+  window-title-bar:
+    backgroundColor: '{colors.graphite}'
+    textColor: '{colors.paper}'
+    height: '2rem'
+  window-title-bar-dark:
+    backgroundColor: '{colors.graphite}'
+    textColor: '{colors.off-white}'
+  pixel-field:
+    backgroundColor: '{colors.graphite}'
+    rounded: '{rounded.md}'
+  pixel-field-dark:
+    backgroundColor: '{colors.graphite-raised}'
 ---
 
 # Design System: itrium.id
@@ -246,7 +263,7 @@ Rules:
 - The One Typeface Rule. Plus Jakarta Sans does everything.
 - The No Kicker Rule. A heading is the first thing in its block.
 - The Desk Rule. The home page is a desk, not a slab: a dotted surface with the letter (a step off the desk, tilted a degree), photo frames around it and die-cut stickers under it, closing on the contact letter.
-- The Slab Rule. Every page but home closes with a panel, and every page but home and /services opens with one.
+- The Slab Rule. Every page but home closes with a panel, and every page but home, /services and /free-stuff opens with one. /free-stuff opens on a plain header: its composition was locked by the owner on its decision page.
 - The Ledger Rule. /services opens on its price list, not a panel: the ledger on the left from the 5xl edge, the work column's panel beside it to the 6xl edge.
 - The Fanned Pair Rule. A work entry shows two screenshots fanned: the wider behind at top left, the narrower in front at bottom right.
 - The One Line Rule. Text is as short as the job allows.
@@ -255,6 +272,7 @@ Rules:
 - The One Figure Rule. A headline emphasizes one figure at most, the one its sentence leans on, with a 4 px `--accent-edge` underline.
 - The Tabular Figures Rule. A number that lines up with others is bold, tabular and right-aligned.
 - The Streamed Page Rule. A page that waits on work still runs no script. It answers with one streamed HTML response, and CSS (`:has`) shows the newest piece.
+- The Whole Pixel Rule. Pixel art is drawn with `image-rendering: pixelated`; a sprite is a transparent PNG shown at a whole multiple of its size.
   Desk (home):
 - Desk: the page background dotted in `--border` on a 22 px grid.
 - Letter: `--surface` from @itrium/palettes (white on light, graphite surface on dark), with `--elevated` and `--border` for what sits inside it, 1.75rem corners, tilted 1 degree from 768 px. The logo tile is stuck on its corner with a 5 px ring in the text color.
@@ -262,6 +280,14 @@ Rules:
 - Sticker: the page's own surface inside a 5 px rim in the other theme's color (graphite on light, off-white on dark), 1.6rem corners, a pink dot (deep rose on light) before the bold title. Freebies is the one link: a 2 px `--accent-edge` underline, an arrow, a hover fill of `--elevated`, a focus ring drawn inside the rim.
 - Highlighter: on light, a solid pastel stroke under a graphite word; on dark, the word pink over a thin 40% stroke.
 - Layout: phones, the frames are a sideways scroll-snap strip (15rem each); 768 to 1279 px, a wrapped row of thirds with the last row centered; from 1280 px, spread around the letter in a three-column grid, the stickers in one row under it.
+  Freebies (/free-stuff):
+- Header: the title at display size, the introduction beside it from 1024 px; no opening panel. From 1024 px two columns run on: browser then games, computer then programmers; narrower, the four groups come in that order.
+- Browser window: surface, 1 px border, 0.75rem corners; a 2rem bar over a hairline with three border-colored dots and the tool's real host in a muted pill on the page color.
+- Application window: the same window under a graphite title bar (paper text on light; the page's graphite on the window surface in dark) with three muted dots and the application's name.
+- Cropped screenshot: 8:5, enlarged 140 to 190% about one point so one readable part fills the window.
+- Caption: the name with "Source code" beside it, a muted summary, then the one rose action with the arrow pinned to the bottom; the arrow turns 45 degrees up for a link to another site.
+- Pixel field: the game's screenshot pixelated, 16:9 and square from 1024 px, in a 4 px graphite frame (graphite raised in dark), its caption a `.frame` plate in the other theme.
+- Tompel: Deskmate's sprite at 1x on Hindsight's title bar; hops 0.75rem when Deskmate's link is pointed at or focused (500 ms, out up, in down), only without reduced motion.
   Elevation:
 - Letter: shadow-2xl, black at 30% (0 25px 50px -12px)
 - Frame: shadow-xl, black at 30%; the logo tile at 40%
@@ -294,5 +320,7 @@ Rules:
   Map: src/lib/check/
   Map: src/routes/+page.svelte
   Map: src/routes/services/+page.svelte
+  Map: src/routes/free-stuff/+page.svelte
+  Map: src/routes/deskmate/+page.svelte
   Full: .impeccable/design-full.md (read a section for its detail)
-  Current as of 2026-12-08: design-full.md, this file and the sidecar agree. The home page is the desk; contact leads with "Email us" everywhere; the header's links are Services, Freebies and Contact, all shown on phones; /work redirects to /services#built.
+  Current as of 2026-12-09: design-full.md, this file and the sidecar agree. The home page is the desk; /free-stuff shows each free thing where it lives; contact leads with "Email us" everywhere; the header's links are Services, Freebies and Contact, all shown on phones; /work redirects to /services#built.

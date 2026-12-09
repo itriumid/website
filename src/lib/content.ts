@@ -102,6 +102,16 @@ export const HINDSIGHT_ITEM: FreeItem = {
 	sourceUrl: 'https://github.com/itriumid/hindsight'
 };
 
+export const DESKMATE_ITEM: FreeItem = {
+	name: 'Felterra: Deskmate',
+	summary:
+		'Tompel, from Tall Order, sits on your windows and types when you type. He never sees what.',
+	platforms: 'Mac, Windows and Linux',
+	page: '/deskmate',
+	label: 'Download and details',
+	sourceUrl: 'https://github.com/itriumid/felterra-deskmate'
+};
+
 export const TALL_ORDER_ITEM: FreeItem = {
 	name: 'Felterra: Tall Order',
 	summary: 'A pixel art game of cats against giants, to play alone or with friends.',
@@ -129,6 +139,9 @@ export const FREE_STUFF = {
 	introduction:
 		'Applications, tools and games that anyone can use at no cost. No account, no advertisements, and nothing about you leaves your device. Some open right in your browser; others you download once.',
 	more: SEE_FREE_STUFF,
+	// Deskmate has no window of its own: on this page Tompel sits on Hindsight's, and this line,
+	// under the computer's windows, says so.
+	deskmateHere: 'He has no window of his own. He sits on yours, like that one.',
 	groups: [
 		{
 			id: 'browser',
@@ -140,7 +153,7 @@ export const FREE_STUFF = {
 			id: 'computer',
 			heading: 'On your computer',
 			body: 'Download once, for Mac, Windows or Linux. Your computer will ask you to confirm the first time you open it, and each page shows you how.',
-			items: [HONK_ITEM, HINDSIGHT_ITEM]
+			items: [HONK_ITEM, HINDSIGHT_ITEM, DESKMATE_ITEM]
 		},
 		{
 			id: 'games',
