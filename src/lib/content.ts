@@ -530,12 +530,10 @@ export const RHODONITE = {
 	sourceUrl: 'https://github.com/itriumid/vscode-theme-rhodonite'
 };
 
-// The Felterra: Deskmate page, at /deskmate. Its files carry the version in their names
-// (Felterra.Deskmate_0.1.0_universal.dmg), so releases/latest/download/ can't serve them under one
-// name: these links point at one release, and move to the next when it's out.
-const DESKMATE_VERSION = '0.1.0';
+// The Felterra: Deskmate page, at /deskmate. Its files keep one name from release to release
+// (FelterraDeskmate_macos_universal.dmg), so each link always fetches the newest.
 const deskmateFile = (name: string) =>
-	`https://github.com/itriumid/felterra-deskmate/releases/download/v${DESKMATE_VERSION}/Felterra.Deskmate${name.replaceAll('{v}', DESKMATE_VERSION)}`;
+	`https://github.com/itriumid/felterra-deskmate/releases/latest/download/FelterraDeskmate_${name}`;
 
 export const DESKMATE = {
 	title: 'Felterra: Deskmate, a cat who keeps you company at your desk',
@@ -595,28 +593,28 @@ export const DESKMATE = {
 		{
 			system: 'macOS',
 			note: 'One download for every Mac, Apple silicon or Intel.',
-			primary: { label: 'Download for Mac', url: deskmateFile('_{v}_universal.dmg') },
+			primary: { label: 'Download for Mac', url: deskmateFile('macos_universal.dmg') },
 			others: []
 		},
 		{
 			system: 'Windows',
 			note: 'Windows 10 or 11.',
-			primary: { label: 'Download for Windows', url: deskmateFile('_{v}_x64-setup.exe') },
+			primary: { label: 'Download for Windows', url: deskmateFile('windows_x64-setup.exe') },
 			others: [
-				{ label: 'Windows on ARM', url: deskmateFile('_{v}_arm64-setup.exe') },
-				{ label: '.msi', url: deskmateFile('_{v}_x64_en-US.msi') }
+				{ label: 'Windows on ARM', url: deskmateFile('windows_arm64-setup.exe') },
+				{ label: '.msi', url: deskmateFile('windows_x64.msi') }
 			]
 		},
 		{
 			system: 'Linux',
 			note: 'Debian, Ubuntu, Fedora, openSUSE and the rest.',
-			primary: { label: 'Download .deb', url: deskmateFile('_{v}_amd64.deb') },
+			primary: { label: 'Download .deb', url: deskmateFile('linux_amd64.deb') },
 			others: [
-				{ label: '.rpm', url: deskmateFile('-{v}-1.x86_64.rpm') },
-				{ label: 'AppImage', url: deskmateFile('_{v}_amd64.AppImage') },
-				{ label: 'ARM .deb', url: deskmateFile('_{v}_arm64.deb') },
-				{ label: 'ARM .rpm', url: deskmateFile('-{v}-1.aarch64.rpm') },
-				{ label: 'ARM AppImage', url: deskmateFile('_{v}_aarch64.AppImage') }
+				{ label: '.rpm', url: deskmateFile('linux_x86_64.rpm') },
+				{ label: 'AppImage', url: deskmateFile('linux_amd64.AppImage') },
+				{ label: 'ARM .deb', url: deskmateFile('linux_arm64.deb') },
+				{ label: 'ARM .rpm', url: deskmateFile('linux_aarch64.rpm') },
+				{ label: 'ARM AppImage', url: deskmateFile('linux_aarch64.AppImage') }
 			]
 		}
 	],
