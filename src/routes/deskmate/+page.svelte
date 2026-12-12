@@ -7,7 +7,7 @@
 	import poses from '#lib/screenshots/deskmate-poses.png?url';
 	import tompel from '#lib/screenshots/deskmate-tompel.png?url';
 	import { primaryButton, secondaryButton, sectionHeading } from '#lib/styles.js';
-	import { DESKMATE, FREE_PROMISE, FREE_STUFF, SITE_URL } from '#lib/content.js';
+	import { DESKMATE, DOWNLOADS, FREE_PROMISE, FREE_STUFF, SITE_URL } from '#lib/content.js';
 
 	const application = {
 		'@context': 'https://schema.org',
@@ -128,6 +128,29 @@
 	store={DESKMATE.store}
 	sourceUrl={DESKMATE.sourceUrl}
 />
+
+<!-- Deskmate for Herdr: the same Tompel, in Herdr, with how to install him there. -->
+<section class="border-t border-border">
+	<div class="mx-auto max-w-5xl px-5 py-20 sm:px-8">
+		<h2 class={sectionHeading}>{DESKMATE.herdr.heading}</h2>
+		<p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{DESKMATE.herdr.body}</p>
+		<p class="mt-4 max-w-2xl leading-relaxed text-muted">{DESKMATE.herdr.privacy}</p>
+		<p class="mt-8 max-w-2xl font-semibold">{DESKMATE.herdr.install}</p>
+		<!-- A line too long for a phone wraps inside the box rather than scrolling it. -->
+		<pre
+			class="mt-3 max-w-2xl rounded-lg border border-border bg-surface px-4 py-3 font-mono text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap text-text select-all"><code
+				>{DESKMATE.herdr.commands.join('\n')}</code
+			></pre>
+		<p class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+			<a href={DESKMATE.herdr.sourceUrl} rel="external" class={secondaryButton}>
+				{DOWNLOADS.source}<span class="sr-only">: Felterra: Deskmate for Herdr</span>
+			</a>
+			<a href={DESKMATE.herdr.about.url} rel="external" class={link}>
+				{DESKMATE.herdr.about.label}
+			</a>
+		</p>
+	</div>
+</section>
 
 <ClosingPanel>
 	<p class="max-w-3xl text-2xl leading-snug font-medium text-balance sm:text-3xl">{FREE_PROMISE}</p>

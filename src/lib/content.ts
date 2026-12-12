@@ -641,7 +641,23 @@ export const DESKMATE = {
 			}
 		]
 	},
-	sourceUrl: 'https://github.com/itriumid/felterra-deskmate'
+	sourceUrl: 'https://github.com/itriumid/felterra-deskmate',
+	// Deskmate for Herdr: the same Tompel as a layout and mod for Herdr, installed from its
+	// repository until it's listed in Herdr's own gallery.
+	herdr: {
+		heading: 'Tompel in Herdr, too',
+		body: 'Felterra: Deskmate for Herdr moves him into Herdr, an app for running coding agents, as a layout and a mod. There he watches your agents instead of your typing: he walks to the space that needs you, sits up pleased when an agent finishes, and keeps notes of what happened while you looked away. Five small games pass the wait.',
+		privacy:
+			"The same promise: Herdr doesn't hand keystrokes to mods, and this one doesn't ask. It reads what your agents are doing and the names of your spaces and tabs, and sends nothing anywhere.",
+		install: "Install it from its repository, then pick Deskmate in Herdr's Settings › Look:",
+		commands: [
+			'git clone https://github.com/itriumid/felterra-deskmate-herdr',
+			'cd felterra-deskmate-herdr',
+			'./tools/install.sh'
+		],
+		about: { label: 'What Herdr is', url: 'https://herdr.dev' },
+		sourceUrl: 'https://github.com/itriumid/felterra-deskmate-herdr'
+	}
 };
 
 // The Felterra: Tall Order page, at /tall-order. Its builds are named without the version
