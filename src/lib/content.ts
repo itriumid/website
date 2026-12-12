@@ -648,7 +648,7 @@ export const DESKMATE = {
 		heading: 'Tompel in Herdr, too',
 		body: 'Felterra: Deskmate for Herdr moves him into Herdr, an app for running coding agents, as a layout and a mod. There he watches your agents instead of your typing: he walks to the space that needs you, sits up pleased when an agent finishes, and keeps notes of what happened while you looked away. Five small games pass the wait.',
 		privacy:
-			"The same promise: Herdr doesn't hand keystrokes to mods, and this one doesn't ask. It reads what your agents are doing and the names of your spaces and tabs, and sends nothing anywhere.",
+			"The same promise: Herdr doesn't hand keystrokes to mods, and this one doesn't ask. It reads what your agents are doing and the names of your spaces, tabs and branches, and sends nothing anywhere. On a Mac, the top bar can also show your processor, memory, storage and battery. Those meters start switched off; switch one on and it asks macOS's own tools, and what they report stays in the window.",
 		install: "Install it from its repository, then pick Deskmate in Herdr's Settings › Look:",
 		commands: [
 			'git clone https://github.com/itriumid/felterra-deskmate-herdr',
