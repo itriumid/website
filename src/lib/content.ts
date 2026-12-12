@@ -564,7 +564,7 @@ export const DESKMATE = {
 	],
 	privacy: {
 		heading: 'He knows that you type, never what',
-		body: 'To stomp along, Deskmate has to be told when you type: the same kind of access a keylogger has. So the part that listens turns every key and click into one word, key or click, and that\'s all that leaves it. No key, no character, no text, and nothing is stored or counted up. It sends nothing anywhere unless you switch on "Tell me when there\'s a new version": then, each time it starts, it asks GitHub for the latest version, and GitHub sees your internet address, as with any request. Nothing about you or your computer is in the question, and nothing is downloaded. No account, no analytics; updates come from wherever you downloaded it.',
+		body: 'To stomp along, Deskmate has to be told when you type: the same kind of access a keylogger has. So the part that listens turns every key and click into one word, key or click, and that\'s all that leaves it. No key, no character, no text: all he keeps is when keys went down in the last second, to know how fast to stomp, and nothing older is kept. It sends nothing anywhere unless you switch on "Tell me when there\'s a new version": then, each time it starts, it asks GitHub for the latest version, and GitHub sees your internet address, as with any request. Nothing about you or your computer is in the question, and nothing is downloaded. No account, no analytics; updates come from wherever you downloaded it.',
 		link: 'What it sees, and where to check',
 		url: 'https://github.com/itriumid/felterra-deskmate/blob/main/PRIVACY.md'
 	},
