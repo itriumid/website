@@ -224,6 +224,23 @@ components:
     textColor: '{colors.off-white}'
   screenshot-fanned:
     rounded: '{rounded.md}'
+  window:
+    backgroundColor: '{colors.paper-surface}'
+    rounded: '{rounded.md}'
+  window-dark:
+    backgroundColor: '{colors.graphite-surface}'
+  window-title-bar:
+    backgroundColor: '{colors.graphite}'
+    textColor: '{colors.paper}'
+    height: '2rem'
+  window-title-bar-dark:
+    backgroundColor: '{colors.graphite}'
+    textColor: '{colors.off-white}'
+  pixel-field:
+    backgroundColor: '{colors.graphite}'
+    rounded: '{rounded.md}'
+  pixel-field-dark:
+    backgroundColor: '{colors.graphite-raised}'
 ---
 
 # Design System: itrium.id
@@ -245,8 +262,10 @@ studio, a step off the desk and tilted a degree, with the studio's mark stuck on
 What the studio has made, for clients and for everyone, sits around the letter in photo frames;
 what it holds to is on die-cut stickers under it. The frames and stickers take the other theme's
 colors, which is what makes the page colorful without a second accent. The other pages keep the
-specimen's slabs: a panel opens and closes each one, and /services opens on its price list with
-the work it has bought beside it. Real work does the persuading everywhere: client sites,
+specimen's slabs: a panel opens and closes each one, /services opens on its price list with
+the work it has bought beside it, and /free-stuff opens on a plain header and shows each free
+thing where it lives: a browser tool in a browser window, an application in an application
+window, the game as its own pixel field. Real work does the persuading everywhere: client sites,
 applications and a game, shown as screenshots in their own themes. Text is kept light: one line
 where a paragraph used to be. Components are soft and tactile: fully rounded buttons, gently
 curved cards, and on the desk, objects with soft shadows that straighten up when a pointer
@@ -262,7 +281,8 @@ label above it.
 
 - The home page is a desk: a dotted surface with the letter, photo frames and stickers laid on it.
 - Every other page closes with a panel (`.band`), a step off the page in either theme: graphite
-  surface in dark, paper elevated in light. Every page but /services opens with one too.
+  surface in dark, paper elevated in light. Every page but /services and /free-stuff opens with
+  one too.
 - One accent, pastel pink, with a deep rose for text and a separate one for lines on light
   backgrounds.
 - On the desk, frames and stickers take the other theme's surface, so the page gets color without
@@ -392,7 +412,7 @@ Arial stands in, resized per weight to take the same room (`Plus Jakarta Sans Fa
 - **Tagline** (`tagline`): the pink line under a page title and the closing promise on free-stuff
   pages, 1.5rem on phones, medium weight.
 - **Subheading** (`subheading`): a highlight's heading beside its screenshot, the "How we work"
-  heading on its frame, and, in bold, a free-stuff card's name and a download row's system.
+  heading on its frame, and, in bold, a /free-stuff group's heading and a download row's system.
 - **Title** (`title`): small card headings, semibold. Feature headings use the same weight at body
   size.
 - **Lead** (`lead`): hero introductions and summaries, muted, at most about 42rem wide. The
@@ -452,9 +472,14 @@ right-aligned, so the figures compare at a glance.
     stacked on phones and 5 to 7 from 1024 px, the frame tilted 1 degree, the letter 1 degree
     back.
 - **/services:** the price list opens the page instead of a panel (see the Ledger Rule).
+- **/free-stuff:** a plain header opens the page instead of a panel: the title at display size,
+  with the introduction beside it, aligned right, from 1024 px. Under it, from 1024 px, two
+  columns that each run on at their own pace: in your browser, then games, on the left; on your
+  computer, then for programmers, on the right. Below 1024 px the columns dissolve (`contents`)
+  and the four groups come one after another in that order (`order`). Inside a group, windows
+  sit two side by side from 640 px and one above another on phones.
 - **Lists over grids:** the download rows, the price list and the 404 destinations are ruled
-  lists, one item per row, divided by hairlines. Free-stuff cards are one column, then two at
-  640 px. The work card splits 1 to 1.15 at 768 px. Highlights pair text and screenshot in two
+  lists, one item per row, divided by hairlines. The work card splits 1 to 1.15 at 768 px. Highlights pair text and screenshot in two
   columns at 768 px, alternating sides. The site checker's reasons are a ruled list too: a
   text-colored rule on top, hairlines between, each reason's name in an 18rem column beside its
   explanation from 768 px.
@@ -475,8 +500,9 @@ objects laid on a dotted surface, each a little off straight, and the page close
 the contact letter rather than a panel.
 
 **The Slab Rule.** Every page but the home page closes with a panel, and every page but the home
-page and /services opens with one. Between them, the content sits on the page background in a
-narrower column.
+page, /services and /free-stuff opens with one. Between them, the content sits on the page
+background in a narrower column. /free-stuff opens on a plain header because its composition was
+locked by the owner on its decision page ("Each where it lives"); it still closes with a panel.
 
 **The Ledger Rule.** /services opens on its price list, not a panel: from 1024 px, the ledger
 column starts on the 5xl edge (the header's text edge) and the work column's panel runs beside it
@@ -494,7 +520,8 @@ in a stack, deeper the higher they sit; screenshots that sit in a card or beside
 with a hairline edge. On the desk, everything is a loose object, so everything casts a soft,
 blurred drop shadow in black: the letter deepest, the frames and the logo tile next, the stickers
 lightest. Nothing lights anything from behind, and there is no glow, in either theme. The site
-checker's receipt is flat like any card: a 1 px border on the surface color.
+checker's receipt is flat like any card: a 1 px border on the surface color. The windows and the
+pixel field on /free-stuff are flat too: a hairline or a frame, never a shadow.
 
 ### Shadow Vocabulary
 
@@ -525,8 +552,9 @@ chips are pills (`full`). Code blocks get 0.5rem (`sm`). Screenshots, inside a f
 0.75rem (`md`), cards and photo frames get 1rem (`lg`), and panels and the work card get 1.5rem
 (`xl`). On the desk the objects are rounder: the logo tile 1.4rem (`logo-tile`), the stickers
 1.6rem (`sticker`), the letters 1.75rem (`letter`). The focus outline gets 4 px (`focus`), 3 px
-away from the element. Edges are 1 px hairlines in the border color; the one thick edge is a
-sticker's 5 px rim (`sticker-rim`), which the logo tile shares as a ring. The site checker's
+away from the element. Edges are 1 px hairlines in the border color; the thick edges are a
+sticker's 5 px rim (`sticker-rim`), which the logo tile shares as a ring, and the 4 px graphite
+frame around the pixel field on /free-stuff. The site checker's
 receipt gets 1rem (`lg`) like any card, and its address field and Phone or Computer switch are
 pills (`full`). Pictures in cards and rows are cropped to 4:3 from the top, pictures in frames
 to 8:5 from the top. The work card's picture area clips its screenshots, so they run off the
@@ -536,7 +564,18 @@ Things on the desk sit a little off straight: the letters 1 degree, the stickers
 frames 2 on phones and tablets and 4 to 6 on wide screens, the logo tile 6.
 
 The arrow is drawn, not typed: one SVG (`src/lib/Arrow.svelte`), a 2-unit round-capped stroke in
-the current color, sized to the text beside it.
+the current color, sized to the text beside it. Where a link opens something on another site in
+place of a page of ours, the same arrow turns 45 degrees up.
+
+Windows on /free-stuff take 0.75rem (`md`) corners, like the screenshots they hold, and crop
+their screenshot to 8:5. The pixel field takes 0.75rem corners inside its 4 px frame, and its
+plate 0.5rem (`sm`).
+
+**The Whole Pixel Rule.** Pixel art is drawn with `image-rendering: pixelated`, so its pixels stay
+square instead of blurring. A sprite is shown at a whole multiple of its file's size (Tompel at
+1x on a title bar and 2x on /deskmate, the poses sheet at 2x), and is a transparent PNG on no
+ground of its own, so it suits both themes. A game screenshot filling a field keeps its pixels
+square the same way.
 
 ## Components
 
@@ -630,10 +669,7 @@ What the studio holds to: three die-cut stickers under the letter, "Honest", "Pr
   backgrounds). The arrow inside moves 4 px right. The lift and every hover move are gated on
   `motion-safe`.
 - **Internal padding:** 1.5rem (`card`), and 2 to 2.5rem (`card-feature`) on the work card.
-- **Free-stuff cards** lead with a screenshot cropped to 4:3, then the name, a one-line summary, a
-  platform line and a pink action line with the arrow ("Download and details", "Open Amber"). The
-  whole card is the link. On `/free-stuff`, a muted "Source code" link sits under the card, outside
-  it.
+- **/free-stuff** no longer uses cards: each free thing sits in its own window (see Windows).
 
 ### Panel
 
@@ -669,6 +705,60 @@ the arrow. The right side has two screenshots fanned out and running off the edg
 tint in the light theme and on the plain card in the dark one, where a tint turns a muddy mauve.
 Client sites always appear in their light theme. The card never repeats a screenshot the hero
 above it already shows.
+
+### Windows (/free-stuff)
+
+Each free thing is shown where it lives, drawn in CSS: hairline and quiet, never a shadow. A
+window is the surface color with a 1 px border and 0.75rem corners, its screenshot under a 2rem
+bar, its caption under that. The screenshot is a link to the same place as the caption's action,
+hidden from assistive technology and the tab order, so each thing is announced once.
+
+- **Browser window:** for a tool that runs in the browser. The bar is the window's own surface
+  over a hairline, with three 0.625rem dots in the border color and an address pill showing the
+  tool's real host: small muted text on the page color, 0.375rem corners, truncated if it runs
+  long.
+- **Application window:** for an application on the computer. The bar is graphite with paper text
+  on light, and the page's graphite (`--bg`) on the darker window surface in dark, so it never
+  reads as a browser window; three dots in muted gray at 60%, then the application's name, small
+  and medium weight.
+- **Editor:** the theme's own window is its screenshot, the editor it colors, cropped from the top
+  left to about ten lines of code (9:4 from 1024 px), so it ends near where the pixel field beside
+  it does.
+- **Cropped screenshot:** a window is too small for a whole application, so its screenshot is
+  enlarged (140 to 190%) about one point and clipped by the window, showing one part a visitor can
+  read at that size: a task list, a bill's split, the sounds, what is held and saved. Its `sizes`
+  allow for the enlargement. It stays cropped from the top unless the crop names another edge.
+
+### Window caption (/free-stuff)
+
+Under every window and on the pixel field's plate, 1rem in from the sides. The name (1.25rem,
+bold, tight) sits on one line with a muted "Source code" link beside it, small and underlined in
+the border color, turning to the text color with an `--accent-edge` underline on hover. Then the
+one-line summary, muted. A tool the PageSpeed Worker measures adds a small muted line in tabular
+figures saying how soon it shows on a phone and when Google said so. The caption ends, pinned to
+the bottom, on the one action: rose text, semibold, with the arrow, underlined 2 px in
+`--accent-edge` on hover. An action that opens the thing on its own site turns the arrow 45
+degrees up. Every link is at least 2.75rem tall.
+
+### Pixel field (/free-stuff)
+
+The game, shown as its own pixel art rather than in a window: the screenshot fills the field,
+16:9 and square from 1024 px, with its pixels kept square (the Whole Pixel Rule). A 4 px frame
+holds it with 0.75rem corners: graphite in the light theme, graphite raised in the dark one. Its
+caption is a plate in the other theme (`.frame`, the photo frame's flipped tokens): on phones a
+strip across the bottom of the frame, and from 640 px a plate up to 20rem wide with 0.5rem
+corners, set 1rem in from the field's bottom left corner.
+
+### Tompel (/free-stuff, /deskmate)
+
+Deskmate has no window of its own: Tompel, the sprite Deskmate's own code draws, sits on top of
+Hindsight's title bar at the size he sits on a screen, the way he sits on windows in life.
+Deskmate's name, one line, its summary, its rose action and its source link follow the
+application windows under a hairline. When that action is pointed at or focused, Tompel hops:
+0.75rem up in the first 35% of 500 ms, easing out, then down faster, easing in, so he lands
+rather than floats. Only with no-preference for reduced motion; otherwise he sits still. On
+/deskmate he sits beside the privacy section at 2x, and the hero shows six of his poses as a
+transparent sheet at 2x.
 
 ### Download section
 
@@ -791,8 +881,8 @@ view.
   under it, each a little off straight, with soft shadows.
 - **Do** give a desk object the other theme's surface when it should stand apart from the letter
   (frames, sticker rims), and flip the tokens inside it.
-- **Do** close every page but the home page with a panel, and open every page but the home page
-  and /services with one; keep the content between them in the 64rem column.
+- **Do** close every page but the home page with a panel, and open every page but the home page,
+  /services and /free-stuff with one; keep the content between them in the 64rem column.
 - **Do** give a price row whose kind we've built a rose "See one we built" link with the arrow,
   anchored to its entry in the work column.
 - **Do** show work outside the desk as a fanned pair of real screenshots: wider behind at top
@@ -824,6 +914,10 @@ view.
 - **Do** fold a list longer than ten items behind a native `<details>`.
 - **Do** give a result someone might print a print style: what was checked and when, every view,
   nothing to press.
+- **Do** show a free thing where it lives: a browser tool in a browser window with its real
+  address, an application in a graphite-barred application window, each screenshot cropped to
+  one part a visitor can read at that size.
+- **Do** draw pixel art with `image-rendering: pixelated`, at a whole multiple of its size.
 
 ### Don't:
 
@@ -849,3 +943,4 @@ view.
 - **Don't** show scores as gauges or in traffic-light colors. Code rose marks a problem figure,
   nothing else.
 - **Don't** make a check's own button pink beside a result; the result's main action is.
+- **Don't** let pixel art blur: never smooth it, and never scale a sprite by a fraction.
