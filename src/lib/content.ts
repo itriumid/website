@@ -813,7 +813,7 @@ export const GLEANER_MOD = {
 	name: 'Gleaner: Carcasses & Corpses',
 	summary:
 		'Carcasses rot because nobody notices them. Gleaner notices for you, allows the ones that are safe to fetch, and tells you about the rest before they rot.',
-	facts: ['RimWorld 1.7', "Load order doesn't matter", 'Safe to add or remove'],
+	facts: ['RimWorld 1.7, with Harmony', "Load order doesn't matter", 'Safe to add or remove'],
 	page: '/mods/gleaner',
 	label: 'Details and download',
 	// What the mod does on one line, under its name on /mods.
@@ -951,7 +951,7 @@ export const GLEANER = {
 			},
 			{
 				title: 'Any load order',
-				body: "Nothing it adds runs inside the game's own code while you play, so it's unlikely to clash with other mods."
+				body: "Its one Harmony patch runs while the game loads, never while you play, so it's unlikely to clash with other mods."
 			},
 			{
 				title: 'Safe to add or remove',
@@ -963,19 +963,19 @@ export const GLEANER = {
 	// own line in steps one and two, so a Workshop player and a zip player both find their path.
 	install: {
 		label: 'Install Gleaner in three steps',
-		requires: 'For RimWorld 1.7, on Windows, macOS and Linux.',
+		requires: 'For RimWorld 1.7 with Harmony, on Windows, macOS and Linux.',
 		get: {
 			title: 'Get it',
 			workshop: {
 				name: 'Steam Workshop',
-				note: 'Subscribe, and Steam downloads it and keeps it up to date.',
+				note: 'Subscribe, and Steam downloads it, and Harmony with it, and keeps both up to date.',
 				label: 'Subscribe on Steam',
 				url: GLEANER_WORKSHOP_URL,
 				soon: 'Coming to the Steam Workshop with the first release.'
 			},
 			zip: {
 				name: 'Zip from GitHub',
-				note: 'The newest release, for any copy of the game.',
+				note: 'The newest release, for any copy of the game. Harmony goes in the Mods folder too.',
 				label: 'Download Gleaner.zip',
 				url: 'https://github.com/itriumid/gleaner/releases/latest/download/Gleaner.zip'
 			},
@@ -1002,7 +1002,7 @@ export const GLEANER = {
 			lines: [
 				"Carcasses the game forbids are allowed once it's safe to fetch them.",
 				'The rest wait in an alert, soonest to rot first, with the reason.',
-				'About a quarter of a microsecond per carcass. No patches.'
+				'About a quarter of a microsecond per carcass, and nothing patched during play.'
 			]
 		}
 	},
