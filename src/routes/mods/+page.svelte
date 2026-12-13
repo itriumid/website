@@ -4,7 +4,7 @@
 	import ClosingPanel from '#lib/ClosingPanel.svelte';
 	import PageHero from '#lib/PageHero.svelte';
 	import Seo from '#lib/Seo.svelte';
-	import { sectionHeading, secondaryButton } from '#lib/styles.js';
+	import { primaryButton, secondaryButton } from '#lib/styles.js';
 	import { FREE_PROMISE, FREE_STUFF, MODS, SITE_URL } from '#lib/content.js';
 
 	// Game mods sit under Freebies, which search engines are told here; on the page, the closing
@@ -22,45 +22,63 @@
 			{ '@type': 'ListItem', position: 2, name: MODS.heading, item: `${SITE_URL}/mods` }
 		]
 	};
+
+	const link =
+		'inline-flex min-h-11 items-center underline decoration-accent-edge decoration-2 underline-offset-4 hover:text-accent-text';
 </script>
 
 <Seo title={MODS.title} description={MODS.description} path="/mods" {structuredData} />
 
-<PageHero title={MODS.heading} tagline={MODS.tagline} introduction={MODS.introduction} />
-
-<!-- One section per game, named for the game the mods are for. Each mod is a card that opens its
-     page; the game's own notice closes its section, quietly. -->
-{#each MODS.games as game (game.id)}
-	<section id={game.id} aria-labelledby="{game.id}-heading" class="scroll-mt-8">
-		<div class="mx-auto max-w-5xl px-5 py-20 sm:px-8">
-			<h2 id="{game.id}-heading" class={sectionHeading}>{game.heading}</h2>
-			<p class="mt-3 max-w-2xl text-lg leading-relaxed text-muted">{game.body}</p>
-			<ul class="mt-8 grid gap-5 lg:grid-cols-2">
+<!-- The page is a roadmap board: each mod a row, its name and way in on the left, and on the
+     right what's out now (in pink), what's next and what's later, kept in step with its
+     milestones. One block per game; the game's own notice closes it, quietly. -->
+<PageHero title={MODS.heading} tagline={MODS.tagline} introduction={MODS.introduction}>
+	{#each MODS.games as game (game.id)}
+		<section id={game.id} aria-label={game.heading} class="mt-14 scroll-mt-8">
+			<ul>
 				{#each game.mods as mod (mod.page)}
-					<li>
-						<a
-							href={resolve(mod.page)}
-							class="group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition hover:border-accent-edge motion-safe:hover:-translate-y-1 sm:p-8"
-						>
-							<h3 class="text-2xl font-bold tracking-tight text-balance">{mod.name}</h3>
-							<p class="mt-3 leading-relaxed text-muted">{mod.summary}</p>
-							<ul class="mt-5 flex flex-wrap gap-2 text-sm">
-								{#each mod.facts as fact (fact)}
-									<li class="rounded-full border border-accent-edge px-3 py-1">{fact}</li>
-								{/each}
-							</ul>
-							<p class="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-accent-text">
+					<li
+						class="grid gap-x-10 gap-y-8 border-t-2 border-border pt-8 pb-10 lg:grid-cols-[18rem_1fr]"
+					>
+						<div>
+							<h2 class="text-3xl font-bold tracking-tight text-balance">{mod.name}</h2>
+							<p class="mt-3 text-sm text-muted">{mod.facts[0]} · {mod.line}</p>
+							<a href={resolve(mod.page)} class="group mt-6 {primaryButton}">
 								{mod.label}
-								<Arrow class="transition-transform motion-safe:group-hover:translate-x-1" />
+								<Arrow class="ml-2 transition-transform motion-safe:group-hover:translate-x-1" />
+							</a>
+						</div>
+						<div>
+							<h3 class="sr-only">{MODS.roadmapLabel}</h3>
+							<ol class="grid gap-y-8 sm:grid-cols-3">
+								{#each mod.roadmap as lane (lane.name)}
+									<li class="sm:border-l sm:border-border sm:px-6">
+										<h4
+											class="text-sm font-semibold {'current' in lane
+												? 'text-accent-text'
+												: 'text-muted'}"
+										>
+											{lane.name}{'version' in lane ? ` · ${lane.version}` : ''}
+										</h4>
+										<ul class="mt-3">
+											{#each lane.items as item (item)}
+												<li class="border-t border-border py-2.5 leading-snug">{item}</li>
+											{/each}
+										</ul>
+									</li>
+								{/each}
+							</ol>
+							<p class="mt-6 text-sm sm:px-6">
+								<a href={mod.milestones} rel="external" class={link}>{MODS.milestones}</a>
 							</p>
-						</a>
+						</div>
 					</li>
 				{/each}
 			</ul>
-			<p class="mt-10 max-w-3xl text-sm leading-relaxed text-muted">{game.notice}</p>
-		</div>
-	</section>
-{/each}
+			<p class="max-w-3xl text-sm leading-relaxed text-muted">{game.notice}</p>
+		</section>
+	{/each}
+</PageHero>
 
 <ClosingPanel>
 	<p class="max-w-3xl text-2xl leading-snug font-medium text-balance sm:text-3xl">{FREE_PROMISE}</p>

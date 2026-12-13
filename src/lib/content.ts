@@ -815,6 +815,34 @@ export const GLEANER_MOD = {
 	facts: ['RimWorld 1.7', 'No Harmony patches', 'Nothing in your saves'],
 	page: '/mods/gleaner',
 	label: 'Details and download',
+	// What the mod does on one line, under its name on /mods.
+	line: 'Notices carcasses before they rot.',
+	// Its roadmap, kept in step with the repository's milestones: what's out, what's next, and
+	// what's planned without a version. Move a lane along with each release.
+	roadmap: [
+		{
+			name: 'Out now',
+			version: '0.1.0',
+			current: true,
+			items: [
+				'Carcass detection',
+				'Allowing carcasses once safe',
+				'The rotting alert',
+				'Settings that say what they cost'
+			]
+		},
+		{
+			name: 'Next',
+			version: '0.2.0',
+			items: [
+				'A message for each carcass',
+				'Letters for big leftovers',
+				'A count of meat lost to rot'
+			]
+		},
+		{ name: 'Later', items: ['Translations from players'] }
+	],
+	milestones: 'https://github.com/itriumid/gleaner/milestones',
 	sourceUrl: 'https://github.com/itriumid/gleaner'
 } as const;
 
@@ -827,6 +855,8 @@ export const MODS = {
 	introduction:
 		'Small mods for games we play, made the way we make everything else: free means free, the source is open, and performance comes first. A mod should never cost your game more than it gives.',
 	more: 'See all our game mods',
+	roadmapLabel: 'Roadmap',
+	milestones: 'Every milestone on GitHub',
 	games: [
 		{
 			id: 'rimworld',
