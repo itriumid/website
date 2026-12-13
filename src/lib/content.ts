@@ -823,7 +823,7 @@ export const GLEANER_MOD = {
 	roadmap: [
 		{
 			name: 'Out now',
-			version: '0.1.0',
+			version: '0.1.1',
 			current: true,
 			items: [
 				'Carcass detection',
