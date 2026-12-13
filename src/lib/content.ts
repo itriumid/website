@@ -813,7 +813,7 @@ export const GLEANER_MOD = {
 	name: 'Gleaner: Carcasses & Corpses',
 	summary:
 		'Carcasses rot because nobody notices them. Gleaner notices for you, allows the ones that are safe to fetch, and tells you about the rest before they rot.',
-	facts: ['RimWorld 1.7', 'No Harmony patches', 'Nothing in your saves'],
+	facts: ['RimWorld 1.7', "Load order doesn't matter", 'Safe to add or remove'],
 	page: '/mods/gleaner',
 	label: 'Details and download',
 	// What the mod does on one line, under its name on /mods.
@@ -874,7 +874,7 @@ export const MODS = {
 export const GLEANER = {
 	title: 'Gleaner: Carcasses & Corpses, a free mod that saves carcasses from rot',
 	description:
-		'Gleaner is a free, open source mod for RimWorld 1.7 that notices carcasses before they rot: it allows the ones the game forbids once they are safe to fetch, and lists the rest with the reason nobody has come. No map scans, no Harmony patches, nothing written into saves.',
+		"Gleaner is a free, open source mod for RimWorld 1.7 that notices carcasses before they rot: it allows the ones the game forbids once they are safe to fetch, and lists the rest with the reason nobody has come. No map scans, load order doesn't matter, and it can be added to or removed from a running game.",
 	tagline: 'It notices carcasses before they rot.',
 	introduction:
 		'Carcasses rot because nobody notices them: a warg kills a deer at the edge of the map, a hunter gets drafted mid-haul, a manhunter pack leaves fifteen bodies behind. Gleaner notices for you. A mod for RimWorld 1.7, free and open source.',
@@ -950,12 +950,12 @@ export const GLEANER = {
 				body: 'It hears when a corpse appears or leaves, and keeps a short list. The alert reads that list; nothing searches for anything.'
 			},
 			{
-				title: 'No Harmony patches',
-				body: "Only the game's own ways in, so it's unlikely to clash with other mods. Load order doesn't matter."
+				title: 'Any load order',
+				body: "Nothing it adds runs inside the game's own code while you play, so it's unlikely to clash with other mods."
 			},
 			{
-				title: 'Nothing in your saves',
-				body: 'Gleaner writes nothing into a save, so you can add it to a running game, or take it out, without errors.'
+				title: 'Safe to add or remove',
+				body: 'It saves only a few plain values on carcasses, which the game skips without it, so you can add it to a running game, or take it out, without errors.'
 			}
 		]
 	},
@@ -993,7 +993,7 @@ export const GLEANER = {
 					text: "Unzip it and put the Gleaner folder in the game's Mods folder."
 				}
 			],
-			then: "Then tick it in the game's mod list. Any save, any time: it writes nothing into saves, so it can come out again too.",
+			then: "Then tick it in the game's mod list. Any save, any time: nothing in your saves needs it, so it can come out again too.",
 			// How the mod reads in the game's mod list, drawn as a plain row, not a picture of the game.
 			listed: GLEANER_MOD.name
 		},
