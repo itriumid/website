@@ -77,7 +77,7 @@ conventions above.
 
 ## This repository
 
-The itrium.id website: pages (home, `/services`, `/free-stuff`, a page per free application or game, a page per client under `/work` (`/work` itself redirects to `/services`, where client work sits beside the price list), and the site checker at `/check`), SvelteKit with TypeScript and Tailwind CSS v4, on
+The itrium.id website: pages (home, `/services`, `/free-stuff`, a page per free application or game, game mods under `/mods` with a page per mod, a page per client under `/work` (`/work` itself redirects to `/services`, where client work sits beside the price list), and the site checker at `/check`), SvelteKit with TypeScript and Tailwind CSS v4, on
 Cloudflare Workers through `@sveltejs/adapter-cloudflare`. Cloudflare's Workers Builds deploys
 `main`, so **anything merged ships.**
 

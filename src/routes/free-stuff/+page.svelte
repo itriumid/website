@@ -280,6 +280,15 @@
 					</div>
 				</div>
 			{/each}
+			<!-- Game mods live inside the games they change, so they come under the game, the way
+			     Deskmate comes under the windows. -->
+			<div class="mt-4 flex flex-wrap items-baseline gap-x-5 border-t border-border pt-3">
+				<h3 class="text-xl font-bold tracking-tight">{FREE_STUFF.mods.heading}</h3>
+				<p class="mt-1 basis-full leading-snug text-muted">{FREE_STUFF.mods.body}</p>
+				<p>
+					<a href={resolve('/mods')} class={action}>{FREE_STUFF.mods.label} <Arrow /></a>
+				</p>
+			</div>
 		</section>
 		<!-- For programmers: the theme in the editor it colors. -->
 		<section

@@ -94,6 +94,9 @@ pink running through it.
   shipyard and energy logistics company in East Java. Its site went live in October 2026.
 - **Free items:** Amber, the web tools, Honk, Hindsight, Felterra: Tall Order (a work in progress)
   and the Rhodonite theme. Each has real screenshots or samples and public source on GitHub.
+  Game mods sit under the free items at `/mods`: Gleaner, a mod for RimWorld, is the first. Its first
+  release, 0.1.0, has auto-allow, the alert and the settings window; messages, letters and a count
+  of carcasses lost to rot are planned for 0.2.0. It has no screenshots yet.
 - **Absent, so never fabricate it:** testimonials, client logos beyond Lintech, user counts,
   download numbers, press, awards, and any claim about team size, years in business or a client
   roster beyond the published one. Itrium is a small team. Design and copy must not suggest a
