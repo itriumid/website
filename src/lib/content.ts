@@ -806,7 +806,8 @@ export const LUDEON_NOTICE =
 
 // The Steam Workshop page, once Gleaner is published there. Until then the page says it's coming
 // and offers the zip; set this and the Workshop's button leads step one.
-const GLEANER_WORKSHOP_URL: string | undefined = undefined;
+const GLEANER_WORKSHOP_URL: string | undefined =
+	'https://steamcommunity.com/sharedfiles/filedetails/?id=3855553297';
 
 export const GLEANER_MOD = {
 	name: 'Gleaner: Carcasses & Corpses',
@@ -968,7 +969,7 @@ export const GLEANER = {
 			workshop: {
 				name: 'Steam Workshop',
 				note: 'Subscribe, and Steam downloads it and keeps it up to date.',
-				label: 'Subscribe on the Steam Workshop',
+				label: 'Subscribe on Steam',
 				url: GLEANER_WORKSHOP_URL,
 				soon: 'Coming to the Steam Workshop with the first release.'
 			},
