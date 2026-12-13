@@ -241,6 +241,36 @@ components:
     rounded: '{rounded.md}'
   pixel-field-dark:
     backgroundColor: '{colors.graphite-raised}'
+  rot-ruler-stop:
+    backgroundColor: '{colors.muted-gray-on-light}'
+    rounded: '{rounded.full}'
+    size: '0.625rem'
+  rot-ruler-stop-dark:
+    backgroundColor: '{colors.muted-gray-on-dark}'
+  rot-ruler-stop-gleaner:
+    backgroundColor: '{colors.pastel-pink}'
+    rounded: '{rounded.full}'
+    size: '1rem'
+  rot-ruler-label-gleaner:
+    textColor: '{colors.rose-text}'
+  install-step-title-gleaner:
+    textColor: '{colors.rose-text}'
+  mod-list-row:
+    backgroundColor: '{colors.paper-surface}'
+    rounded: '{rounded.md}'
+    padding: '0.75rem 1rem'
+  mod-list-row-dark:
+    backgroundColor: '{colors.graphite-raised}'
+  mod-list-tick:
+    backgroundColor: '{colors.pastel-pink}'
+    textColor: '{colors.graphite}'
+    size: '1.25rem'
+  roadmap-lane-label:
+    textColor: '{colors.muted-gray-on-light}'
+  roadmap-lane-label-dark:
+    textColor: '{colors.muted-gray-on-dark}'
+  roadmap-lane-label-now:
+    textColor: '{colors.rose-text}'
 ---
 
 # Design System: itrium.id
@@ -273,6 +303,7 @@ Rules:
 - The Tabular Figures Rule. A number that lines up with others is bold, tabular and right-aligned.
 - The Streamed Page Rule. A page that waits on work still runs no script. It answers with one streamed HTML response, and CSS (`:has`) shows the newest piece.
 - The Whole Pixel Rule. Pixel art is drawn with `image-rendering: pixelated`; a sprite is a transparent PNG shown at a whole multiple of its size.
+- The Ludeon Rule. Every page about a RimWorld mod follows Ludeon's license: no page title or address starts with "RimWorld" (a section heading grouping mods by game is fine), it's always spelled RimWorld, Ludeon's non-endorsement notice is in small print with every RimWorld mod, no art from the game, no mention of donations.
   Desk (home):
 - Desk: the page background dotted in `--border` on a 22 px grid.
 - Letter: `--surface` from @itrium/palettes (white on light, graphite surface on dark), with `--elevated` and `--border` for what sits inside it, 1.75rem corners, tilted 1 degree from 768 px. The logo tile is stuck on its corner with a 5 px ring in the text color.
@@ -288,6 +319,13 @@ Rules:
 - Caption: the name with "Source code" beside it, a muted summary, then the one rose action with the arrow pinned to the bottom; the arrow turns 45 degrees up for a link to another site.
 - Pixel field: the game's screenshot pixelated, 16:9 and square from 1024 px, in a 4 px graphite frame (graphite raised in dark), its caption a `.frame` plate in the other theme.
 - Tompel: Deskmate's sprite at 1x on Hindsight's title bar; hops 0.75rem when Deskmate's link is pointed at or focused (500 ms, out up, in down), only without reduced motion.
+- Game mods: under the games group, a hairline, then "Game mods" in bold, one muted line and a rose action with the arrow to /mods.
+  Game mods (/mods, /mods/gleaner):
+- Pages: a panel opens and closes each, and the opening panel holds the page's main object under the introduction. A mod's page leads back to /mods and /free-stuff from its closing panel, with BreadcrumbList structured data and no visible breadcrumb.
+- Roadmap board (/mods): one section per game, labeled for the game, inside the opening panel. Each mod is a row under a 2 px `--border` hairline: from 1024 px an 18rem column with the name (1.875rem bold), the game's version and one muted line, and the pink primary with the arrow; beside it three lanes, side by side with hairlines between from 640 px: Out now (label in rose text), Next and Later (labels muted), each label small semibold with its version, each lane a ruled list. A rose-underlined link to every milestone follows. No cards, no picture.
+- Install steps (/mods/gleaner): the opening panel's path, three steps under a 2 px `--border` hairline, across at 1 : 1 : 1.15 with hairlines between from 1024 px, stacked with hairlines under on phones; headings 1.875rem bold. Get it: the Steam Workshop (the primary once its address is set, a muted line until then) and the zip (primary until then, secondary after), releases and source as rose-underlined links. Turn it on: the two ways as a small definition list, the tick step, then the mod's row in the mod list drawn plainly (an elevated pill with 0.75rem corners, a 1.25rem ticked box in pastel pink with a deep rose edge and a graphite tick, the name; hidden from screen readers). Forget about it: the heading in rose text, three ruled lines.
+- Rot ruler: one carcass's life from death to rot, its own section right after the opening panel, a figure under a section heading in the 64rem column. A 1 px `--border` track, down the left on phones and across the top in four columns from 768 px; 0.625rem muted dots; Gleaner's stop a 1rem pastel pink dot in a 2 px `--accent-edge` ring, its label in rose text. Still, no motion.
+- Ludeon's notice: one small muted paragraph under each game's board on /mods and closing the help section on a mod's page.
   Elevation:
 - Letter: shadow-2xl, black at 30% (0 25px 50px -12px)
 - Frame: shadow-xl, black at 30%; the logo tile at 40%
@@ -309,6 +347,8 @@ Rules:
 - Don't fill an emphasized figure with pink or set it in pink; underline it.
 - Don't show scores as gauges or in traffic-light colors.
 - Don't make a check's own button pink beside a result; the result's main action is.
+- Don't start a page title or an address with "RimWorld" (a section heading grouping mods by game is fine), use art from the game, or mention donations on a page about a RimWorld mod.
+- Don't fake a screenshot a mod doesn't have.
   Map: node_modules/@itrium/palettes/dist/palettes.css
   Map: src/app.css
   Map: .handbook/itrium/brand.md
@@ -322,5 +362,7 @@ Rules:
   Map: src/routes/services/+page.svelte
   Map: src/routes/free-stuff/+page.svelte
   Map: src/routes/deskmate/+page.svelte
+  Map: src/routes/mods/+page.svelte
+  Map: src/routes/mods/gleaner/+page.svelte
   Full: .impeccable/design-full.md (read a section for its detail)
-  Current as of 2026-12-09: design-full.md, this file and the sidecar agree. The home page is the desk; /free-stuff shows each free thing where it lives; contact leads with "Email us" everywhere; the header's links are Services, Freebies and Contact, all shown on phones; /work redirects to /services#built.
+  Current as of 2026-12-13: design-full.md, this file and the sidecar agree. The home page is the desk; /free-stuff shows each free thing where it lives and leads to /mods from under its games; /mods opens on a roadmap board and /mods/gleaner on its install path, with the rot ruler as the section after it, both following the Ludeon Rule; contact leads with "Email us" everywhere; the header's links are Services, Freebies and Contact, all shown on phones; /work redirects to /services#built.

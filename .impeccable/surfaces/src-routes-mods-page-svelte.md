@@ -9,7 +9,7 @@ related_targets: ['src/routes/mods/gleaner/+page.svelte']
 
 Scope: the index of Itrium's game mods, inside the established itrium.id world. Mode: Persuade. Audience: players looking at what Itrium makes for their game, and returning players checking what's coming. Constraints: Ludeon's license (no page title or address starting with "RimWorld", the non-endorsement notice with every RimWorld mod), one mod today and more later.
 
-On 2026-12-13 the owner chose the roadmap board on the decision page (seed:396c3491446c77acf7e49de1728068cc's reference recorded by the tool), over the promises and the cards by game.
+On 2026-12-13 the owner chose the roadmap board on the decision page, over the promises and the cards by game.
 
 ## Direction contract
 

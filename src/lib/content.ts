@@ -922,8 +922,8 @@ export const GLEANER = {
 	],
 	settings: {
 		heading: 'Every setting says what it costs',
-		body: "Everything is configurable, with sensible defaults. Each setting's tooltip says what it does, when it runs, what it costs, and what happens when it's off, so you can trade a feature for speed knowing exactly what you give up.",
-		sampleLabel: "One setting's tooltip",
+		body: "Everything is configurable, with sensible defaults. Point at a setting and the window says what it does, when it runs, what it costs, and what happens when it's off, so you can trade a feature for speed knowing exactly what you give up.",
+		sampleLabel: "One setting's explanation",
 		sample: {
 			name: 'Wait for hostiles to leave',
 			body: "Holds back a carcass while an enemy or a manhunting animal is within the radius below, so colonists aren't sent toward danger.",

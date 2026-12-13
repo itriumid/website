@@ -115,7 +115,7 @@
 				<!-- The mod's row in the mod list, drawn plainly: a ticked box and its name. -->
 				<p
 					aria-hidden="true"
-					class="mt-6 inline-flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 text-sm font-semibold"
+					class="mt-6 inline-flex items-center gap-3 rounded-xl border border-border bg-elevated px-4 py-3 text-sm font-semibold"
 				>
 					<svg viewBox="0 0 20 20" class="size-5 shrink-0" fill="none">
 						<rect

@@ -28,3 +28,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 ## Memorable moment
 
 Tompel sitting on a window on the page, exactly as Deskmate puts him on yours.
+
+## Game mods entry
+
+On 2026-12-13 the owner chose, on the decision page, to keep the Game mods entry as a ruled line under the Games group (mods live inside the games they change, the way Deskmate sits under the applications), over its own group under Deskmate and a mod-list row.
