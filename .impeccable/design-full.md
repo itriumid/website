@@ -241,6 +241,36 @@ components:
     rounded: '{rounded.md}'
   pixel-field-dark:
     backgroundColor: '{colors.graphite-raised}'
+  rot-ruler-stop:
+    backgroundColor: '{colors.muted-gray-on-light}'
+    rounded: '{rounded.full}'
+    size: '0.625rem'
+  rot-ruler-stop-dark:
+    backgroundColor: '{colors.muted-gray-on-dark}'
+  rot-ruler-stop-gleaner:
+    backgroundColor: '{colors.pastel-pink}'
+    rounded: '{rounded.full}'
+    size: '1rem'
+  rot-ruler-label-gleaner:
+    textColor: '{colors.rose-text}'
+  install-step-title-gleaner:
+    textColor: '{colors.rose-text}'
+  mod-list-row:
+    backgroundColor: '{colors.paper-surface}'
+    rounded: '{rounded.md}'
+    padding: '0.75rem 1rem'
+  mod-list-row-dark:
+    backgroundColor: '{colors.graphite-raised}'
+  mod-list-tick:
+    backgroundColor: '{colors.pastel-pink}'
+    textColor: '{colors.graphite}'
+    size: '1.25rem'
+  roadmap-lane-label:
+    textColor: '{colors.muted-gray-on-light}'
+  roadmap-lane-label-dark:
+    textColor: '{colors.muted-gray-on-dark}'
+  roadmap-lane-label-now:
+    textColor: '{colors.rose-text}'
 ---
 
 # Design System: itrium.id
@@ -477,7 +507,17 @@ right-aligned, so the figures compare at a glance.
   columns that each run on at their own pace: in your browser, then games, on the left; on your
   computer, then for programmers, on the right. Below 1024 px the columns dissolve (`contents`)
   and the four groups come one after another in that order (`order`). Inside a group, windows
-  sit two side by side from 640 px and one above another on phones.
+  sit two side by side from 640 px and one above another on phones. Under the games group, a
+  hairline and a "Game mods" line lead to /mods, the way Deskmate's line sits under the windows.
+- **/mods and a mod's page:** a panel opens and closes each, like any other page, and the
+  opening panel holds the page's main object in its text column under the introduction, so it
+  starts on the title's edge. /mods holds a roadmap board per game: each mod a row, an 18rem
+  column for the mod beside its three lanes from 1024 px, the lanes side by side from 640 px
+  (see Roadmap board). A mod's page (/mods/gleaner) opens on its install path: three steps
+  across from 1024 px, one above another below (see Install steps). Then the rot ruler as its own
+  section, and sections in the 64rem column divided by hairlines: features as a ruled list in two
+  columns from 768 px, a sample setting beside its explanation from 768 px, the promises as ruled
+  rows with a 13rem title column from 1024 px.
 - **Lists over grids:** the download rows, the price list and the 404 destinations are ruled
   lists, one item per row, divided by hairlines. The work card splits 1 to 1.15 at 768 px. Highlights pair text and screenshot in two
   columns at 768 px, alternating sides. The site checker's reasons are a ruled list too: a
@@ -586,8 +626,10 @@ Pressable pills. There are only two kinds, and pink is the main action.
 - **Shape:** fully rounded (`full`), with 0.75rem by 1.5rem of padding.
 - **Primary:** pastel pink with graphite text, and a 1 px `--accent-edge` border: deep rose in the
   light theme, where pastel pink alone is 1.4:1 on a panel, and the fill itself in the dark theme,
-  where it doesn't show. One per view, for the main action. The one exception is the download
-  section, where each system's row has its own primary, since a visitor picks one.
+  where it doesn't show. One per view, for the main action. Two exceptions: the download
+  section, where each system's row has its own primary, since a visitor picks one, and /mods,
+  where each mod's row has its own. Where two ways lead to one thing, as the Steam Workshop and
+  the zip do on a mod's page, the preferred way is primary and the other secondary.
 - **Secondary:** transparent with a 1 px control-edge border (`--control-border`) and medium
   weight. Every other action beside the primary one. Leaving for a client's site is secondary.
 - **Hover:** the primary fades to 85% opacity. The secondary fills with the surface color.
@@ -769,10 +811,88 @@ commands wait behind a native `<details>` disclosure, "Other versions", in pink 
 turning down when open. On phones a bordered note says the files are for computers. A muted line
 of links to all releases, full steps and the source closes it.
 
+A mod's page has no systems to choose between, so it doesn't use this section: getting the mod is
+the first of its install steps.
+
+### Install steps (/mods/gleaner)
+
+The opening panel's path, under the introduction: get it, turn it on, forget about it. An ordered
+list of three steps under a 2 px `--border` hairline; from 1024 px they sit across at 1 : 1 :
+1.15 with 1 px hairlines between and 2rem either side of them, and on phones one above another
+with a hairline under each. Each step's heading is 1.875rem bold.
+
+- **Get it:** one muted small line saying what it needs, then the ways, each a semibold name, a
+  muted small note and a button. The Steam Workshop's button is the primary once its address is
+  set; until then a muted line says it's coming and the zip's button is the primary, becoming
+  secondary once the Workshop's is there. All releases and the source follow as rose-underlined
+  links (2 px `--accent-edge`), each at least 2.75rem tall.
+- **Turn it on:** the two ways (from the Workshop, from the zip) as a small definition list, a
+  semibold term over muted text; one muted line saying to tick it in the mod list; then the mod's
+  row in the mod list, drawn plainly and hidden from screen readers: a pill on the elevated color (raised
+  graphite in dark, so it stands off the panel) with a 1 px border and 0.75rem corners (`mod-list-row`), a 1.25rem box with softly rounded corners in
+  pastel pink with a deep rose edge and a tick in the on-accent graphite (`mod-list-tick`), then
+  the mod's name in semibold small text. No checkbox to press: it's a picture of one.
+- **Forget about it:** the mod's own job, so its heading is the one in rose text
+  (`install-step-title-gleaner`): three ruled lines, a hairline over each and under the last.
+
+### Roadmap board (/mods)
+
+What each mod has out, what's next and what's later, kept in step with its milestones. Inside
+the opening panel, one section per game, labeled for the game, then one row per mod under a 2 px
+`--border` hairline, 2rem above and 2.5rem below the row's content.
+
+- **The mod:** an 18rem column from 1024 px (above the lanes on narrower screens): its name at
+  1.875rem bold, one muted small line with the game's version and what the mod does, then the
+  pink primary with the arrow, which moves 4 px right on hover with motion allowed.
+- **Lanes:** three, side by side from 640 px with a 1 px hairline before each and 1.5rem either
+  side, one above another on phones. Each lane's label is small semibold with its version after a
+  middle dot when it has one: Out now in rose text (`roadmap-lane-label-now`), Next and Later in
+  muted gray (`roadmap-lane-label`). Under it a ruled list, a hairline over each item, at body size
+  with snug leading. One lane in pink per mod: the Vein Rule's mark, never a second.
+- **Milestones:** a rose-underlined link to every milestone on GitHub under the lanes, at least
+  2.75rem tall.
+- Ludeon's notice closes the game's section, small and muted. No cards, chips or pictures.
+
+### Rot ruler (/mods/gleaner)
+
+One carcass's life, from death to rot, drawn as a ruler: the mechanism is the picture, since a mod
+has no screenshot worth faking. It's the section right after the opening panel, step three up
+close: a `<figure>` in the 64rem column named by a section heading, holding an ordered list of
+four stops 2.5rem under it.
+
+- **Track:** a 1 px hairline in `--border`, down the left on phones and across the top from
+  768 px, where the stops take four equal columns. The last stop's segment is transparent, so the
+  track ends at the last stop.
+- **Stops:** a 0.625rem dot in muted gray (`rot-ruler-stop`), centered on the track. Each stop's
+  text sits 1.5rem off the track: when, semibold at body size, then one muted small line with
+  relaxed leading. 2rem between stops on phones; 1.5rem to the next column from 768 px.
+- **Gleaner's stop:** the one stop the mod acts at, larger: a 1rem pastel pink dot
+  (`rot-ruler-stop-gleaner`) in a 2 px `--accent-edge` ring (deep rose on light, so the dot has an
+  edge on a light panel; the fill itself on dark), and its "when" in rose text. One stop in pink
+  per ruler: the Vein Rule's mark, never a second.
+- **Motion:** none. The ruler is still.
+
+### Game mods (/mods, /mods/gleaner)
+
+Mods sit under Freebies: /free-stuff leads to /mods from under its games, /mods holds one section
+per game labeled for the game, and each mod has its own page. The site has no breadcrumb; each page
+leads back up through its closing panel (a mod's page to /mods and /free-stuff, /mods to
+/free-stuff), and says where it sits in BreadcrumbList structured data. The game's notice closes
+the game's roadmap board on /mods and the help section on a mod's page, as one muted small paragraph,
+spaced well apart from what's above it: in view, but quiet.
+
+**The Ludeon Rule.** Ludeon's license for RimWorld mods sets rules for every page about one.
+No page title or address starts with "RimWorld" (naming the game a mod is for is fine, and so is
+a section heading that groups mods by game); it's
+always spelled RimWorld, never Rimworld or RIMWORLD. Ludeon's non-endorsement notice appears in
+small print with every RimWorld mod, on its page and wherever the mod is listed. No art from the
+game, and nothing asks for donations.
+
 ### Chips
 
 - **Fact chips:** pills with a pink outline (deep rose on light backgrounds), 0.875rem text,
-  0.25rem by 0.75rem of padding. They're facts, not filters, so they have no states.
+  0.25rem by 0.75rem of padding, on work cards. They're facts, not filters, so they
+  have no states.
 
 ### Navigation
 
@@ -918,6 +1038,10 @@ view.
   address, an application in a graphite-barred application window, each screenshot cropped to
   one part a visitor can read at that size.
 - **Do** draw pixel art with `image-rendering: pixelated`, at a whole multiple of its size.
+- **Do** show a mod without pictures by drawing what it does, as the rot ruler does, with the
+  mod's own stop as the one pink mark.
+- **Do** put Ludeon's non-endorsement notice in small muted print with every RimWorld mod, on its
+  page and wherever it's listed, and spell the game RimWorld.
 
 ### Don't:
 
@@ -944,3 +1068,6 @@ view.
   nothing else.
 - **Don't** make a check's own button pink beside a result; the result's main action is.
 - **Don't** let pixel art blur: never smooth it, and never scale a sprite by a fraction.
+- **Don't** start a page title or an address with "RimWorld" (a section heading grouping mods by
+  game is fine), use art from the game, or mention donations on a page about a RimWorld mod.
+- **Don't** fake a screenshot a mod doesn't have.

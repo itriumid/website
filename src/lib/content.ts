@@ -142,6 +142,13 @@ export const FREE_STUFF = {
 	// Deskmate has no window of its own: on this page Tompel sits on Hindsight's, and this line,
 	// under the computer's windows, says so.
 	deskmateHere: 'He has no window of his own. He sits on yours, like that one.',
+	// Game mods live inside the games they change, so on this page they sit under the game, the
+	// way Deskmate sits under the windows. They lead to /mods.
+	mods: {
+		heading: 'Game mods',
+		body: 'Free mods for games we play, starting with Gleaner, for RimWorld.',
+		label: 'See our game mods'
+	},
 	groups: [
 		{
 			id: 'browser',
@@ -786,6 +793,227 @@ export const TALL_ORDER = {
 		]
 	},
 	sourceUrl: 'https://github.com/itriumid/felterra-tall-order'
+};
+
+// Game mods, at /mods, one section per game, each mod with its own page under /mods. They sit
+// under Freebies: /free-stuff links here from its games, and every mod page leads back.
+// Ludeon's license for RimWorld mods sets rules for these pages: no page title or address starts
+// with "RimWorld" (naming the game a mod is for is fine, and so is a section heading that groups
+// mods by game), it's always spelled RimWorld, nothing here asks for donations, and its notice
+// below appears with every RimWorld mod.
+export const LUDEON_NOTICE =
+	'Portions of the materials used to create this mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This mod is not official and is not endorsed by Ludeon.';
+
+// The Steam Workshop page, once Gleaner is published there. Until then the page says it's coming
+// and offers the zip; set this and the Workshop's button leads step one.
+const GLEANER_WORKSHOP_URL: string | undefined =
+	'https://steamcommunity.com/sharedfiles/filedetails/?id=3855553297';
+
+export const GLEANER_MOD = {
+	name: 'Gleaner: Carcasses & Corpses',
+	summary:
+		'Carcasses rot because nobody notices them. Gleaner notices for you, allows the ones that are safe to fetch, and tells you about the rest before they rot.',
+	facts: ['RimWorld 1.7', 'No Harmony patches', 'Nothing in your saves'],
+	page: '/mods/gleaner',
+	label: 'Details and download',
+	// What the mod does on one line, under its name on /mods.
+	line: 'Notices carcasses before they rot.',
+	// Its roadmap, kept in step with the repository's milestones: what's out, what's next, and
+	// what's planned without a version. Move a lane along with each release.
+	roadmap: [
+		{
+			name: 'Out now',
+			version: '0.1.0',
+			current: true,
+			items: [
+				'Carcass detection',
+				'Allowing carcasses once safe',
+				'The rotting alert',
+				'Settings that say what they cost'
+			]
+		},
+		{
+			name: 'Next',
+			version: '0.2.0',
+			items: [
+				'A message for each carcass',
+				'Letters for big leftovers',
+				'A count of meat lost to rot'
+			]
+		},
+		{ name: 'Later', items: ['Translations from players'] }
+	],
+	milestones: 'https://github.com/itriumid/gleaner/milestones',
+	sourceUrl: 'https://github.com/itriumid/gleaner'
+} as const;
+
+export const MODS = {
+	title: 'Game mods: free, open source mods from Itrium',
+	description:
+		'Free, open source game mods from Itrium, starting with Gleaner for RimWorld 1.7. Performance first: no map scans, no patches, and nothing written into your saves.',
+	heading: 'Game mods',
+	tagline: 'Free, for the games we play.',
+	introduction:
+		'Small mods for games we play, made the way we make everything else: free means free, the source is open, and performance comes first. A mod should never cost your game more than it gives.',
+	more: 'See all our game mods',
+	roadmapLabel: 'Roadmap',
+	milestones: 'Every milestone on GitHub',
+	games: [
+		{
+			id: 'rimworld',
+			heading: 'RimWorld',
+			body: 'For RimWorld 1.7, the colony sim by Ludeon Studios.',
+			mods: [GLEANER_MOD],
+			notice: LUDEON_NOTICE
+		}
+	]
+};
+
+// The Gleaner page, at /mods/gleaner. What it does follows its design (DESIGN.md in its
+// repository); the cost of each part, and the one measured figure, come from there too.
+export const GLEANER = {
+	title: 'Gleaner: Carcasses & Corpses, a free mod that saves carcasses from rot',
+	description:
+		'Gleaner is a free, open source mod for RimWorld 1.7 that notices carcasses before they rot: it allows the ones the game forbids once they are safe to fetch, and lists the rest with the reason nobody has come. No map scans, no Harmony patches, nothing written into saves.',
+	tagline: 'It notices carcasses before they rot.',
+	introduction:
+		'Carcasses rot because nobody notices them: a warg kills a deer at the edge of the map, a hunter gets drafted mid-haul, a manhunter pack leaves fifteen bodies behind. Gleaner notices for you. A mod for RimWorld 1.7, free and open source.',
+	// One carcass's life, from death to rot, and where Gleaner steps in. Shown as a ruler in the
+	// page's opening panel. `gleaner` marks Gleaner's own stop.
+	life: {
+		label: 'One carcass, from death to rot',
+		stops: [
+			{
+				when: 'It dies',
+				body: 'A warg kills a deer at the edge of the map. The game forbids the carcass, so nobody comes for it.'
+			},
+			{
+				when: 'Within about 4 seconds',
+				body: "Gleaner checks it on the game's own tick: explored ground, no hostiles near, a colonist can reach it, no predator still eating. If it passes, it's allowed.",
+				gleaner: true
+			},
+			{
+				when: 'While nobody hauls it',
+				body: 'The alert lists it, soonest to rot first, with the reason: a predator eating, no hauler yet, out of reach.'
+			},
+			{
+				when: 'Two and a half days',
+				body: 'At normal temperatures, this is when it rots. Without Gleaner, nobody noticed.'
+			}
+		]
+	},
+	featuresHeading: 'What it does',
+	features: [
+		{
+			title: 'Allows what the game forbids',
+			body: "Animals that die in the wild, and what raids and manhunter packs leave behind, are forbidden. Gleaner allows them once they're safe to fetch, and waits while a predator is still eating, since it would only forbid its kill again."
+		},
+		{
+			title: 'An alert before it rots',
+			body: 'A standing alert, not a message that scrolls away. It lists every carcass that will rot before anyone uses it, soonest first. Click it to jump to the most urgent.'
+		},
+		{
+			title: 'You decide what counts',
+			body: "Wild deaths, hunting kills nobody hauled, raid leftovers, storage that isn't cold enough, your own dead animals: each has its own switch. Ignore the species you never want to hear about."
+		},
+		{
+			title: 'Works with other mods',
+			body: "Only the game's own ways in, no patches. Gleaner judges every carcass by what every death has: its faction, whether the game forbade it, the kind of creature. So modded factions, disasters and creatures are covered too, and you choose whether insects, humanlikes, your own animals and other creatures count."
+		}
+	],
+	settings: {
+		heading: 'Every setting says what it costs',
+		body: "Everything is configurable, with sensible defaults. Point at a setting and the window says what it does, when it runs, what it costs, and what happens when it's off, so you can trade a feature for speed knowing exactly what you give up.",
+		sampleLabel: "One setting's explanation",
+		sample: {
+			name: 'Wait for hostiles to leave',
+			body: "Holds back a carcass while an enemy or a manhunting animal is within the radius below, so colonists aren't sent toward danger.",
+			lines: [
+				{ term: 'Runs', text: 'once per carcass, then on each recheck while it waits.' },
+				{ term: 'Cost', text: "Small (goes through the map's list of hostile targets)." },
+				{ term: 'Off', text: 'carcasses are allowed even with danger close by.' }
+			]
+		}
+	},
+	performance: {
+		heading: 'Performance comes first',
+		body: 'It outranks features. Gleaner adds no work to every frame and no timer of its own: it rides on the tick the game already gives every corpse.',
+		// The figure between these is the one the sentence leans on, underlined.
+		measured: {
+			before: 'Measured in the game with a thousand carcasses on the map: about ',
+			figure: 'a quarter of a microsecond',
+			after: ' per carcass, once every 250 ticks, decisions included.'
+		},
+		promises: [
+			{
+				title: 'Never scans the map',
+				body: 'It hears when a corpse appears or leaves, and keeps a short list. The alert reads that list; nothing searches for anything.'
+			},
+			{
+				title: 'No Harmony patches',
+				body: "Only the game's own ways in, so it's unlikely to clash with other mods. Load order doesn't matter."
+			},
+			{
+				title: 'Nothing in your saves',
+				body: 'Gleaner writes nothing into a save, so you can add it to a running game, or take it out, without errors.'
+			}
+		]
+	},
+	// The page's opening: three steps, and the third is Gleaner's job. Each way to get it has its
+	// own line in steps one and two, so a Workshop player and a zip player both find their path.
+	install: {
+		label: 'Install Gleaner in three steps',
+		requires: 'For RimWorld 1.7, on Windows, macOS and Linux.',
+		get: {
+			title: 'Get it',
+			workshop: {
+				name: 'Steam Workshop',
+				note: 'Subscribe, and Steam downloads it and keeps it up to date.',
+				label: 'Subscribe on Steam',
+				url: GLEANER_WORKSHOP_URL,
+				soon: 'Coming to the Steam Workshop with the first release.'
+			},
+			zip: {
+				name: 'Zip from GitHub',
+				note: 'The newest release, for any copy of the game.',
+				label: 'Download Gleaner.zip',
+				url: 'https://github.com/itriumid/gleaner/releases/latest/download/Gleaner.zip'
+			},
+			releases: 'https://github.com/itriumid/gleaner/releases'
+		},
+		turnOn: {
+			title: 'Turn it on',
+			ways: [
+				{
+					name: 'From the Workshop',
+					text: 'Nothing to copy: once Steam has downloaded it, Gleaner is in the mod list.'
+				},
+				{
+					name: 'From the zip',
+					text: "Unzip it and put the Gleaner folder in the game's Mods folder."
+				}
+			],
+			then: "Then tick it in the game's mod list. Any save, any time: it writes nothing into saves, so it can come out again too.",
+			// How the mod reads in the game's mod list, drawn as a plain row, not a picture of the game.
+			listed: GLEANER_MOD.name
+		},
+		forget: {
+			title: 'Forget about it',
+			lines: [
+				"Carcasses the game forbids are allowed once it's safe to fetch them.",
+				'The rest wait in an alert, soonest to rot first, with the reason.',
+				'About a quarter of a microsecond per carcass. No patches.'
+			]
+		}
+	},
+	help: {
+		heading: 'Bugs and ideas',
+		body: 'Found a bug, have an idea, or wondering whether it works with another mod? Post in the RimWorld Mods forums on our Discord, tagged Gleaner, or open an issue on GitHub. For a bug, the game version, your mod list and a log help most.',
+		discord: 'Post on our Discord',
+		issues: 'Open an issue on GitHub',
+		issuesUrl: 'https://github.com/itriumid/gleaner/issues'
+	},
+	sourceUrl: GLEANER_MOD.sourceUrl
 };
 
 // Client work, shown with each client's permission. /services lists every entry beside the price
