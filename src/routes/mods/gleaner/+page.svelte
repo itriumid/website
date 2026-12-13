@@ -48,8 +48,8 @@
 		]
 	};
 
-	// The ways to get it: the Workshop once it's there, and the zip always.
-	const ways = [GLEANER.get.workshop, GLEANER.get.zip].filter((way) => way !== undefined);
+	const install = GLEANER.install;
+	const workshopUrl = install.get.workshop.url;
 
 	const link =
 		'inline-flex min-h-11 items-center underline decoration-accent-edge decoration-2 underline-offset-4 hover:text-accent-text';
@@ -62,19 +62,105 @@
 	{structuredData}
 />
 
+<!-- The opening is the install path: get it, turn it on, forget about it. The third step is
+     Gleaner's job, so it's the one in pink. -->
 <PageHero title={GLEANER_MOD.name} tagline={GLEANER.tagline} introduction={GLEANER.introduction}>
-	{#snippet actions()}
-		<a href="#download" class={primaryButton}>{GLEANER.download}</a>
-		<a href={GLEANER.sourceUrl} rel="external" class={secondaryButton}>{DOWNLOADS.source}</a>
-	{/snippet}
-	<!-- In the text column, so the ruler starts on the title's edge. -->
-	<div class="mt-14">
-		<!-- One carcass's life, from death to rot, as a ruler: across on wider screens, down on
-		     phones. Gleaner's own stop is the one in pink. No screenshot: the mechanism is the
-		     picture. -->
+	<section id="download" aria-label={install.label} class="mt-14 scroll-mt-8">
+		<ol class="grid border-t-2 border-border lg:grid-cols-[1fr_1fr_1.15fr]">
+			<li class="border-b border-border py-8 lg:border-b-0 lg:pr-8">
+				<p class="text-sm font-semibold text-muted">1</p>
+				<h2 class="mt-2 text-3xl font-bold tracking-tight">{install.get.title}</h2>
+				<p class="mt-3 text-sm text-muted">{install.requires}</p>
+				<div class="mt-6 grid gap-6">
+					<div>
+						<h3 class="font-semibold">{install.get.workshop.name}</h3>
+						{#if workshopUrl}
+							<p class="mt-1 text-sm leading-relaxed text-muted">{install.get.workshop.note}</p>
+							<a href={workshopUrl} rel="external" class="mt-4 {primaryButton}">
+								{install.get.workshop.label}
+							</a>
+						{:else}
+							<p class="mt-1 text-sm leading-relaxed text-muted">{install.get.workshop.soon}</p>
+						{/if}
+					</div>
+					<div>
+						<h3 class="font-semibold">{install.get.zip.name}</h3>
+						<p class="mt-1 text-sm leading-relaxed text-muted">{install.get.zip.note}</p>
+						<a
+							href={install.get.zip.url}
+							rel="external"
+							class="mt-4 {workshopUrl ? secondaryButton : primaryButton}"
+						>
+							{install.get.zip.label}
+						</a>
+					</div>
+				</div>
+				<p class="mt-4 flex flex-wrap items-center gap-x-5 text-sm text-muted">
+					<a href={install.get.releases} rel="external" class={link}>{DOWNLOADS.releases}</a>
+					<a href={GLEANER.sourceUrl} rel="external" class={link}>{DOWNLOADS.source}</a>
+				</p>
+			</li>
+			<li class="border-b border-border py-8 lg:border-b-0 lg:border-l lg:px-8">
+				<p class="text-sm font-semibold text-muted">2</p>
+				<h2 class="mt-2 text-3xl font-bold tracking-tight">{install.turnOn.title}</h2>
+				<dl class="mt-6 grid gap-4 text-sm leading-relaxed">
+					{#each install.turnOn.ways as way (way.name)}
+						<div>
+							<dt class="font-semibold">{way.name}</dt>
+							<dd class="mt-1 text-muted">{way.text}</dd>
+						</div>
+					{/each}
+				</dl>
+				<p class="mt-4 text-sm leading-relaxed text-muted">{install.turnOn.then}</p>
+				<!-- The mod's row in the mod list, drawn plainly: a ticked box and its name. -->
+				<p
+					aria-hidden="true"
+					class="mt-6 inline-flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 text-sm font-semibold"
+				>
+					<svg viewBox="0 0 20 20" class="size-5 shrink-0" fill="none">
+						<rect
+							x="0.5"
+							y="0.5"
+							width="19"
+							height="19"
+							rx="4.5"
+							class="fill-accent stroke-accent-edge"
+						/>
+						<path
+							d="M5.5 10.5l3 3 6-7"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="text-on-accent"
+						/>
+					</svg>
+					{install.turnOn.listed}
+				</p>
+			</li>
+			<li class="py-8 lg:border-l lg:border-border lg:pl-8">
+				<p class="text-sm font-semibold text-muted">3</p>
+				<h2 class="mt-2 text-3xl font-bold tracking-tight text-accent-text">
+					{install.forget.title}
+				</h2>
+				<ul class="mt-6 border-b border-border">
+					{#each install.forget.lines as line (line)}
+						<li class="border-t border-border py-3 leading-relaxed">{line}</li>
+					{/each}
+				</ul>
+			</li>
+		</ol>
+	</section>
+</PageHero>
+
+<!-- Step three, up close: one carcass's life from death to rot, as a ruler across on wider
+     screens and down on phones. Gleaner's own stop is the one in pink. No screenshot: the
+     mechanism is the picture. -->
+<section>
+	<div class="mx-auto max-w-5xl px-5 py-20 sm:px-8">
 		<figure aria-labelledby="life-heading">
-			<h2 id="life-heading" class="text-lg font-semibold">{GLEANER.life.label}</h2>
-			<ol class="mt-8 grid md:grid-cols-4">
+			<h2 id="life-heading" class={sectionHeading}>{GLEANER.life.label}</h2>
+			<ol class="mt-10 grid md:grid-cols-4">
 				{#each GLEANER.life.stops as stop (stop.when)}
 					{@const ours = 'gleaner' in stop}
 					<li
@@ -93,9 +179,9 @@
 			</ol>
 		</figure>
 	</div>
-</PageHero>
+</section>
 
-<section>
+<section class="border-t border-border">
 	<div class="mx-auto max-w-5xl px-5 py-20 sm:px-8">
 		<h2 class={sectionHeading}>{GLEANER.featuresHeading}</h2>
 		<ul class="mt-8 grid gap-x-12 md:grid-cols-2">
@@ -152,34 +238,6 @@
 				</li>
 			{/each}
 		</ul>
-	</div>
-</section>
-
-<!-- Ruled rows, like every download section on the site: one per way to get it. -->
-<section id="download" class="scroll-mt-8 border-t border-border">
-	<div class="mx-auto max-w-5xl px-5 py-20 sm:px-8">
-		<h2 class={sectionHeading}>{GLEANER.get.heading}</h2>
-		<p class="mt-5 text-lg text-muted">{GLEANER.get.requires}</p>
-		<ol class="mt-10 border-t border-border">
-			{#each ways as way (way.url)}
-				<li class="grid gap-x-10 gap-y-4 border-b border-border py-8 lg:grid-cols-[13rem_1fr]">
-					<div>
-						<h3 class="text-2xl font-bold tracking-tight">{way.name}</h3>
-						<p class="mt-1 text-sm text-muted">{way.note}</p>
-					</div>
-					<div>
-						<a href={way.url} rel="external" class={primaryButton}>{way.label}</a>
-						{#if 'step' in way}
-							<p class="mt-4 max-w-xl text-sm leading-relaxed text-muted">{way.step}</p>
-						{/if}
-					</div>
-				</li>
-			{/each}
-		</ol>
-		<p class="mt-6 flex flex-wrap items-center gap-x-5 text-sm text-muted">
-			<a href={GLEANER.get.releases} rel="external" class={link}>{DOWNLOADS.releases}</a>
-			<a href={GLEANER.sourceUrl} rel="external" class={link}>{DOWNLOADS.source}</a>
-		</p>
 	</div>
 </section>
 

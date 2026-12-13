@@ -797,14 +797,15 @@ export const TALL_ORDER = {
 
 // Game mods, at /mods, one section per game, each mod with its own page under /mods. They sit
 // under Freebies: /free-stuff links here from its games, and every mod page leads back.
-// Ludeon's license for RimWorld mods sets rules for these pages: "RimWorld" never starts a title,
-// a heading of ours or an address (naming the game a mod is for is fine), it's always spelled
-// RimWorld, nothing here asks for donations, and its notice below appears with every RimWorld mod.
+// Ludeon's license for RimWorld mods sets rules for these pages: no page title or address starts
+// with "RimWorld" (naming the game a mod is for is fine, and so is a section heading that groups
+// mods by game), it's always spelled RimWorld, nothing here asks for donations, and its notice
+// below appears with every RimWorld mod.
 export const LUDEON_NOTICE =
 	'Portions of the materials used to create this mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This mod is not official and is not endorsed by Ludeon.';
 
-// The Steam Workshop page, once Gleaner is published there. Until then the page offers the zip
-// only; set this and the Workshop's button appears beside it.
+// The Steam Workshop page, once Gleaner is published there. Until then the page says it's coming
+// and offers the zip; set this and the Workshop's button leads step one.
 const GLEANER_WORKSHOP_URL: string | undefined = undefined;
 
 export const GLEANER_MOD = {
@@ -846,7 +847,6 @@ export const GLEANER = {
 	tagline: 'It notices carcasses before they rot.',
 	introduction:
 		'Carcasses rot because nobody notices them: a warg kills a deer at the edge of the map, a hunter gets drafted mid-haul, a manhunter pack leaves fifteen bodies behind. Gleaner notices for you. A mod for RimWorld 1.7, free and open source.',
-	download: 'Download Gleaner',
 	// One carcass's life, from death to rot, and where Gleaner steps in. Shown as a ruler in the
 	// page's opening panel. `gleaner` marks Gleaner's own stop.
 	life: {
@@ -928,25 +928,52 @@ export const GLEANER = {
 			}
 		]
 	},
-	get: {
-		heading: 'Get Gleaner',
-		requires: 'For RimWorld 1.7.',
-		workshop: GLEANER_WORKSHOP_URL
-			? {
-					name: 'Steam Workshop',
-					note: 'Steam keeps it up to date.',
-					label: 'Subscribe on the Steam Workshop',
-					url: GLEANER_WORKSHOP_URL
-				}
-			: undefined,
-		zip: {
-			name: 'From GitHub',
-			note: 'A zip of the newest release, for any copy of the game.',
-			label: 'Download Gleaner.zip',
-			url: 'https://github.com/itriumid/gleaner/releases/latest/download/Gleaner.zip',
-			step: "Unzip it, put the Gleaner folder in the game's Mods folder, and turn Gleaner on in the mod list."
+	// The page's opening: three steps, and the third is Gleaner's job. Each way to get it has its
+	// own line in steps one and two, so a Workshop player and a zip player both find their path.
+	install: {
+		label: 'Install Gleaner in three steps',
+		requires: 'For RimWorld 1.7, on Windows, macOS and Linux.',
+		get: {
+			title: 'Get it',
+			workshop: {
+				name: 'Steam Workshop',
+				note: 'Subscribe, and Steam downloads it and keeps it up to date.',
+				label: 'Subscribe on the Steam Workshop',
+				url: GLEANER_WORKSHOP_URL,
+				soon: 'Coming to the Steam Workshop with the first release.'
+			},
+			zip: {
+				name: 'Zip from GitHub',
+				note: 'The newest release, for any copy of the game.',
+				label: 'Download Gleaner.zip',
+				url: 'https://github.com/itriumid/gleaner/releases/latest/download/Gleaner.zip'
+			},
+			releases: 'https://github.com/itriumid/gleaner/releases'
 		},
-		releases: 'https://github.com/itriumid/gleaner/releases'
+		turnOn: {
+			title: 'Turn it on',
+			ways: [
+				{
+					name: 'From the Workshop',
+					text: 'Nothing to copy: once Steam has downloaded it, Gleaner is in the mod list.'
+				},
+				{
+					name: 'From the zip',
+					text: "Unzip it and put the Gleaner folder in the game's Mods folder."
+				}
+			],
+			then: "Then tick it in the game's mod list. Any save, any time: it writes nothing into saves, so it can come out again too.",
+			// How the mod reads in the game's mod list, drawn as a plain row, not a picture of the game.
+			listed: GLEANER_MOD.name
+		},
+		forget: {
+			title: 'Forget about it',
+			lines: [
+				"Carcasses the game forbids are allowed once it's safe to fetch them.",
+				'The rest wait in an alert, soonest to rot first, with the reason.',
+				'About a quarter of a microsecond per carcass. No patches.'
+			]
+		}
 	},
 	help: {
 		heading: 'Bugs and ideas',
