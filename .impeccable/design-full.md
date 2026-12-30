@@ -310,9 +310,10 @@ label above it.
 **Key Characteristics:**
 
 - The home page is a desk: a dotted surface with the letter, photo frames and stickers laid on it.
-- Every other page closes with a panel (`.band`), a step off the page in either theme: graphite
-  surface in dark, paper elevated in light. Every page but /services and /free-stuff opens with
-  one too.
+  /honk and /work/lintech-shipping are the same desk with one of its photos opened.
+- Every page off the desk closes with a panel (`.band`), a step off the page in either theme:
+  graphite surface in dark, paper elevated in light. Every one but /services and /free-stuff
+  opens with one too.
 - One accent, pastel pink, with a deep rose for text and a separate one for lines on light
   backgrounds.
 - On the desk, frames and stickers take the other theme's surface, so the page gets color without
@@ -536,13 +537,21 @@ right-aligned, so the figures compare at a glance.
   changes at 1280.
 
 **The Desk Rule.** The home page is a desk, not a slab: the letter, frames and stickers are
-objects laid on a dotted surface, each a little off straight, and the page closes on the desk with
-the contact letter rather than a panel.
+objects laid on a dotted surface, each a little off straight, and the page closes on the desk
+with the contact letter rather than a panel. A page opened from a photo on it is the same desk
+with that photo grown large: /honk and /work/lintech-shipping. It has no panels either, and it
+ends the way its subject asks: a client's page on the contact letter, our own free thing's on
+three more photos.
 
-**The Slab Rule.** Every page but the home page closes with a panel, and every page but the home
-page, /services and /free-stuff opens with one. Between them, the content sits on the page
-background in a narrower column. /free-stuff opens on a plain header because its composition was
-locked by the owner on its decision page ("Each where it lives"); it still closes with a panel.
+**The Opened Photo Rule.** Each page opened from the desk is built around its own subject's
+objects, never a shared set of feature cards: Honk's is its board, pads and keys; a client's is
+their site and photos. Our own things can lie further off straight than a client's, which stays
+within about a degree and carries one sticker.
+
+**The Slab Rule.** Every page off the desk closes with a panel, and every one but /services and
+/free-stuff opens with one. Between them, the content sits on the page background in a narrower
+column. /free-stuff opens on a plain header because its composition was locked by the owner on
+its decision page ("Each where it lives"); it still closes with a panel.
 
 **The Ledger Rule.** /services opens on its price list, not a panel: from 1024 px, the ledger
 column starts on the 5xl edge (the header's text edge) and the work column's panel runs beside it
@@ -649,6 +658,42 @@ line offering a direct message on Instagram or Threads, the two names as inline 
 The signature surface of the home page: the page background with dots in the border color on a
 22 px grid, graphite in the dark theme and paper in the light one. Everything on it is a loose
 object with a soft shadow and a slight tilt.
+
+### An opened photo (/honk, /work/lintech-shipping)
+
+`src/lib/DeskOpening.svelte`. A photo on the home page's desk opens into its page: the letter,
+and beside it the same photo grown large, on the side it had at home. From 1280 px the photo runs
+under the letter's edge and past the column (2.5 to 3.5rem, then 5.5 to 6rem from 1440 px);
+narrower, the letter comes first, then the photo. The letter holds the title (6rem under the highlighter for a
+one-word name, 3.75rem for a longer one; 3.75rem and 3rem on phones), the tagline in pink at
+1.5rem, the introduction and the buttons.
+
+- **On the way there:** the photo and the letter travel between the two pages (a view transition
+  named on both, 550 ms, `cubic-bezier(0.16, 1, 0.3, 1)`), the letter on top. Only without reduced
+  motion; browsers without cross-document transitions simply change page.
+- **Captions in frames:** a frame can carry a feature: its picture, then a 1.5rem bold heading and
+  a muted line, 1rem on phones and 1.125rem above.
+- **Sheet:** the letter's surface, straight, because it's there to be used: the downloads, or a
+  client's list of features. Headings and columns, hairlines only under group headings.
+- **End:** a free thing's page ends on what free means and three more photos
+  (`src/lib/MoreFreebies.svelte`), a swiped strip on phones; a client's on how it measures, in a
+  frame, beside the contact letter. Without scores the letter stands alone.
+
+### Honk's board and pads (/honk)
+
+`src/lib/honk/`. A pad is a square on `--surface` with a 1 px `--border` and 1rem corners: its
+hotkey and a favorite's star at the top in muted, its name at the bottom in medium weight. A
+playing pad takes an `--accent-edge` border and fills from the left in the palette's tint, with
+the hotkey in the text color, since muted can't be read on the tint. The board is a photo frame
+of thirteen pads, five a row; on phones two rows that swipe. Its categories are radio buttons
+drawn as 2.75rem pills, the chosen one filled pink with graphite text, and CSS filters the pads.
+The board keeps its height, so nothing moves. Its note, that the pads are silent, fills the last
+row's empty places where they're tall enough, from 800 px, and sits under the pads otherwise.
+
+- **Keys:** three keycaps, a raised cap with a surface face, and the pad they play. Pointing at
+  them presses them in turn and fills the pad, with motion allowed.
+- **Palette stickers:** four pads in each palette's own dark colors, copied from @itrium/palettes
+  and kept equal by `src/palettes.test.ts`. The one place another palette appears on this site.
 
 ### The letter (home)
 
@@ -813,6 +858,9 @@ of links to all releases, full steps and the source closes it.
 
 A mod's page has no systems to choose between, so it doesn't use this section: getting the mod is
 the first of its install steps.
+
+On a page opened from the desk the same content is a sheet, `src/lib/DownloadSheet.svelte`: the
+systems side by side from 1024 px, buttons on one line, a sticker on its corner.
 
 ### Install steps (/mods/gleaner)
 

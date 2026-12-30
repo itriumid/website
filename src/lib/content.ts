@@ -234,47 +234,75 @@ export const HONK = {
 	tagline: 'A lightweight soundboard for the desktop.',
 	introduction:
 		"Import your sounds, bind them to global hotkeys, and play them without leaving whatever you're doing. It's free, it's open source, and it makes no network requests at all.",
-	screenshot:
-		"Honk's main window: a grid of sound pads in three categories, with Sad Trombone playing",
-	// Shown beside a screenshot each; `image` names the pair in src/lib/screenshots.
-	highlights: [
-		{
-			title: 'A menu bar popover',
-			body: 'On macOS, search your sounds and play your favorites from the menu bar, without switching windows.',
-			image: 'popover',
-			alt: 'The menu bar popover: a search field, category chips and six favorite sounds'
-		},
-		{
-			title: 'Categories',
-			body: 'Sort sounds into categories, and filter by them in the main window and the popover.',
-			image: 'category',
-			alt: 'The main window showing only the four sounds in the Goose Mode category'
-		},
-		{
-			title: 'Share a whole board',
-			body: "Export your sounds as one .honk file for someone else to import. Before anything is added, they see what's new and where it goes, and hotkeys only come along if they say so.",
-			image: 'import',
-			alt: 'The import preview: 13 new sounds, where each goes, and an unticked box to import their hotkeys'
-		}
-	] as const,
-	features: [
-		{
-			title: 'Global hotkeys',
-			body: 'Give any sound its own shortcut, and play it from whichever application you have open.'
-		},
-		{
-			title: 'Two outputs at once',
-			body: 'Play through your headphones and a virtual audio cable together, so you hear exactly what your call or stream hears.'
-		},
-		{
-			title: 'Your sounds stay yours',
-			body: 'Sounds are copied into your library, so moving the originals never breaks anything. Nothing is uploaded, ever.'
-		},
-		{
-			title: 'Pick your colors',
-			body: 'Stay with Rhodonite, our graphite and pink, or switch to Catppuccin Mocha, Macchiato or Frappé. Each comes in light and dark, and every one is checked for readable contrast.'
-		}
-	],
+	// The board at the top of the page: Honk's sample sounds, in the order and the categories the
+	// application shows them in. The buttons filter it with CSS alone, so it's a picture you can use,
+	// and it says that it's silent.
+	board: {
+		title: 'Categories',
+		body: 'Sort sounds into categories, and filter by them in the main window and the popover.',
+		label: "Honk's sound pads",
+		filter: 'Show one category',
+		all: 'All',
+		categories: [
+			{ id: 'punchlines', name: 'Punchlines' },
+			{ id: 'meeting-bingo', name: 'Meeting Bingo' },
+			{ id: 'goose-mode', name: 'Goose Mode' }
+		],
+		sounds: [
+			{ name: 'Ba Dum Tss', category: 'punchlines', hotkey: '1' },
+			{ name: 'Sad Trombone', category: 'punchlines', hotkey: '2', playing: true },
+			{ name: 'Drumroll, Please', category: 'punchlines' },
+			{ name: 'Ta-Da!', category: 'punchlines' },
+			{ name: "You're on Mute", category: 'meeting-bingo', hotkey: '3' },
+			{ name: 'Per My Last Email', category: 'meeting-bingo' },
+			{ name: 'Awkward Crickets', category: 'meeting-bingo', hotkey: '4' },
+			{ name: 'Circle Back Siren', category: 'meeting-bingo' },
+			{ name: "Honk If You're Happy", category: 'goose-mode', hotkey: '5' },
+			{ name: 'Goose on the Loose', category: 'goose-mode' },
+			{ name: 'Airhorn of Plenty', category: 'goose-mode', hotkey: '6' },
+			{ name: 'Fowl Play', category: 'goose-mode' },
+			{ name: 'Mic Drop' }
+		] as { name: string; category?: string; hotkey?: string; playing?: boolean }[],
+		silent: "These pads are silent: this site runs no scripts. The real ones aren't."
+	},
+	hotkeys: {
+		title: 'Global hotkeys',
+		body: 'Give any sound its own shortcut, and play it from whichever application you have open.'
+	},
+	popover: {
+		title: 'A menu bar popover',
+		body: 'On macOS, search your sounds and play your favorites from the menu bar, without switching windows.',
+		alt: 'The menu bar popover: a search field, category chips and six favorite sounds'
+	},
+	share: {
+		title: 'Share a whole board',
+		body: "Export your sounds as one .honk file for someone else to import. Before anything is added, they see what's new and where it goes, and hotkeys only come along if they say so.",
+		alt: 'The import preview: 13 new sounds, where each goes, and an unticked box to import their hotkeys'
+	},
+	// `settings` are the two outputs as Honk's own settings name them, drawn beside a pad.
+	outputs: {
+		title: 'Two outputs at once',
+		body: 'Play through your headphones and a virtual audio cable together, so you hear exactly what your call or stream hears.',
+		settings: [
+			{ label: 'Output', name: 'Headphones' },
+			{ label: 'Also play on', name: 'Virtual cable' }
+		]
+	},
+	// `palettes` are the stickers under it; src/app.css colors each, by its id.
+	colors: {
+		title: 'Pick your colors',
+		body: 'Stay with Rhodonite, our graphite and pink, or switch to Catppuccin Mocha, Macchiato or Frappé. Each comes in light and dark, and every one is checked for readable contrast.',
+		palettes: [
+			{ id: 'rhodonite', name: 'Rhodonite' },
+			{ id: 'catppuccin-mocha', name: 'Catppuccin Mocha' },
+			{ id: 'catppuccin-macchiato', name: 'Macchiato' },
+			{ id: 'catppuccin-frappe', name: 'Frappé' }
+		]
+	},
+	library: {
+		title: 'Your sounds stay yours',
+		body: 'Sounds are copied into your library, so moving the originals never breaks anything. Nothing is uploaded, ever.'
+	},
 	downloads: [
 		{
 			system: 'macOS',
@@ -813,32 +841,33 @@ export const GLEANER_MOD = {
 	name: 'Gleaner: Carcasses & Corpses',
 	summary:
 		'Carcasses rot because nobody notices them. Gleaner notices for you, allows the ones that are safe to fetch, and tells you about the rest before they rot.',
-	facts: ['RimWorld 1.7', "Load order doesn't matter", 'Safe to add or remove'],
+	facts: ['RimWorld 1.7, with Harmony', "Load order doesn't matter", 'Safe to add or remove'],
 	page: '/mods/gleaner',
 	label: 'Details and download',
 	// What the mod does on one line, under its name on /mods.
 	line: 'Notices carcasses before they rot.',
-	// Its roadmap, kept in step with the repository's milestones: what's out, what's next, and
-	// what's planned without a version. Move a lane along with each release.
+	// Its roadmap, kept in step with the repository's milestones: what the newest version added,
+	// what was there before it, and what's planned without a version. Update it with each release,
+	// and give a milestone in progress its own lane.
 	roadmap: [
 		{
 			name: 'Out now',
-			version: '0.1.0',
+			version: '0.2.0',
 			current: true,
+			items: [
+				'Messages about carcasses',
+				'Letters for the ones worth a detour',
+				'A count of carcasses lost to rot'
+			]
+		},
+		{
+			name: 'Since the start',
+			version: '0.1.0',
 			items: [
 				'Carcass detection',
 				'Allowing carcasses once safe',
 				'The rotting alert',
 				'Settings that say what they cost'
-			]
-		},
-		{
-			name: 'Next',
-			version: '0.2.0',
-			items: [
-				'A message for each carcass',
-				'Letters for big leftovers',
-				'A count of meat lost to rot'
 			]
 		},
 		{ name: 'Later', items: ['Translations from players'] }
@@ -850,7 +879,7 @@ export const GLEANER_MOD = {
 export const MODS = {
 	title: 'Game mods: free, open source mods from Itrium',
 	description:
-		'Free, open source game mods from Itrium, starting with Gleaner for RimWorld 1.7. Performance first: no map scans, no patches, and nothing written into your saves.',
+		'Free, open source game mods from Itrium, starting with Gleaner for RimWorld 1.7. Performance first: no map scans, nothing patched while you play, and no save that depends on them.',
 	heading: 'Game mods',
 	tagline: 'Free, for the games we play.',
 	introduction:
@@ -910,7 +939,7 @@ export const GLEANER = {
 		},
 		{
 			title: 'An alert before it rots',
-			body: 'A standing alert, not a message that scrolls away. It lists every carcass that will rot before anyone uses it, soonest first. Click it to jump to the most urgent.'
+			body: 'A standing alert, not a message that scrolls away. It lists every carcass that will rot before anyone uses it, soonest first. Click it to jump to the most urgent. Messages and letters are there too, off until you turn them on.'
 		},
 		{
 			title: 'You decide what counts',
@@ -918,7 +947,7 @@ export const GLEANER = {
 		},
 		{
 			title: 'Works with other mods',
-			body: "Only the game's own ways in, no patches. Gleaner judges every carcass by what every death has: its faction, whether the game forbade it, the kind of creature. So modded factions, disasters and creatures are covered too, and you choose whether insects, humanlikes, your own animals and other creatures count."
+			body: "It uses the game's own ways in, and its one Harmony patch runs while the game loads, never while you play. Gleaner judges every carcass by what every death has: its faction, whether the game forbade it, the kind of creature. So modded factions, disasters and creatures are covered too, and you choose whether insects, humanlikes, your own animals and other creatures count."
 		}
 	],
 	settings: {
@@ -951,7 +980,7 @@ export const GLEANER = {
 			},
 			{
 				title: 'Any load order',
-				body: "Nothing it adds runs inside the game's own code while you play, so it's unlikely to clash with other mods."
+				body: "Its one Harmony patch runs while the game loads, never while you play, so it's unlikely to clash with other mods."
 			},
 			{
 				title: 'Safe to add or remove',
@@ -963,23 +992,27 @@ export const GLEANER = {
 	// own line in steps one and two, so a Workshop player and a zip player both find their path.
 	install: {
 		label: 'Install Gleaner in three steps',
-		requires: 'For RimWorld 1.7, on Windows, macOS and Linux.',
+		requires: 'For RimWorld 1.7 with Harmony, on Windows, macOS and Linux.',
 		get: {
 			title: 'Get it',
 			workshop: {
 				name: 'Steam Workshop',
-				note: 'Subscribe, and Steam downloads it and keeps it up to date.',
+				note: 'Subscribe to it and to Harmony, which it needs, and Steam keeps both up to date.',
 				label: 'Subscribe on Steam',
 				url: GLEANER_WORKSHOP_URL,
 				soon: 'Coming to the Steam Workshop with the first release.'
 			},
 			zip: {
 				name: 'Zip from GitHub',
-				note: 'The newest release, for any copy of the game.',
+				note: 'The newest release, for any copy of the game. You need Harmony too.',
 				label: 'Download Gleaner.zip',
 				url: 'https://github.com/itriumid/gleaner/releases/latest/download/Gleaner.zip'
 			},
-			releases: 'https://github.com/itriumid/gleaner/releases'
+			releases: 'https://github.com/itriumid/gleaner/releases',
+			harmony: {
+				label: 'Get Harmony',
+				url: 'https://github.com/pardeike/HarmonyRimWorld/releases/latest'
+			}
 		},
 		turnOn: {
 			title: 'Turn it on',
@@ -990,10 +1023,10 @@ export const GLEANER = {
 				},
 				{
 					name: 'From the zip',
-					text: "Unzip it and put the Gleaner folder in the game's Mods folder."
+					text: "Unzip it and put the Gleaner folder in the game's Mods folder, next to Harmony."
 				}
 			],
-			then: "Then tick it in the game's mod list. Any save, any time: nothing in your saves needs it, so it can come out again too.",
+			then: "Then tick Harmony and Gleaner in the game's mod list. Any save, any time: nothing in your saves needs Gleaner, so it can come out again too.",
 			// How the mod reads in the game's mod list, drawn as a plain row, not a picture of the game.
 			listed: GLEANER_MOD.name
 		},
@@ -1002,7 +1035,7 @@ export const GLEANER = {
 			lines: [
 				"Carcasses the game forbids are allowed once it's safe to fetch them.",
 				'The rest wait in an alert, soonest to rot first, with the reason.',
-				'About a quarter of a microsecond per carcass. No patches.'
+				'About a quarter of a microsecond per carcass, and nothing patched while you play.'
 			]
 		}
 	},
@@ -1121,6 +1154,9 @@ export const BUILT = {
 	rest: 'Everything else we make for free'
 };
 
+// On its card's facts, and on a sticker on its page.
+const LINTECH_LIVE = 'Live since October 2026';
+
 export const LINTECH = {
 	title: 'Lintech Energy Shipping: a company website by Itrium',
 	description:
@@ -1134,82 +1170,94 @@ export const LINTECH = {
 		'Company website',
 		'Indonesian and English',
 		'Articles and jobs by its team',
-		'Live since October 2026'
+		LINTECH_LIVE
 	],
+	live: LINTECH_LIVE,
 	introduction:
-		'PT. Lintech Energy Shipping repairs and builds ships at its yard on the coast of East Java, and carries cargo by tug and barge. It needed a website that shows that work to customers who read Indonesian or English, and that its own team can keep up to date. We designed and built it, and it went live in October 2026.',
+		'PT. Lintech Energy Shipping repairs and builds ships at its yard on the coast of East Java, and carries cargo by tug and barge. It needed a website that shows that work to customers who read Indonesian or English, and that its own team can keep up to date. We designed and built it.',
 	siteUrl: 'https://lintechshipping.co.id',
 	siteLabel: 'Visit lintechshipping.co.id',
 	// The preview where the page is shared: the client's home page, 1200 by 630, in static/social.
 	socialImage: { path: '/social/lintech-shipping.jpg', width: 1200, height: 630 },
 	screenshot:
 		"The site's home page: the company's name, what it does, a button to chat on WhatsApp, and its video, paused on an aerial view of the shipyard",
-	// Shown beside a screenshot each; `image` names it in src/lib/screenshots (lintech-<image>-*).
+	// Each captions a large picture from the client's site; the pictures are set in the markup.
 	highlights: [
 		{
 			title: 'Every project, with its photos',
-			body: "Sixteen projects, each with its own page, under the company's three lines of business: ship repair, new building and shipping. Each line has a page of its own too, so a customer who comes for one sees only that. Every project shows what was done, for whom and when, with a row of photos from the yard. We picked them from the company's own folders and videos, cropped off the burned-in timestamps, and stripped the location data that drone photos carry.",
-			image: 'drajat',
-			alt: 'The page for the ferry KMP Drajat, opening with a drone photo of the ship on the slipway'
+			body: "Sixteen projects, each with its own page, under the company's three lines of business: ship repair, new building and shipping. Every project shows what was done, for whom and when, with a row of photos from the yard. We picked them from the company's own folders and videos, cropped off the burned-in timestamps, and stripped the location data that drone photos carry.",
+			alt: 'A drone photo of the ferry KMP Drajat on the slipway'
 		},
 		{
 			title: 'The shipyard from the air, in 360°',
 			body: 'We stitched 26 drone photos into one panorama that visitors can turn and zoom. It loads only when someone starts it, so the rest of the site stays light.',
-			image: 'facility',
-			alt: 'The facility page, with an aerial view of the coast and a button to start the 360° view'
+			alt: 'An aerial view of the coast by the shipyard, with a button to start the 360° view'
 		}
 	] as const,
-	// The business owner's gains first, then how it's made.
-	features: [
-		{
-			title: 'WhatsApp on every page',
-			body: 'A customer can ask about a job from any page, in the app they already use, and the home page opens with the button.'
-		},
-		{
-			title: 'Articles without us',
-			body: 'The team writes articles in an online editor. The site rebuilds itself and publishes them within a few minutes.'
-		},
-		{
-			title: 'Job openings, posted by HR',
-			body: "HR posts an opening in the same editor. It gets its own page, which search engines can show as a job, sends applicants to the company's own application form, and leaves the site by itself after its last day."
-		},
-		{
-			title: 'Plans, labeled as plans',
-			body: 'The shipping page shows how a heavy load is moved, in drawings captioned as plans, with names and figures left out, so none of them passes for finished work.'
-		},
-		{
-			title: 'No new bills',
-			body: 'It runs on the hosting the company was already paying for.'
-		},
-		{
-			title: 'Certificates to check',
-			body: 'Its ISO and ASME certifications are listed with their PDFs, so a customer can read the certificate instead of taking the site at its word.'
-		},
-		{
-			title: 'Indonesian and English',
-			body: 'Every page in both languages, and search engines told which is which.'
-		},
-		{
-			title: 'Quick on a phone',
-			body: 'Every page is built ahead of time, and the heavy parts, the video and the panorama, wait until the rest has loaded.'
-		},
-		{
-			title: 'A video everyone can follow',
-			body: "The company video plays on the home page with captions in both languages, and in a version with audio description for people who can't see it."
-		},
-		{
-			title: 'Readable by everyone',
-			body: 'It meets level AA of the Web Content Accessibility Guidelines, in both languages and both themes.'
-		},
-		{
-			title: 'Light and dark',
-			body: "In the company's colors, following the visitor's device unless they choose otherwise."
-		},
-		{
-			title: 'Nothing from third parties',
-			body: "No trackers and no advertisements, and nothing loads from YouTube or anyone else. The video comes from the company's own server."
-		}
-	],
+	// Grouped by who gains: the customers who visit the site, and the team that runs it.
+	features: {
+		heading: 'What else it does',
+		groups: [
+			{
+				heading: 'For its customers',
+				items: [
+					{
+						title: 'WhatsApp on every page',
+						body: 'A customer can ask about a job from any page, in the app they already use, and the home page opens with the button.'
+					},
+					{
+						title: 'Indonesian and English',
+						body: 'Every page in both languages, and search engines told which is which.'
+					},
+					{
+						title: 'Certificates to check',
+						body: 'Its ISO and ASME certifications are listed with their PDFs, so a customer can read the certificate instead of taking the site at its word.'
+					},
+					{
+						title: 'Plans, labeled as plans',
+						body: 'The shipping page shows how a heavy load is moved, in drawings captioned as plans, with names and figures left out, so none of them passes for finished work.'
+					},
+					{
+						title: 'Quick on a phone',
+						body: 'Every page is built ahead of time, and the heavy parts, the video and the panorama, wait until the rest has loaded.'
+					},
+					{
+						title: 'A video everyone can follow',
+						body: "The company video plays on the home page with captions in both languages, and in a version with audio description for people who can't see it."
+					},
+					{
+						title: 'Readable by everyone',
+						body: 'It meets level AA of the Web Content Accessibility Guidelines, in both languages and both themes.'
+					},
+					{
+						title: 'Light and dark',
+						body: "In the company's colors, following the visitor's device unless they choose otherwise."
+					}
+				]
+			},
+			{
+				heading: 'For its team',
+				items: [
+					{
+						title: 'Articles without us',
+						body: 'The team writes articles in an online editor. The site rebuilds itself and publishes them within a few minutes.'
+					},
+					{
+						title: 'Job openings, posted by HR',
+						body: "HR posts an opening in the same editor. It gets its own page, which search engines can show as a job, sends applicants to the company's own application form, and leaves the site by itself after its last day."
+					},
+					{
+						title: 'No new bills',
+						body: 'It runs on the hosting the company was already paying for.'
+					},
+					{
+						title: 'Nothing from third parties',
+						body: "No trackers and no advertisements, and nothing loads from YouTube or anyone else. The video comes from the company's own server."
+					}
+				]
+			}
+		]
+	},
 	closing: {
 		heading: 'Need a website like this?',
 		body: "Tell us about your business and what the site should do. The first conversation is free, and before we start, we tell you what it will cost and what it won't do."

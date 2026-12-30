@@ -68,6 +68,8 @@
 		tilt: string;
 		/** Where it lies on the wide desk: left of the letter, or right of it. */
 		place: string;
+		/** Its name while pages change, so it grows into the same photo on the page it opens. */
+		travels?: string;
 	};
 
 	// Client work and our own things on one desk: a client's site sits beside our game.
@@ -78,7 +80,8 @@
 			page: '/work/lintech-shipping',
 			light: lintechHome,
 			tilt: '-rotate-2 xl:-rotate-6',
-			place: 'xl:col-start-1 xl:row-start-1 xl:mt-16 xl:mr-6'
+			place: 'xl:col-start-1 xl:row-start-1 xl:mt-16 xl:mr-6',
+			travels: 'travels-lintech'
 		},
 		{
 			name: AMBER.name,
@@ -113,7 +116,8 @@
 			light: honkPadLight,
 			dark: honkPadDark,
 			tilt: '-rotate-2 xl:rotate-6',
-			place: 'xl:col-start-3 xl:row-start-3 xl:row-span-2 xl:mt-10 xl:ml-12 xl:w-48 2xl:ml-24'
+			place: 'xl:col-start-3 xl:row-start-3 xl:row-span-2 xl:mt-10 xl:ml-12 xl:w-48 2xl:ml-24',
+			travels: 'travels-honk'
 		}
 	];
 
@@ -139,7 +143,7 @@
 			class="mx-auto grid max-w-7xl grid-cols-1 gap-x-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,40rem)_minmax(0,1fr)] xl:grid-rows-[auto_auto_auto_auto]"
 		>
 			<article
-				class="letter relative mx-auto w-full max-w-2xl rounded-[1.75rem] px-6 pt-16 pb-9 shadow-2xl shadow-black/30 sm:px-12 md:-rotate-1 xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:max-w-none"
+				class="letter travels-letter relative mx-auto w-full max-w-2xl rounded-[1.75rem] px-6 pt-16 pb-9 shadow-2xl shadow-black/30 sm:px-12 md:-rotate-1 xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:max-w-none"
 			>
 				<!-- Our mark, stuck on the letter's corner like a sticker. -->
 				<span
@@ -237,7 +241,7 @@
 							{#if frame.page}
 								<a
 									href={resolve(frame.page)}
-									class="frame group block rounded-2xl p-2 pb-3 shadow-xl shadow-black/30 transition-transform duration-300 ease-out motion-safe:hover:scale-[1.03] motion-safe:hover:rotate-0 {frame.tilt}"
+									class="frame group block rounded-2xl p-2 pb-3 shadow-xl shadow-black/30 transition-transform duration-300 ease-out motion-safe:hover:scale-[1.03] motion-safe:hover:rotate-0 {frame.tilt} {frame.travels}"
 								>
 									{@render picture()}
 								</a>

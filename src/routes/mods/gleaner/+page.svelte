@@ -96,6 +96,9 @@
 					</div>
 				</div>
 				<p class="mt-4 flex flex-wrap items-center gap-x-5 text-sm text-muted">
+					<a href={install.get.harmony.url} rel="external" class={link}>
+						{install.get.harmony.label}
+					</a>
 					<a href={install.get.releases} rel="external" class={link}>{DOWNLOADS.releases}</a>
 					<a href={GLEANER.sourceUrl} rel="external" class={link}>{DOWNLOADS.source}</a>
 				</p>
