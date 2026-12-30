@@ -1154,6 +1154,9 @@ export const BUILT = {
 	rest: 'Everything else we make for free'
 };
 
+// On its card's facts, and on a sticker on its page.
+const LINTECH_LIVE = 'Live since October 2026';
+
 export const LINTECH = {
 	title: 'Lintech Energy Shipping: a company website by Itrium',
 	description:
@@ -1167,82 +1170,94 @@ export const LINTECH = {
 		'Company website',
 		'Indonesian and English',
 		'Articles and jobs by its team',
-		'Live since October 2026'
+		LINTECH_LIVE
 	],
+	live: LINTECH_LIVE,
 	introduction:
-		'PT. Lintech Energy Shipping repairs and builds ships at its yard on the coast of East Java, and carries cargo by tug and barge. It needed a website that shows that work to customers who read Indonesian or English, and that its own team can keep up to date. We designed and built it, and it went live in October 2026.',
+		'PT. Lintech Energy Shipping repairs and builds ships at its yard on the coast of East Java, and carries cargo by tug and barge. It needed a website that shows that work to customers who read Indonesian or English, and that its own team can keep up to date. We designed and built it.',
 	siteUrl: 'https://lintechshipping.co.id',
 	siteLabel: 'Visit lintechshipping.co.id',
 	// The preview where the page is shared: the client's home page, 1200 by 630, in static/social.
 	socialImage: { path: '/social/lintech-shipping.jpg', width: 1200, height: 630 },
 	screenshot:
 		"The site's home page: the company's name, what it does, a button to chat on WhatsApp, and its video, paused on an aerial view of the shipyard",
-	// Shown beside a screenshot each; `image` names it in src/lib/screenshots (lintech-<image>-*).
+	// Each captions a large picture from the client's site; the pictures are set in the markup.
 	highlights: [
 		{
 			title: 'Every project, with its photos',
-			body: "Sixteen projects, each with its own page, under the company's three lines of business: ship repair, new building and shipping. Each line has a page of its own too, so a customer who comes for one sees only that. Every project shows what was done, for whom and when, with a row of photos from the yard. We picked them from the company's own folders and videos, cropped off the burned-in timestamps, and stripped the location data that drone photos carry.",
-			image: 'drajat',
-			alt: 'The page for the ferry KMP Drajat, opening with a drone photo of the ship on the slipway'
+			body: "Sixteen projects, each with its own page, under the company's three lines of business: ship repair, new building and shipping. Every project shows what was done, for whom and when, with a row of photos from the yard. We picked them from the company's own folders and videos, cropped off the burned-in timestamps, and stripped the location data that drone photos carry.",
+			alt: 'A drone photo of the ferry KMP Drajat on the slipway'
 		},
 		{
 			title: 'The shipyard from the air, in 360°',
 			body: 'We stitched 26 drone photos into one panorama that visitors can turn and zoom. It loads only when someone starts it, so the rest of the site stays light.',
-			image: 'facility',
-			alt: 'The facility page, with an aerial view of the coast and a button to start the 360° view'
+			alt: 'An aerial view of the coast by the shipyard, with a button to start the 360° view'
 		}
 	] as const,
-	// The business owner's gains first, then how it's made.
-	features: [
-		{
-			title: 'WhatsApp on every page',
-			body: 'A customer can ask about a job from any page, in the app they already use, and the home page opens with the button.'
-		},
-		{
-			title: 'Articles without us',
-			body: 'The team writes articles in an online editor. The site rebuilds itself and publishes them within a few minutes.'
-		},
-		{
-			title: 'Job openings, posted by HR',
-			body: "HR posts an opening in the same editor. It gets its own page, which search engines can show as a job, sends applicants to the company's own application form, and leaves the site by itself after its last day."
-		},
-		{
-			title: 'Plans, labeled as plans',
-			body: 'The shipping page shows how a heavy load is moved, in drawings captioned as plans, with names and figures left out, so none of them passes for finished work.'
-		},
-		{
-			title: 'No new bills',
-			body: 'It runs on the hosting the company was already paying for.'
-		},
-		{
-			title: 'Certificates to check',
-			body: 'Its ISO and ASME certifications are listed with their PDFs, so a customer can read the certificate instead of taking the site at its word.'
-		},
-		{
-			title: 'Indonesian and English',
-			body: 'Every page in both languages, and search engines told which is which.'
-		},
-		{
-			title: 'Quick on a phone',
-			body: 'Every page is built ahead of time, and the heavy parts, the video and the panorama, wait until the rest has loaded.'
-		},
-		{
-			title: 'A video everyone can follow',
-			body: "The company video plays on the home page with captions in both languages, and in a version with audio description for people who can't see it."
-		},
-		{
-			title: 'Readable by everyone',
-			body: 'It meets level AA of the Web Content Accessibility Guidelines, in both languages and both themes.'
-		},
-		{
-			title: 'Light and dark',
-			body: "In the company's colors, following the visitor's device unless they choose otherwise."
-		},
-		{
-			title: 'Nothing from third parties',
-			body: "No trackers and no advertisements, and nothing loads from YouTube or anyone else. The video comes from the company's own server."
-		}
-	],
+	// Grouped by who gains: the customers who visit the site, and the team that runs it.
+	features: {
+		heading: 'What else it does',
+		groups: [
+			{
+				heading: 'For its customers',
+				items: [
+					{
+						title: 'WhatsApp on every page',
+						body: 'A customer can ask about a job from any page, in the app they already use, and the home page opens with the button.'
+					},
+					{
+						title: 'Indonesian and English',
+						body: 'Every page in both languages, and search engines told which is which.'
+					},
+					{
+						title: 'Certificates to check',
+						body: 'Its ISO and ASME certifications are listed with their PDFs, so a customer can read the certificate instead of taking the site at its word.'
+					},
+					{
+						title: 'Plans, labeled as plans',
+						body: 'The shipping page shows how a heavy load is moved, in drawings captioned as plans, with names and figures left out, so none of them passes for finished work.'
+					},
+					{
+						title: 'Quick on a phone',
+						body: 'Every page is built ahead of time, and the heavy parts, the video and the panorama, wait until the rest has loaded.'
+					},
+					{
+						title: 'A video everyone can follow',
+						body: "The company video plays on the home page with captions in both languages, and in a version with audio description for people who can't see it."
+					},
+					{
+						title: 'Readable by everyone',
+						body: 'It meets level AA of the Web Content Accessibility Guidelines, in both languages and both themes.'
+					},
+					{
+						title: 'Light and dark',
+						body: "In the company's colors, following the visitor's device unless they choose otherwise."
+					}
+				]
+			},
+			{
+				heading: 'For its team',
+				items: [
+					{
+						title: 'Articles without us',
+						body: 'The team writes articles in an online editor. The site rebuilds itself and publishes them within a few minutes.'
+					},
+					{
+						title: 'Job openings, posted by HR',
+						body: "HR posts an opening in the same editor. It gets its own page, which search engines can show as a job, sends applicants to the company's own application form, and leaves the site by itself after its last day."
+					},
+					{
+						title: 'No new bills',
+						body: 'It runs on the hosting the company was already paying for.'
+					},
+					{
+						title: 'Nothing from third parties',
+						body: "No trackers and no advertisements, and nothing loads from YouTube or anyone else. The video comes from the company's own server."
+					}
+				]
+			}
+		]
+	},
 	closing: {
 		heading: 'Need a website like this?',
 		body: "Tell us about your business and what the site should do. The first conversation is free, and before we start, we tell you what it will cost and what it won't do."
