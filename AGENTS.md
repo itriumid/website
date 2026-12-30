@@ -130,15 +130,17 @@ Cloudflare Workers through `@sveltejs/adapter-cloudflare`. Cloudflare's Workers 
   `~/Itrium/Assets`. Regenerate them there, never edit them here.
 - **`mta-sts/` is itrium.id's mail policy, not part of the site.** A Worker of static files,
   `itrium-email-mta-sts`, serves `/.well-known/mta-sts.txt` at `mta-sts.itrium.id`. It names
-  iCloud's servers, in `testing` mode: mail servers that fail it still deliver. Those that also
-  support TLS reporting (Google and Microsoft do) report it to `technical@itrium.id`
-  (`_smtp._tls.itrium.id`); others report nothing, so clean reports speak only for the senders
-  that sent them. Enforcing it, so they refuse to deliver unencrypted or elsewhere, is a later
-  change, once those reports are clean. It must stay public. Workers Builds doesn't deploy it:
-  `npx wrangler deploy --config mta-sts/wrangler.jsonc`. To change the policy, deploy it, check
-  it's served, and wait about ten minutes for every Cloudflare location to have it; only then
-  change the `id` in the `_mta-sts.itrium.id` TXT record in Cloudflare. Sooner, a mail server can
-  fetch the old policy under the new `id` and keep it.
+  iCloud's servers, in `enforce` mode since 30 December 2026: mail servers that support MTA-STS
+  refuse to deliver unencrypted or elsewhere. To change mail provider, first publish a policy that
+  names both providers' servers, wait more than a day (`max_age`) after its new `id`, and only
+  then switch the MX records; take the old provider out of the policy once no mail goes there.
+  Those that also support TLS reporting (Google and Microsoft do) report failures to
+  `technical@itrium.id` (`_smtp._tls.itrium.id`); others report nothing, so clean reports speak
+  only for the senders that sent them. If delivery breaks, go back to `testing`. It must stay
+  public. Workers Builds doesn't deploy it: `npx wrangler deploy --config mta-sts/wrangler.jsonc`.
+  To change the policy, deploy it, check it's served, and wait about ten minutes for every
+  Cloudflare location to have it; only then change the `id` in the `_mta-sts.itrium.id` TXT record
+  in Cloudflare. Sooner, a mail server can fetch the old policy under the new `id` and keep it.
 
 ### Commands
 
