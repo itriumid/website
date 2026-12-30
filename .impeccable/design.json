@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 2,
-	"generatedAt": "2026-12-13T18:00:00Z",
+	"generatedAt": "2026-12-30T07:30:00Z",
 	"title": "Design System: itrium.id",
 	"extensions": {
 		"colorMeta": {
@@ -502,12 +502,17 @@
 			},
 			{
 				"name": "The Desk Rule",
-				"body": "The home page is a desk, not a slab: the letter, frames and stickers are objects laid on a dotted surface, each a little off straight, and the page closes on the desk with the contact letter rather than a panel.",
+				"body": "The home page is a desk, not a slab: the letter, frames and stickers are objects laid on a dotted surface, each a little off straight, and the page closes on the desk with the contact letter rather than a panel. A page opened from a photo on it is the same desk with that photo grown large: /honk and /work/lintech-shipping. It has no panels either, and it ends the way its subject asks: a client's page on the contact letter, our own free thing's on three more photos.",
+				"section": "layout"
+			},
+			{
+				"name": "The Opened Photo Rule",
+				"body": "Each page opened from the desk is built around its own subject's objects, never a shared set of feature cards: Honk's is its board, pads and keys; a client's is their site and photos. Our own things can lie further off straight than a client's, which stays within about a degree and carries one sticker.",
 				"section": "layout"
 			},
 			{
 				"name": "The Slab Rule",
-				"body": "Every page but the home page closes with a panel, and every page but the home page, /services and /free-stuff opens with one. Between them, the content sits on the page background in a narrower column. /free-stuff opens on a plain header because its composition was locked by the owner on its decision page (\"Each where it lives\"); it still closes with a panel.",
+				"body": "Every page off the desk closes with a panel, and every one but /services and /free-stuff opens with one. Between them, the content sits on the page background in a narrower column. /free-stuff opens on a plain header because its composition was locked by the owner on its decision page (\"Each where it lives\"); it still closes with a panel.",
 				"section": "layout"
 			},
 			{

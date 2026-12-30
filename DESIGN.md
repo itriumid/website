@@ -292,8 +292,9 @@ Rules:
 - The Two Borders Rule. `--border` is for lines nothing depends on: card edges, dividers, hairlines, the desk's dots. A button someone has to find gets `--control-border`.
 - The One Typeface Rule. Plus Jakarta Sans does everything.
 - The No Kicker Rule. A heading is the first thing in its block.
-- The Desk Rule. The home page is a desk, not a slab: a dotted surface with the letter (a step off the desk, tilted a degree), photo frames around it and die-cut stickers under it, closing on the contact letter.
-- The Slab Rule. Every page but home closes with a panel, and every page but home, /services and /free-stuff opens with one. /free-stuff opens on a plain header: its composition was locked by the owner on its decision page.
+- The Desk Rule. The home page is a desk, not a slab: a dotted surface with the letter (a step off the desk, tilted a degree), photo frames around it and die-cut stickers under it, closing on the contact letter. A page opened from one of its photos (/honk, /work/lintech-shipping) is the same desk with that photo grown large, and has no panels.
+- The Opened Photo Rule. Each page opened from the desk is built around its own subject's objects, never a shared set of feature cards: Honk's is its board, pads and keys; a client's is their site and photos. Our own things can lie further off straight than a client's, which stays within about a degree and carries one sticker.
+- The Slab Rule. Every page off the desk closes with a panel, and every one but /services and /free-stuff opens with one. /free-stuff opens on a plain header: its composition was locked by the owner on its decision page.
 - The Ledger Rule. /services opens on its price list, not a panel: the ledger on the left from the 5xl edge, the work column's panel beside it to the 6xl edge.
 - The Fanned Pair Rule. A work entry shows two screenshots fanned: the wider behind at top left, the narrower in front at bottom right.
 - The One Line Rule. Text is as short as the job allows.
@@ -311,6 +312,13 @@ Rules:
 - Sticker: the page's own surface inside a 5 px rim in the other theme's color (graphite on light, off-white on dark), 1.6rem corners, a pink dot (deep rose on light) before the bold title. Freebies is the one link: a 2 px `--accent-edge` underline, an arrow, a hover fill of `--elevated`, a focus ring drawn inside the rim.
 - Highlighter: on light, a solid pastel stroke under a graphite word; on dark, the word pink over a thin 40% stroke.
 - Layout: phones, the frames are a sideways scroll-snap strip (15rem each); 768 to 1279 px, a wrapped row of thirds with the last row centered; from 1280 px, spread around the letter in a three-column grid, the stickers in one row under it.
+  Opened photos (/honk, /work/lintech-shipping):
+- Opening: the letter and, beside it, the photo that was opened, on the side it had at home; from 1280 px it runs under the letter's edge and past the column, narrower it follows the letter. Photo and letter travel between the pages (view transition, 550 ms), without reduced motion.
+- Sheet: the letter's surface, straight, for what is used rather than looked at: downloads side by side from 1024 px, or a client's features grouped by who gains.
+- Pad: a square on `--surface`, 1 px border, 1rem corners, hotkey and star muted at the top, name at the bottom; playing, an `--accent-edge` border and the palette's tint from the left, with the hotkey in the text color.
+- Board: a frame of thirteen pads, five a row, two swiped rows on phones, filtered by radio buttons drawn as pills (chosen: pink with graphite text); it keeps its height and says it's silent.
+- Palette stickers: each palette's dark colors, copied from @itrium/palettes and tested equal; the one place another palette appears.
+- End: a free thing's page on what free means and three photos; a client's on how it measures, in a frame, beside the contact letter.
   Freebies (/free-stuff):
 - Header: the title at display size, the introduction beside it from 1024 px; no opening panel. From 1024 px two columns run on: browser then games, computer then programmers; narrower, the four groups come in that order.
 - Browser window: surface, 1 px border, 0.75rem corners; a 2rem bar over a hairline with three border-colored dots and the tool's real host in a muted pill on the page color.
@@ -358,11 +366,15 @@ Rules:
   Map: src/lib/
   Map: src/lib/Downloads.svelte
   Map: src/lib/check/
+  Map: src/lib/DeskOpening.svelte
+  Map: src/lib/honk/
   Map: src/routes/+page.svelte
+  Map: src/routes/honk/+page.svelte
+  Map: src/routes/work/lintech-shipping/+page.svelte
   Map: src/routes/services/+page.svelte
   Map: src/routes/free-stuff/+page.svelte
   Map: src/routes/deskmate/+page.svelte
   Map: src/routes/mods/+page.svelte
   Map: src/routes/mods/gleaner/+page.svelte
   Full: .impeccable/design-full.md (read a section for its detail)
-  Current as of 2026-12-13: design-full.md, this file and the sidecar agree. The home page is the desk; /free-stuff shows each free thing where it lives and leads to /mods from under its games; /mods opens on a roadmap board and /mods/gleaner on its install path, with the rot ruler as the section after it, both following the Ludeon Rule; contact leads with "Email us" everywhere; the header's links are Services, Freebies and Contact, all shown on phones; /work redirects to /services#built.
+  Current as of 2026-12-30: design-full.md, this file and the sidecar agree. The home page is the desk, and /honk and /work/lintech-shipping are its photos opened; /free-stuff shows each free thing where it lives and leads to /mods from under its games; /mods opens on a roadmap board and /mods/gleaner on its install path, with the rot ruler as the section after it, both following the Ludeon Rule; contact leads with "Email us" everywhere; the header's links are Services, Freebies and Contact, all shown on phones; /work redirects to /services#built.
