@@ -813,32 +813,33 @@ export const GLEANER_MOD = {
 	name: 'Gleaner: Carcasses & Corpses',
 	summary:
 		'Carcasses rot because nobody notices them. Gleaner notices for you, allows the ones that are safe to fetch, and tells you about the rest before they rot.',
-	facts: ['RimWorld 1.7', "Load order doesn't matter", 'Safe to add or remove'],
+	facts: ['RimWorld 1.7, with Harmony', "Load order doesn't matter", 'Safe to add or remove'],
 	page: '/mods/gleaner',
 	label: 'Details and download',
 	// What the mod does on one line, under its name on /mods.
 	line: 'Notices carcasses before they rot.',
-	// Its roadmap, kept in step with the repository's milestones: what's out, what's next, and
-	// what's planned without a version. Move a lane along with each release.
+	// Its roadmap, kept in step with the repository's milestones: what the newest version added,
+	// what was there before it, and what's planned without a version. Update it with each release,
+	// and give a milestone in progress its own lane.
 	roadmap: [
 		{
 			name: 'Out now',
-			version: '0.1.0',
+			version: '0.2.0',
 			current: true,
+			items: [
+				'Messages about carcasses',
+				'Letters for the ones worth a detour',
+				'A count of carcasses lost to rot'
+			]
+		},
+		{
+			name: 'Since the start',
+			version: '0.1.0',
 			items: [
 				'Carcass detection',
 				'Allowing carcasses once safe',
 				'The rotting alert',
 				'Settings that say what they cost'
-			]
-		},
-		{
-			name: 'Next',
-			version: '0.2.0',
-			items: [
-				'A message for each carcass',
-				'Letters for big leftovers',
-				'A count of meat lost to rot'
 			]
 		},
 		{ name: 'Later', items: ['Translations from players'] }
@@ -850,7 +851,7 @@ export const GLEANER_MOD = {
 export const MODS = {
 	title: 'Game mods: free, open source mods from Itrium',
 	description:
-		'Free, open source game mods from Itrium, starting with Gleaner for RimWorld 1.7. Performance first: no map scans, no patches, and nothing written into your saves.',
+		'Free, open source game mods from Itrium, starting with Gleaner for RimWorld 1.7. Performance first: no map scans, nothing patched while you play, and no save that depends on them.',
 	heading: 'Game mods',
 	tagline: 'Free, for the games we play.',
 	introduction:
@@ -910,7 +911,7 @@ export const GLEANER = {
 		},
 		{
 			title: 'An alert before it rots',
-			body: 'A standing alert, not a message that scrolls away. It lists every carcass that will rot before anyone uses it, soonest first. Click it to jump to the most urgent.'
+			body: 'A standing alert, not a message that scrolls away. It lists every carcass that will rot before anyone uses it, soonest first. Click it to jump to the most urgent. Messages and letters are there too, off until you turn them on.'
 		},
 		{
 			title: 'You decide what counts',
@@ -918,7 +919,7 @@ export const GLEANER = {
 		},
 		{
 			title: 'Works with other mods',
-			body: "Only the game's own ways in, no patches. Gleaner judges every carcass by what every death has: its faction, whether the game forbade it, the kind of creature. So modded factions, disasters and creatures are covered too, and you choose whether insects, humanlikes, your own animals and other creatures count."
+			body: "It uses the game's own ways in, and its one Harmony patch runs while the game loads, never while you play. Gleaner judges every carcass by what every death has: its faction, whether the game forbade it, the kind of creature. So modded factions, disasters and creatures are covered too, and you choose whether insects, humanlikes, your own animals and other creatures count."
 		}
 	],
 	settings: {
@@ -951,7 +952,7 @@ export const GLEANER = {
 			},
 			{
 				title: 'Any load order',
-				body: "Nothing it adds runs inside the game's own code while you play, so it's unlikely to clash with other mods."
+				body: "Its one Harmony patch runs while the game loads, never while you play, so it's unlikely to clash with other mods."
 			},
 			{
 				title: 'Safe to add or remove',
@@ -963,23 +964,27 @@ export const GLEANER = {
 	// own line in steps one and two, so a Workshop player and a zip player both find their path.
 	install: {
 		label: 'Install Gleaner in three steps',
-		requires: 'For RimWorld 1.7, on Windows, macOS and Linux.',
+		requires: 'For RimWorld 1.7 with Harmony, on Windows, macOS and Linux.',
 		get: {
 			title: 'Get it',
 			workshop: {
 				name: 'Steam Workshop',
-				note: 'Subscribe, and Steam downloads it and keeps it up to date.',
+				note: 'Subscribe to it and to Harmony, which it needs, and Steam keeps both up to date.',
 				label: 'Subscribe on Steam',
 				url: GLEANER_WORKSHOP_URL,
 				soon: 'Coming to the Steam Workshop with the first release.'
 			},
 			zip: {
 				name: 'Zip from GitHub',
-				note: 'The newest release, for any copy of the game.',
+				note: 'The newest release, for any copy of the game. You need Harmony too.',
 				label: 'Download Gleaner.zip',
 				url: 'https://github.com/itriumid/gleaner/releases/latest/download/Gleaner.zip'
 			},
-			releases: 'https://github.com/itriumid/gleaner/releases'
+			releases: 'https://github.com/itriumid/gleaner/releases',
+			harmony: {
+				label: 'Get Harmony',
+				url: 'https://github.com/pardeike/HarmonyRimWorld/releases/latest'
+			}
 		},
 		turnOn: {
 			title: 'Turn it on',
@@ -990,10 +995,10 @@ export const GLEANER = {
 				},
 				{
 					name: 'From the zip',
-					text: "Unzip it and put the Gleaner folder in the game's Mods folder."
+					text: "Unzip it and put the Gleaner folder in the game's Mods folder, next to Harmony."
 				}
 			],
-			then: "Then tick it in the game's mod list. Any save, any time: nothing in your saves needs it, so it can come out again too.",
+			then: "Then tick Harmony and Gleaner in the game's mod list. Any save, any time: nothing in your saves needs Gleaner, so it can come out again too.",
 			// How the mod reads in the game's mod list, drawn as a plain row, not a picture of the game.
 			listed: GLEANER_MOD.name
 		},
@@ -1002,7 +1007,7 @@ export const GLEANER = {
 			lines: [
 				"Carcasses the game forbids are allowed once it's safe to fetch them.",
 				'The rest wait in an alert, soonest to rot first, with the reason.',
-				'About a quarter of a microsecond per carcass. No patches.'
+				'About a quarter of a microsecond per carcass, and nothing patched while you play.'
 			]
 		}
 	},
