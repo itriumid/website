@@ -859,6 +859,9 @@ const GLEANER_WORKSHOP_URL: string | undefined =
 
 export const GLEANER_MOD = {
 	name: 'Gleaner: Carcasses & Corpses',
+	// The same name in its two parts, for its own page's heading.
+	short: 'Gleaner',
+	rest: 'Carcasses & Corpses',
 	summary:
 		'Carcasses rot because nobody notices them. Gleaner notices for you, allows the ones that are safe to fetch, and tells you about the rest before they rot.',
 	facts: ['RimWorld 1.7, with Harmony', "Load order doesn't matter", 'Safe to add or remove'],
@@ -927,8 +930,23 @@ export const GLEANER = {
 	tagline: 'It notices carcasses before they rot.',
 	introduction:
 		'Carcasses rot because nobody notices them: a warg kills a deer at the edge of the map, a hunter gets drafted mid-haul, a manhunter pack leaves fifteen bodies behind. Gleaner notices for you. A mod for RimWorld 1.7, free and open source.',
-	// One carcass's life, from death to rot, and where Gleaner steps in. Shown as a ruler in the
-	// page's opening panel. `gleaner` marks Gleaner's own stop.
+	// The page's opening, and the picture on /mods: the mod's alert with its own words, drawn plainly
+	// rather than pictured, since no screenshot of it exists.
+	alert: {
+		label: "Gleaner's alert, with four carcasses in it",
+		title: 'Carcasses rotting (4)',
+		body: 'These carcasses will rot before anyone uses them.',
+		carcasses: [
+			{ animal: 'Muffalo', rots: 'rots in 2d', reason: 'stored, but not cold enough' },
+			{ animal: 'Alpaca', rots: 'rots in 2d', reason: 'allowed, nobody hauling yet' },
+			{ animal: 'Deer', rots: 'rots in 2d', reason: 'allowed, nobody hauling yet' },
+			{ animal: 'Wild boar', rots: 'rots in 2d', reason: 'allowed, nobody hauling yet' }
+		],
+		hint: 'Click to jump to the most urgent; click again for the next.'
+	},
+	otherWays: 'Other ways to get it',
+	// One carcass's life, from death to rot, and where Gleaner steps in. Shown as a line across the
+	// desk. `gleaner` marks Gleaner's own stop.
 	life: {
 		label: 'One carcass, from death to rot',
 		stops: [
@@ -1008,7 +1026,7 @@ export const GLEANER = {
 			}
 		]
 	},
-	// The page's opening: three steps, and the third is Gleaner's job. Each way to get it has its
+	// How to get it: three steps, and the third is Gleaner's job. Each way to get it has its
 	// own line in steps one and two, so a Workshop player and a zip player both find their path.
 	install: {
 		label: 'Install Gleaner in three steps',

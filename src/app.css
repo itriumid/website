@@ -530,9 +530,21 @@ html {
 		view-transition-name: lintech;
 	}
 
+	/* From /mods, Gleaner's alert is the photo that's opened. */
+	.travels-gleaner {
+		view-transition-name: gleaner;
+	}
+
+	/* The sticker on it travels too, or the alert would cover it until the end. */
+	.travels-gleaner-sticker {
+		view-transition-name: gleaner-sticker;
+	}
+
 	::view-transition-group(letter),
 	::view-transition-group(honk),
-	::view-transition-group(lintech) {
+	::view-transition-group(lintech),
+	::view-transition-group(gleaner),
+	::view-transition-group(gleaner-sticker) {
 		animation-duration: 550ms;
 		animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 	}
