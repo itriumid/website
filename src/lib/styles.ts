@@ -8,8 +8,6 @@ export const secondaryButton =
 
 // A section's heading: a real heading in sentence case, a clear size step above the text under it.
 export const sectionHeading = 'text-3xl font-bold tracking-tight text-balance sm:text-4xl';
-// Two buttons stacked full width on phones, where neither label fits half the width.
-export const buttonStack = 'flex flex-col gap-3 sm:flex-row [&>a]:justify-center';
 
 // On the desk (see src/lib/DeskOpening.svelte): what a thing is called and the words under it, and
 // the heading of a sheet, a step larger.
