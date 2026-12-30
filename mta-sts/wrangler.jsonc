@@ -1,8 +1,8 @@
 /**
  * MTA-STS for itrium.id's mail: the policy naming iCloud's mail servers as the only ones to deliver
- * to, over encrypted connections. It's in `testing` mode, so mail servers that fail it still
- * deliver; those that support TLS reporting report it, others say nothing. `enforce` comes once the
- * reports there are clean. Served at
+ * to, over encrypted connections. It's in `enforce` mode, so mail servers that support MTA-STS refuse
+ * to deliver anywhere else or unencrypted; those that support TLS reporting also report it. If
+ * iCloud's servers ever change, change `mx` here first, or mail stops arriving. Served at
  * https://mta-sts.itrium.id/.well-known/mta-sts.txt, as RFC 8461 requires; a static file, no code.
  *
  * Its DNS records live in Cloudflare beside it: `_mta-sts.itrium.id` (TXT, `v=STSv1; id=…`) and
