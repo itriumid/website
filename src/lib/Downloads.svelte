@@ -1,9 +1,5 @@
-<script lang="ts">
-	import Arrow from '#lib/Arrow.svelte';
-	import { primaryButton, sectionHeading } from '#lib/styles.js';
-	import { DOWNLOADS } from '#lib/content.js';
-
-	interface Download {
+<script module lang="ts">
+	export interface Download {
 		system: string;
 		note: string;
 		primary: { label: string; url: string };
@@ -12,7 +8,8 @@
 		install?: string;
 	}
 
-	interface Props {
+	/** What a page's downloads need, whichever way they're laid out. */
+	export interface DownloadsProps {
 		downloads: readonly Download[];
 		/** What the system says the first time, and how to get past it, by system. */
 		unsigned: {
@@ -30,8 +27,14 @@
 		installHint?: string;
 		sourceUrl?: string;
 	}
+</script>
 
-	const { downloads, unsigned, allDownloads, store, note, installHint, sourceUrl }: Props =
+<script lang="ts">
+	import Arrow from '#lib/Arrow.svelte';
+	import { primaryButton, sectionHeading } from '#lib/styles.js';
+	import { DOWNLOADS } from '#lib/content.js';
+
+	const { downloads, unsigned, allDownloads, store, note, installHint, sourceUrl }: DownloadsProps =
 		$props();
 
 	const link =

@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { STYLESHEET_URL, accentLineProblems, paletteProblems } from '@itrium/palettes/check';
-import { CODE_COLORS } from '@itrium/palettes/palettes';
+import { CODE_COLORS, PALETTES } from '@itrium/palettes/palettes';
 
 // Rhodonite as this site uses it: the package's colors with our stylesheet on top, checked by the
 // package's own checker, the way decision 0001 in the handbook asks every application to. Since
@@ -39,6 +39,23 @@ describe('colors', () => {
 				);
 			}
 		}
+	});
+
+	// Honk's page shows each palette it comes in as a sticker, in colors copied from the package.
+	it.each(PALETTES)("keep the $id sticker's colors equal to the package's", ({ id }) => {
+		const tokens = (text: string, selector: string) =>
+			new Map(
+				[
+					...(text.split(`${selector} {`)[1]?.split('}')[0] ?? '').matchAll(
+						/(--[a-z-]+):\s*([^;]+);/g
+					)
+				].map(([, name, value]) => [name, value.toLowerCase()])
+			);
+		const packaged = readFileSync(STYLESHEET_URL, 'utf8');
+		const theirs = tokens(packaged, id === 'rhodonite' ? ':root' : `:root[data-palette="${id}"]`);
+		const copied = tokens(stylesheet(), `.flavor-${id}`);
+		expect(copied.size).toBeGreaterThan(0);
+		for (const [name, value] of copied) expect(value, `${name} in ${id}`).toBe(theirs.get(name));
 	});
 
 	// The checks above only count if they can fail on this site's own way of writing things.

@@ -234,47 +234,75 @@ export const HONK = {
 	tagline: 'A lightweight soundboard for the desktop.',
 	introduction:
 		"Import your sounds, bind them to global hotkeys, and play them without leaving whatever you're doing. It's free, it's open source, and it makes no network requests at all.",
-	screenshot:
-		"Honk's main window: a grid of sound pads in three categories, with Sad Trombone playing",
-	// Shown beside a screenshot each; `image` names the pair in src/lib/screenshots.
-	highlights: [
-		{
-			title: 'A menu bar popover',
-			body: 'On macOS, search your sounds and play your favorites from the menu bar, without switching windows.',
-			image: 'popover',
-			alt: 'The menu bar popover: a search field, category chips and six favorite sounds'
-		},
-		{
-			title: 'Categories',
-			body: 'Sort sounds into categories, and filter by them in the main window and the popover.',
-			image: 'category',
-			alt: 'The main window showing only the four sounds in the Goose Mode category'
-		},
-		{
-			title: 'Share a whole board',
-			body: "Export your sounds as one .honk file for someone else to import. Before anything is added, they see what's new and where it goes, and hotkeys only come along if they say so.",
-			image: 'import',
-			alt: 'The import preview: 13 new sounds, where each goes, and an unticked box to import their hotkeys'
-		}
-	] as const,
-	features: [
-		{
-			title: 'Global hotkeys',
-			body: 'Give any sound its own shortcut, and play it from whichever application you have open.'
-		},
-		{
-			title: 'Two outputs at once',
-			body: 'Play through your headphones and a virtual audio cable together, so you hear exactly what your call or stream hears.'
-		},
-		{
-			title: 'Your sounds stay yours',
-			body: 'Sounds are copied into your library, so moving the originals never breaks anything. Nothing is uploaded, ever.'
-		},
-		{
-			title: 'Pick your colors',
-			body: 'Stay with Rhodonite, our graphite and pink, or switch to Catppuccin Mocha, Macchiato or Frappé. Each comes in light and dark, and every one is checked for readable contrast.'
-		}
-	],
+	// The board at the top of the page: Honk's sample sounds, in the order and the categories the
+	// application shows them in. The buttons filter it with CSS alone, so it's a picture you can use,
+	// and it says that it's silent.
+	board: {
+		title: 'Categories',
+		body: 'Sort sounds into categories, and filter by them in the main window and the popover.',
+		label: "Honk's sound pads",
+		filter: 'Show one category',
+		all: 'All',
+		categories: [
+			{ id: 'punchlines', name: 'Punchlines' },
+			{ id: 'meeting-bingo', name: 'Meeting Bingo' },
+			{ id: 'goose-mode', name: 'Goose Mode' }
+		],
+		sounds: [
+			{ name: 'Ba Dum Tss', category: 'punchlines', hotkey: '1' },
+			{ name: 'Sad Trombone', category: 'punchlines', hotkey: '2', playing: true },
+			{ name: 'Drumroll, Please', category: 'punchlines' },
+			{ name: 'Ta-Da!', category: 'punchlines' },
+			{ name: "You're on Mute", category: 'meeting-bingo', hotkey: '3' },
+			{ name: 'Per My Last Email', category: 'meeting-bingo' },
+			{ name: 'Awkward Crickets', category: 'meeting-bingo', hotkey: '4' },
+			{ name: 'Circle Back Siren', category: 'meeting-bingo' },
+			{ name: "Honk If You're Happy", category: 'goose-mode', hotkey: '5' },
+			{ name: 'Goose on the Loose', category: 'goose-mode' },
+			{ name: 'Airhorn of Plenty', category: 'goose-mode', hotkey: '6' },
+			{ name: 'Fowl Play', category: 'goose-mode' },
+			{ name: 'Mic Drop' }
+		] as { name: string; category?: string; hotkey?: string; playing?: boolean }[],
+		silent: "These pads are silent: this site runs no scripts. The real ones aren't."
+	},
+	hotkeys: {
+		title: 'Global hotkeys',
+		body: 'Give any sound its own shortcut, and play it from whichever application you have open.'
+	},
+	popover: {
+		title: 'A menu bar popover',
+		body: 'On macOS, search your sounds and play your favorites from the menu bar, without switching windows.',
+		alt: 'The menu bar popover: a search field, category chips and six favorite sounds'
+	},
+	share: {
+		title: 'Share a whole board',
+		body: "Export your sounds as one .honk file for someone else to import. Before anything is added, they see what's new and where it goes, and hotkeys only come along if they say so.",
+		alt: 'The import preview: 13 new sounds, where each goes, and an unticked box to import their hotkeys'
+	},
+	// `settings` are the two outputs as Honk's own settings name them, drawn beside a pad.
+	outputs: {
+		title: 'Two outputs at once',
+		body: 'Play through your headphones and a virtual audio cable together, so you hear exactly what your call or stream hears.',
+		settings: [
+			{ label: 'Output', name: 'Headphones' },
+			{ label: 'Also play on', name: 'Virtual cable' }
+		]
+	},
+	// `palettes` are the stickers under it; src/app.css colors each, by its id.
+	colors: {
+		title: 'Pick your colors',
+		body: 'Stay with Rhodonite, our graphite and pink, or switch to Catppuccin Mocha, Macchiato or Frappé. Each comes in light and dark, and every one is checked for readable contrast.',
+		palettes: [
+			{ id: 'rhodonite', name: 'Rhodonite' },
+			{ id: 'catppuccin-mocha', name: 'Catppuccin Mocha' },
+			{ id: 'catppuccin-macchiato', name: 'Macchiato' },
+			{ id: 'catppuccin-frappe', name: 'Frappé' }
+		]
+	},
+	library: {
+		title: 'Your sounds stay yours',
+		body: 'Sounds are copied into your library, so moving the originals never breaks anything. Nothing is uploaded, ever.'
+	},
 	downloads: [
 		{
 			system: 'macOS',

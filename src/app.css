@@ -333,6 +333,92 @@ html {
 }
 
 /*
+ * Honk's pads, on its page. A pad that plays fills from the left in the palette's own tint, as in
+ * the application, and its hotkey takes the text color, since muted gray can't be read on the tint.
+ */
+.pad {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.pad::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: color-mix(in srgb, var(--accent) var(--tint-strength), transparent);
+	transform-origin: left;
+	scale: 0 1;
+}
+
+.pad-playing::before {
+	scale: 0.5 1;
+}
+
+.pad-played::before {
+	scale: 1 1;
+}
+
+/* The board's category buttons are radio buttons, and this is all that filters it. */
+.board:has([value='punchlines']:checked) [data-category]:not([data-category='punchlines']),
+.board:has([value='meeting-bingo']:checked) [data-category]:not([data-category='meeting-bingo']),
+.board:has([value='goose-mode']:checked) [data-category]:not([data-category='goose-mode']) {
+	display: none;
+}
+
+/*
+ * The palettes Honk comes in, a sticker each, always in their dark versions: Catppuccin's three
+ * flavors share one light version, so in light they would be the same sticker three times. Copied
+ * from @itrium/palettes, whose own rules color a whole page and never one part of it;
+ * src/palettes.test.ts keeps these equal.
+ */
+.flavor {
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+.flavor-rhodonite {
+	--bg: #2b2b2b;
+	--surface: #352e31;
+	--border: #574a4f;
+	--text: #f2f2f2;
+	--accent: #febfca;
+	--accent-edge: #febfca;
+	--tint-strength: 35%;
+}
+
+.flavor-catppuccin-mocha {
+	--bg: #1e1e2e;
+	--surface: #181825;
+	--border: #45475a;
+	--text: #cdd6f4;
+	--accent: #cba6f7;
+	--accent-edge: #cba6f7;
+	--tint-strength: 40%;
+}
+
+.flavor-catppuccin-macchiato {
+	--bg: #24273a;
+	--surface: #1e2030;
+	--border: #494d64;
+	--text: #cad3f5;
+	--accent: #c6a0f6;
+	--accent-edge: #c6a0f6;
+	--tint-strength: 40%;
+}
+
+.flavor-catppuccin-frappe {
+	--bg: #303446;
+	--surface: #292c3c;
+	--border: #51576d;
+	--text: #c6d0f5;
+	--accent: #ca9ee6;
+	--accent-edge: #ca9ee6;
+	--tint-strength: 30%;
+}
+
+/*
  * Motion, in CSS only, and only for visitors who haven't asked for less. Pages cross-fade into
  * each other, and sections rise into place as they scroll in. Content is visible throughout:
  * a browser without scroll-driven animations simply shows it, never a blank page.
@@ -378,6 +464,35 @@ html {
 		z-index: 1;
 	}
 
+	/* Honk's page: a pad plays while it's pointed at, and pointing at the three keys presses them,
+	   one after another, and plays the pad they belong to. */
+	@media (hover: hover) {
+		.pad:hover::before,
+		.hotkey:hover .pad::before {
+			animation: pad-play 2.2s linear infinite;
+		}
+
+		.pad:hover {
+			border-color: var(--accent-edge);
+		}
+
+		.pad:hover .pad-hotkey {
+			color: var(--text);
+		}
+
+		.hotkey:hover .key {
+			animation: key-press 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+		}
+
+		.hotkey:hover .key:nth-child(2) {
+			animation-delay: 60ms;
+		}
+
+		.hotkey:hover .key:nth-child(3) {
+			animation-delay: 120ms;
+		}
+	}
+
 	@supports (animation-timeline: view()) {
 		.reveal {
 			animation: reveal linear both;
@@ -391,6 +506,27 @@ html {
 @keyframes reveal {
 	from {
 		translate: 0 2rem;
+	}
+}
+
+@keyframes pad-play {
+	from {
+		scale: 0 1;
+	}
+	to {
+		scale: 1 1;
+	}
+}
+
+@keyframes key-press {
+	0%,
+	40%,
+	100% {
+		translate: 0 0;
+	}
+	8%,
+	24% {
+		translate: 0 0.3rem;
 	}
 }
 
