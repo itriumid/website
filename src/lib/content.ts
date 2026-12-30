@@ -374,29 +374,41 @@ export const HINDSIGHT = {
 	tagline: "Keep the last few minutes, so you don't have to.",
 	introduction:
 		"Someone walks up and says something you'll want to check later, but it's over before you'd think to record. Hindsight was already listening: it keeps the last few minutes in memory and forgets anything older. When it matters, you save it.",
-	screenshot:
-		"Hindsight's main window: recording from the microphone, holding the last hour and 14 minutes, with two saved clips",
-	// Shown beside a screenshot each; `image` names the pair in src/lib/screenshots.
-	highlights: [
-		{
-			title: 'Go back to when it started',
-			body: 'Choose… opens a timeline of everything Hindsight holds, up to three hours. Quiet stretches show where a conversation began: drag the start and the end there, listen to check, and save exactly that.',
-			image: 'timeline',
-			alt: 'The timeline: an hour and 17 minutes held, a quiet stretch a third of the way in, and the 44 minutes after it chosen'
+	// The page's opening is the application's timeline, in its own words, drawn rather than captured
+	// so its buttons work. They choose how much of what's held to save; `id` is also what
+	// src/app.css looks for.
+	held: {
+		from: 'Recording from MacBook Air Microphone',
+		amount: {
+			before: 'Holding the last ',
+			figure: '1 h 17 min',
+			after: ' of up to 3 h 0 min, in memory only.'
 		},
-		{
-			title: 'From the menu bar',
-			body: 'Save the last minute, 5 minutes or 15 minutes, or open the timeline, without opening a window. A shortcut you choose saves from any application.',
-			image: 'menu',
-			alt: 'The menu bar menu: what Hindsight is recording from, how much it holds, and the ways to save'
-		},
-		{
-			title: 'Pick your colors',
-			body: "Rhodonite, Itrium's own, or one of three Catppuccin flavors, each in light and dark. Every palette meets level AA contrast, which we check before any of them ships.",
-			image: 'colors',
-			alt: "Hindsight's main window in the Catppuccin Mocha palette"
-		}
-	] as const,
+		start: '13:05:45',
+		end: '14:22:53',
+		save: 'Choose how much to save, and see it on the timeline',
+		choices: [
+			{ id: 'minute', label: 'Last minute' },
+			{ id: 'five', label: 'Last 5 minutes' },
+			{ id: 'fifteen', label: 'Last 15 minutes' },
+			{ id: 'choose', label: 'Choose…' }
+		]
+	},
+	timeline: {
+		title: 'Go back to when it started',
+		body: 'Choose… opens a timeline of everything Hindsight holds, up to three hours. Quiet stretches show where a conversation began: drag the start and the end there, listen to check, and save exactly that.'
+	},
+	menu: {
+		title: 'From the menu bar',
+		body: 'Save the last minute, 5 minutes or 15 minutes, or open the timeline, without opening a window. A shortcut you choose saves from any application.',
+		alt: 'The menu bar menu: what Hindsight is recording from, how much it holds, and the ways to save'
+	},
+	colors: {
+		title: 'Pick your colors',
+		body: "Rhodonite, Itrium's own, or one of three Catppuccin flavors, each in light and dark. Every palette meets level AA contrast, which we check before any of them ships.",
+		alt: "Hindsight's main window in a Catppuccin palette"
+	},
+	// In this order: each is drawn as a strip of the same sound.
 	promises: [
 		{
 			title: 'In memory only',
