@@ -131,8 +131,10 @@ Cloudflare Workers through `@sveltejs/adapter-cloudflare`. Cloudflare's Workers 
 - **`mta-sts/` is itrium.id's mail policy, not part of the site.** A Worker of static files,
   `itrium-email-mta-sts`, serves `/.well-known/mta-sts.txt` at `mta-sts.itrium.id`. It names
   iCloud's servers, in `enforce` mode since 30 December 2026: mail servers that support MTA-STS
-  refuse to deliver unencrypted or elsewhere, so a change of mail provider changes the policy
-  first. Those that also support TLS reporting (Google and Microsoft do) report failures to
+  refuse to deliver unencrypted or elsewhere. To change mail provider, first publish a policy that
+  names both providers' servers, wait more than a day (`max_age`) after its new `id`, and only
+  then switch the MX records; take the old provider out of the policy once no mail goes there.
+  Those that also support TLS reporting (Google and Microsoft do) report failures to
   `technical@itrium.id` (`_smtp._tls.itrium.id`); others report nothing, so clean reports speak
   only for the senders that sent them. If delivery breaks, go back to `testing`. It must stay
   public. Workers Builds doesn't deploy it: `npx wrangler deploy --config mta-sts/wrangler.jsonc`.
