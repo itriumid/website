@@ -595,11 +595,20 @@ html {
 		}
 	}
 
-	/* The window's cursor blinks while it's pointed at, as Honk's pads play, so nothing moves on its
-	   own. */
+	/* Someone types while they're pointed at, as Honk's pads play, so nothing moves on its own: the
+	   cursor blinks, and on Deskmate's page Tompel stomps along, taking turns with the pose he
+	   sits in. */
 	@media (hover: hover) {
 		.typing:hover .cursor {
 			animation: blink 1.1s steps(1) infinite;
+		}
+
+		.typing:hover .stomp > * {
+			animation: blink 700ms steps(1) infinite;
+		}
+
+		.typing:hover .stomp > :last-child {
+			animation-name: blink-back;
 		}
 	}
 
@@ -622,6 +631,16 @@ html {
 @keyframes blink {
 	50% {
 		opacity: 0;
+	}
+}
+
+@keyframes blink-back {
+	0% {
+		opacity: 0;
+	}
+
+	50% {
+		opacity: 1;
 	}
 }
 

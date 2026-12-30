@@ -1,13 +1,19 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import ClosingPanel from '#lib/ClosingPanel.svelte';
-	import PageHero from '#lib/PageHero.svelte';
-	import Downloads from '#lib/Downloads.svelte';
+	import DeskOpening from '#lib/DeskOpening.svelte';
+	import DownloadSheet from '#lib/DownloadSheet.svelte';
+	import MoreFreebies from '#lib/MoreFreebies.svelte';
 	import Seo from '#lib/Seo.svelte';
-	import poses from '#lib/screenshots/deskmate-poses.png?url';
-	import tompel from '#lib/screenshots/deskmate-tompel.png?url';
-	import { primaryButton, secondaryButton, sectionHeading } from '#lib/styles.js';
-	import { DESKMATE, DOWNLOADS, FREE_PROMISE, FREE_STUFF, SITE_URL } from '#lib/content.js';
+	import Tompel from '#lib/Tompel.svelte';
+	import {
+		deskBody,
+		deskHeading,
+		primaryButton,
+		secondaryButton,
+		sheetHeading,
+		textLink
+	} from '#lib/styles.js';
+	import { DESKMATE, DOWNLOADS, SITE_URL } from '#lib/content.js';
 
 	const application = {
 		'@context': 'https://schema.org',
@@ -21,8 +27,12 @@
 		publisher: { '@type': 'Organization', name: 'Itrium', url: SITE_URL }
 	};
 
-	const link =
-		'inline-flex min-h-11 items-center underline decoration-accent-edge decoration-2 underline-offset-4 hover:text-accent-text';
+	// All he's told of what's typed: keys, and a click or two.
+	const told = Array.from({ length: 15 }, (_, index) =>
+		index === 4 || index === 12 ? 'click' : 'key'
+	);
+	const command =
+		'block rounded-xl border border-border bg-bg px-4 py-3 font-mono text-sm leading-relaxed text-text';
 </script>
 
 <Seo
@@ -32,129 +42,200 @@
 	structuredData={application}
 />
 
-<PageHero
-	title="Felterra: Deskmate"
-	tagline={DESKMATE.tagline}
-	introduction={DESKMATE.introduction}
->
-	{#snippet actions()}
-		<a href="#download" class={primaryButton}>Download Deskmate</a>
-		<a href={DESKMATE.sourceUrl} rel="external" class={secondaryButton}>Source code</a>
-	{/snippet}
-	{#snippet media()}
-		<!-- Six of his poses as Deskmate's own code draws them, on no ground of their own, each of his
-		     pixels drawn as two by two (one to one on phones, where two would not fit), so it suits both
-		     themes. -->
-		<img
-			src={poses}
-			alt={DESKMATE.poses}
-			width="516"
-			height="328"
-			class="mx-auto w-[16.125rem] [image-rendering:pixelated] sm:w-[32.25rem]"
-		/>
-	{/snippet}
-</PageHero>
-
-<section>
-	<div class="mx-auto max-w-5xl px-5 py-20 sm:px-8">
-		<ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-			{#each DESKMATE.features as feature (feature.title)}
-				<li>
-					<h2 class="font-semibold">{feature.title}</h2>
-					<p class="mt-2 leading-relaxed text-muted">{feature.body}</p>
-				</li>
-			{/each}
-		</ul>
-		<p class="mt-10 text-muted">
-			{DESKMATE.fromTallOrder.before}<a href={resolve('/tall-order')} class="{link} text-text">
-				Felterra: Tall Order
-			</a>{DESKMATE.fromTallOrder.after}
-		</p>
-	</div>
-</section>
-
-<!-- What he can see, beside him at the size he sits on a screen, doubled. -->
-<section class="border-t border-border">
+<!-- The first window's dots clear the letter, which lies on its corner. -->
+{#snippet titleBar(tucked = false)}
 	<div
-		class="mx-auto grid max-w-5xl items-center gap-10 px-5 py-20 sm:px-8 md:grid-cols-[1fr_auto]"
+		class="flex h-9 items-center gap-1.5 border-b border-border px-4 {tucked ? 'xl:pl-16' : ''}"
+		aria-hidden="true"
+	>
+		<span class="size-3 rounded-full bg-border"></span>
+		<span class="size-3 rounded-full bg-border"></span>
+		<span class="size-3 rounded-full bg-border"></span>
+	</div>
+{/snippet}
+
+<!-- The home page's desk, with Tompel sitting on whatever's on it: a window, the download sheet, a
+     terminal. He's always a whole multiple of his own size, so his pixels stay square. -->
+<div class="desk overflow-x-clip">
+	<DeskOpening
+		title="Felterra: Deskmate"
+		highlighted="Deskmate"
+		tagline={DESKMATE.tagline}
+		side="right"
+	>
+		{#snippet introduction()}
+			{DESKMATE.introduction.before}<a
+				href={resolve('/tall-order')}
+				class="text-text underline decoration-accent-edge decoration-2 underline-offset-4 hover:text-accent-text"
+			>
+				Felterra: Tall Order
+			</a>{DESKMATE.introduction.after}
+		{/snippet}
+		{#snippet actions()}
+			<a href="#download" class={primaryButton}>Download Deskmate</a>
+			<a href={DESKMATE.sourceUrl} rel="external" class={secondaryButton}>{DOWNLOADS.source}</a>
+		{/snippet}
+		{#snippet object()}
+			<!-- Pointing at him pets him. -->
+			<div
+				class="group relative z-10 mx-auto -mb-1 h-57 w-58.5 sm:h-76 sm:w-78 xl:-mt-6"
+				role="img"
+				aria-label={DESKMATE.sitting}
+			>
+				<Tompel
+					pose="sitting"
+					class="absolute inset-0 [--zoom:3] group-hover:opacity-0 sm:[--zoom:4]"
+				/>
+				<Tompel
+					pose="pleased"
+					class="absolute inset-0 opacity-0 [--zoom:3] group-hover:opacity-100 sm:[--zoom:4]"
+				/>
+			</div>
+			<div class="frame rounded-2xl shadow-xl shadow-black/30">
+				{@render titleBar(true)}
+				<ul class="grid gap-x-9 gap-y-6 px-6 pt-6 pb-8 sm:grid-cols-2 sm:px-8 xl:pr-10 xl:pl-16">
+					{#each DESKMATE.features as feature (feature.title)}
+						<li>
+							<h2 class="text-lg leading-snug font-bold tracking-tight text-balance">
+								{feature.title}
+							</h2>
+							<p class="mt-1.5 leading-relaxed text-muted">{feature.body}</p>
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/snippet}
+	</DeskOpening>
+
+	<div class="mx-auto max-w-6xl px-5 pb-10 sm:pb-12">
+		<section aria-labelledby="privacy">
+			<h2 id="privacy" class={sheetHeading}>{DESKMATE.privacy.heading}</h2>
+			<!-- What's typed, and what reaches him of it. The words under it say the same. He stomps while
+			     it's pointed at. -->
+			<div
+				class="typing mt-8 grid items-center gap-6 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_6rem_minmax(0,1.15fr)] lg:gap-7"
+				aria-hidden="true"
+			>
+				<div class="frame -rotate-1 rounded-2xl shadow-xl shadow-black/30">
+					{@render titleBar()}
+					<p class="px-5 pt-5 pb-9 text-xl leading-normal font-medium sm:px-6 sm:text-2xl">
+						{DESKMATE.privacy.typed}<span
+							class="cursor ml-0.5 inline-block h-[1.2em] w-0.75 bg-accent-edge align-[-0.2em]"
+						></span>
+					</p>
+				</div>
+				<svg
+					viewBox="0 0 120 24"
+					class="mx-auto my-6 w-20 rotate-90 stroke-accent-edge lg:my-0 lg:w-full lg:rotate-0"
+					fill="none"
+					stroke-width="4"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="M2 12h112M104 3l12 9-12 9" />
+				</svg>
+				<div class="flex items-end gap-4 sm:gap-5">
+					<span class="stomp relative h-38 w-39 shrink-0 md:h-57 md:w-58.5">
+						<Tompel pose="typing" class="absolute inset-0 [--zoom:2] md:[--zoom:3]" />
+						<Tompel pose="sitting" class="absolute inset-0 opacity-0 [--zoom:2] md:[--zoom:3]" />
+					</span>
+					<span class="flex flex-wrap gap-1.5 pb-3 sm:gap-2">
+						{#each told as word, index (index)}
+							<span
+								class="rounded-lg border px-2.5 py-0.5 font-semibold {word === 'click'
+									? 'border-accent-edge bg-accent text-on-accent'
+									: 'border-border bg-surface'} {index > 9 ? 'max-md:hidden' : ''}"
+							>
+								{word}
+							</span>
+						{/each}
+					</span>
+				</div>
+			</div>
+			<div
+				class="letter relative -mx-2 mt-2 rounded-[1.75rem] px-6 pt-8 pb-5 shadow-2xl shadow-black/30 sm:mx-auto sm:max-w-4xl sm:px-12 sm:pt-10 sm:pb-7"
+			>
+				<div class="space-y-4 leading-relaxed text-muted sm:text-lg">
+					{#each DESKMATE.privacy.body as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+				</div>
+				<p class="mt-2">
+					<a href={DESKMATE.privacy.url} rel="external" class="{textLink} font-semibold">
+						{DESKMATE.privacy.link}
+					</a>
+				</p>
+			</div>
+		</section>
+	</div>
+
+	<div class="relative mx-auto max-w-6xl pt-35.5 md:pt-53">
+		<Tompel
+			pose="looking"
+			class="absolute top-0 right-8 z-10 [--zoom:2] sm:right-20 md:[--zoom:3]"
+		/>
+		<DownloadSheet
+			downloads={DESKMATE.downloads}
+			unsigned={DESKMATE.unsigned}
+			allDownloads={DESKMATE.allDownloads}
+			store={DESKMATE.store}
+			sourceUrl={DESKMATE.sourceUrl}
+		>
+			<h2 class={deskHeading}>{DESKMATE.typing.heading}</h2>
+			<dl class="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-3">
+				{#each DESKMATE.typing.steps as step (step.system)}
+					<div>
+						<dt class="text-lg font-bold tracking-tight">{step.system}</dt>
+						<dd class="mt-1.5 leading-relaxed text-muted">
+							{step.body}
+							{#if 'command' in step}
+								<code class="my-3 select-all {command}">{step.command}</code>
+								{step.note}
+							{/if}
+						</dd>
+					</div>
+				{/each}
+			</dl>
+			<p class="mt-7 max-w-3xl leading-relaxed text-muted sm:text-lg">
+				{DESKMATE.typing.without}
+				{DESKMATE.typing.wayland}
+			</p>
+		</DownloadSheet>
+	</div>
+
+	<!-- Deskmate for Herdr: the same Tompel, in Herdr, on the terminal that installs him there. -->
+	<section
+		aria-labelledby="herdr"
+		class="mx-auto grid max-w-6xl items-end gap-x-18 gap-y-10 px-5 pt-16 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:pt-24"
 	>
 		<div>
-			<h2 class={sectionHeading}>{DESKMATE.privacy.heading}</h2>
-			<p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{DESKMATE.privacy.body}</p>
-			<p class="mt-4">
-				<a href={DESKMATE.privacy.url} rel="external" class={link}>{DESKMATE.privacy.link}</a>
-			</p>
+			<h2 id="herdr" class={deskHeading}>{DESKMATE.herdr.heading}</h2>
+			<p class={deskBody}>{DESKMATE.herdr.body}</p>
+			<p class="mt-4 leading-relaxed text-muted sm:text-lg">{DESKMATE.herdr.privacy}</p>
 		</div>
-		<img
-			src={tompel}
-			alt=""
-			width="192"
-			height="160"
-			class="justify-self-center [image-rendering:pixelated]"
-		/>
-	</div>
-</section>
-
-<section class="border-t border-border">
-	<div class="mx-auto max-w-5xl px-5 py-20 sm:px-8">
-		<h2 class={sectionHeading}>{DESKMATE.typing.heading}</h2>
-		<dl class="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-3">
-			{#each DESKMATE.typing.steps as step (step.system)}
-				<div>
-					<dt class="font-semibold">{step.system}</dt>
-					<dd class="mt-2 leading-relaxed text-muted">
-						{step.body}
-						{#if 'command' in step}
-							<code
-								class="mt-2 block rounded-lg border border-border bg-surface px-3 py-2 font-mono text-sm text-text select-all"
-							>
-								{step.command}
-							</code>
-							<span class="mt-2 block">{step.note}</span>
-						{/if}
-					</dd>
+		<div>
+			<Tompel
+				pose="washing"
+				class="relative z-10 mr-6 -mb-1 ml-auto [--zoom:2] sm:mr-8 md:[--zoom:3]"
+			/>
+			<div class="frame rounded-2xl shadow-xl shadow-black/30">
+				{@render titleBar()}
+				<div class="px-5 pt-5 pb-5 sm:px-6">
+					<p class="leading-normal font-semibold">{DESKMATE.herdr.install}</p>
+					<!-- A line too long for a phone wraps inside the box rather than scrolling it. -->
+					<pre class="mt-3 [overflow-wrap:anywhere] whitespace-pre-wrap select-all {command}"><code
+							>{DESKMATE.herdr.commands.join('\n')}</code
+						></pre>
+					<p class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+						<a href={DESKMATE.herdr.sourceUrl} rel="external" class={secondaryButton}>
+							{DOWNLOADS.source}<span class="sr-only">: Felterra: Deskmate for Herdr</span>
+						</a>
+						<a href={DESKMATE.herdr.about.url} rel="external" class="{textLink} font-semibold">
+							{DESKMATE.herdr.about.label}
+						</a>
+					</p>
 				</div>
-			{/each}
-		</dl>
-		<p class="mt-8 max-w-2xl leading-relaxed text-muted">{DESKMATE.typing.without}</p>
-		<p class="mt-3 max-w-2xl leading-relaxed text-muted">{DESKMATE.typing.wayland}</p>
-	</div>
-</section>
+			</div>
+		</div>
+	</section>
 
-<Downloads
-	downloads={DESKMATE.downloads}
-	unsigned={DESKMATE.unsigned}
-	allDownloads={DESKMATE.allDownloads}
-	store={DESKMATE.store}
-	sourceUrl={DESKMATE.sourceUrl}
-/>
-
-<!-- Deskmate for Herdr: the same Tompel, in Herdr, with how to install him there. -->
-<section class="border-t border-border">
-	<div class="mx-auto max-w-5xl px-5 py-20 sm:px-8">
-		<h2 class={sectionHeading}>{DESKMATE.herdr.heading}</h2>
-		<p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{DESKMATE.herdr.body}</p>
-		<p class="mt-4 max-w-2xl leading-relaxed text-muted">{DESKMATE.herdr.privacy}</p>
-		<p class="mt-8 max-w-2xl font-semibold">{DESKMATE.herdr.install}</p>
-		<!-- A line too long for a phone wraps inside the box rather than scrolling it. -->
-		<pre
-			class="mt-3 max-w-2xl rounded-lg border border-border bg-surface px-4 py-3 font-mono text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap text-text select-all"><code
-				>{DESKMATE.herdr.commands.join('\n')}</code
-			></pre>
-		<p class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-			<a href={DESKMATE.herdr.sourceUrl} rel="external" class={secondaryButton}>
-				{DOWNLOADS.source}<span class="sr-only">: Felterra: Deskmate for Herdr</span>
-			</a>
-			<a href={DESKMATE.herdr.about.url} rel="external" class={link}>
-				{DESKMATE.herdr.about.label}
-			</a>
-		</p>
-	</div>
-</section>
-
-<ClosingPanel>
-	<p class="max-w-3xl text-2xl leading-snug font-medium text-balance sm:text-3xl">{FREE_PROMISE}</p>
-	<div class="mt-8">
-		<a href={resolve('/free-stuff')} class={secondaryButton}>{FREE_STUFF.more}</a>
-	</div>
-</ClosingPanel>
+	<MoreFreebies show={['tallOrder', 'honk', 'hindsight']} />
+</div>

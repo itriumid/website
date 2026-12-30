@@ -590,10 +590,13 @@ export const DESKMATE = {
 	description:
 		'Felterra: Deskmate is a free, open source desktop companion for macOS, Windows and Linux: Tompel, from Felterra: Tall Order, sits on top of your windows and stomps along when you type. It knows that you type, never what.',
 	tagline: 'A cat on your windows who types when you type.',
-	introduction:
-		"Tompel, from Felterra: Tall Order, sits on top of your other windows. When you type, he stomps along: he kneads when you type slowly and goes into a frenzy when you're flying. When you stop, he looks about, washes his face, yawns, and after a few quiet minutes dozes off until you come back.",
-	poses:
-		'Tompel in six of his poses: sitting, pleased, typing, looking about, washing his face and yawning',
+	// The game's name between these is the link to its page.
+	introduction: {
+		before: 'Tompel, from ',
+		after:
+			", sits on top of your other windows. When you type, he stomps along: he kneads when you type slowly and goes into a frenzy when you're flying. When you stop, he looks about, washes his face, yawns, and after a few quiet minutes dozes off until you come back."
+	},
+	sitting: 'Tompel, sitting on top of a window',
 	features: [
 		{
 			title: 'Pet him, move him',
@@ -614,7 +617,12 @@ export const DESKMATE = {
 	],
 	privacy: {
 		heading: 'He knows that you type, never what',
-		body: 'To stomp along, Deskmate has to be told when you type: the same kind of access a keylogger has. So the part that listens turns every key and click into one word, key or click, and that\'s all that leaves it. No key, no character, no text: only a few times, in memory until he quits, like when your recent keys went down, to know how fast to stomp, and when you last typed or clicked, for naps and breaks. It sends nothing anywhere unless you switch on "Tell me when there\'s a new version": then, each time it starts, it asks GitHub for the latest version, and GitHub sees your internet address, as with any request. Nothing about you or your computer is in the question, and nothing is downloaded. No account, no analytics; updates come from wherever you downloaded it.',
+		// Drawn above the words: what's typed in a window, and all that reaches him of it.
+		typed: 'the kris, the golok, the bamboo sp',
+		body: [
+			"To stomp along, Deskmate has to be told when you type: the same kind of access a keylogger has. So the part that listens turns every key and click into one word, key or click, and that's all that leaves it. No key, no character, no text: only a few times, in memory until he quits, like when your recent keys went down, to know how fast to stomp, and when you last typed or clicked, for naps and breaks.",
+			'It sends nothing anywhere unless you switch on "Tell me when there\'s a new version": then, each time it starts, it asks GitHub for the latest version, and GitHub sees your internet address, as with any request. Nothing about you or your computer is in the question, and nothing is downloaded. No account, no analytics; updates come from wherever you downloaded it.'
+		],
 		link: 'What it sees, and where to check',
 		url: 'https://github.com/itriumid/felterra-deskmate/blob/main/PRIVACY.md'
 	},
@@ -637,8 +645,6 @@ export const DESKMATE = {
 		wayland:
 			'Under Wayland he looks straight ahead instead of at your cursor, and GNOME can put him behind your windows; KDE Plasma, Sway and Hyprland keep him on top. Under X11 everything works.'
 	},
-	// The game's name between these is the link to its page.
-	fromTallOrder: { before: 'He comes from ', after: ', our game of cats against giants.' },
 	downloads: [
 		{
 			system: 'macOS',
