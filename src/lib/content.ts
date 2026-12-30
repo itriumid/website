@@ -514,23 +514,25 @@ export const RHODONITE = {
 	sample: 'A short TypeScript file in the Rhodonite theme',
 	pink: {
 		heading: 'Pink means something',
-		body: "Most of the window stays graphite and gray. Pink marks the few things worth finding at a glance: the cursor, the active tab, what has focus, and the button that does the main thing. In code, it's the keywords. Everything else gets a quieter color that sits next to the pink instead of competing with it."
+		body: "Most of the window stays graphite and gray. Pink marks the few things worth finding at a glance: the cursor, the active tab, what has focus, and the button that does the main thing. In code, it's the keywords. Everything else gets a quieter color that sits next to the pink instead of competing with it.",
+		// The pink button in the window drawn beside it, which holds nothing else to read.
+		button: 'Commit'
 	},
-	promises: [
-		{
-			title: 'Readable, not just pretty',
-			body: 'Every color meets level AA of the Web Content Accessibility Guidelines, in dark and light, on every surface it sits on: the editor, the current line, a selection, every menu. A test checks every pairing before a version ships.'
-		},
-		{
-			title: 'Follows your system',
-			body: "Rhodonite when your computer is in dark mode, Rhodonite Light when it's in light mode, if you let it switch."
-		},
-		{
-			title: 'One palette everywhere',
-			body: 'The theme takes its colors from the same place as Honk and Hindsight, so our editor, our applications and our website never drift apart.'
-		}
-	],
-	// Shown as swatches. A color with one value is the same in dark and light.
+	readable: {
+		title: 'Readable, not just pretty',
+		body: 'Every color meets level AA of the Web Content Accessibility Guidelines, in dark and light, on every surface it sits on: the editor, the current line, a selection, every menu. A test checks every pairing before a version ships.'
+	},
+	system: {
+		title: 'Follows your system',
+		body: "Rhodonite when your computer is in dark mode, Rhodonite Light when it's in light mode, if you let it switch."
+	},
+	everywhere: {
+		title: 'One palette everywhere',
+		body: 'The theme takes its colors from the same place as Honk and Hindsight, so our editor, our applications and our website never drift apart.',
+		honk: 'Honk in Rhodonite',
+		hindsight: "Hindsight's timeline in Rhodonite"
+	},
+	// Shown as paint chips. A color with one value is the same in dark and light.
 	colors: {
 		heading: 'The colors',
 		palette: [
