@@ -729,35 +729,34 @@ export const TALL_ORDER = {
 	tagline: 'A crew of cats against giants.',
 	introduction:
 		"A company has stamped Tompel's forest idle land and sent its machines in. Fight your way through it area by area, bring your village back from ruin, and find out who's behind it all. It's early days: the game is a work in progress, and we're building it in the open.",
-	screenshot:
-		'Tompel in a fight: rats closing in from every side, a company worker towering over him, and three cards to choose his next upgrade from',
-	// Shown beside a screenshot each; `image` names it in src/lib/screenshots.
-	highlights: [
-		{
-			title: 'You steer, the cat fights',
-			body: "Tompel's weapons aim and strike on their own, one in his mouth and one in his tail, while you move him, dodge, and choose what he grows into. Every level brings a choice of three cards: a new weapon, gear he wears where you can see it, or a new trick for his dodge. Play with a keyboard or an Xbox, PlayStation or Nintendo controller, and change any key or button.",
-			image: 'fight',
-			alt: 'Tompel in a fight, with three upgrade cards to choose from'
-		},
-		{
-			title: 'Free the forest, area by area',
-			body: 'Seven hand-made places, each with its own goal and its own boss: break the rat nests, free the caged, wreck the saws. Each looks wrecked while the company holds it. Free it, and the forest grows back, a little more every time you return. Or play Endless, a fresh clearing every run, alone or with up to three friends online.',
-			image: 'map',
-			alt: 'The map of the forest: five areas freed under our flags, the log slide still held by the company, the rest not yet found'
-		},
-		{
-			title: 'A village that comes back',
-			body: "Every cat you free comes home, and the story brings the village back with them: a smith for the forge, a weaver for new looks for you and the village, a carpenter for the longhouse. Jogiboy, who lives next door to the Elder, finds you things while you're out.",
-			image: 'village',
-			alt: 'The village restored: thatched huts, a well, a market stall, and the cats who live there'
-		},
-		{
-			title: 'Everyone speaks for themselves',
-			body: 'The cast tell the story in their own words, with a portrait for every mood. Every scene can be hurried along or skipped, or set to wait until you have read each line.',
-			image: 'dialog',
-			alt: 'The Elder welcoming Tompel home: "Look at you. Did nobody feed you down there?"'
+	// Each is shown beside its part of a screenshot (src/lib/tall-order/Crop.svelte).
+	fight: {
+		title: 'You steer, the cat fights',
+		body: "Tompel's weapons aim and strike on their own, one in his mouth and one in his tail, while you move him, dodge, and choose what he grows into. Every level brings a choice of three cards: a new weapon, gear he wears where you can see it, or a new trick for his dodge. Play with a keyboard or an Xbox, PlayStation or Nintendo controller, and change any key or button.",
+		alt: 'Tompel in a fight: rats closing in from every side, and a company worker towering over him',
+		// Cut from the same screenshot, as the game writes them on the cards.
+		cards: {
+			label: 'Three cards to choose his next upgrade from',
+			names: ['Crescent blade, common', 'Bag of marbles, uncommon', 'Hard hat, rare']
 		}
-	] as const,
+	},
+	map: {
+		title: 'Free the forest, area by area',
+		body: 'Seven hand-made places, each with its own goal and its own boss: break the rat nests, free the caged, wreck the saws. Each looks wrecked while the company holds it. Free it, and the forest grows back, a little more every time you return. Or play Endless, a fresh clearing every run, alone or with up to three friends online.',
+		alt: 'The map of the forest: five areas freed under our flags, the log slide still held by the company, the rest not yet found'
+	},
+	village: {
+		title: 'A village that comes back',
+		body: "Every cat you free comes home, and the story brings the village back with them: a smith for the forge, a weaver for new looks for you and the village, a carpenter for the longhouse. Jogiboy, who lives next door to the Elder, finds you things while you're out.",
+		alt: 'The village restored: thatched huts, a well, a market stall, and the cats who live there'
+	},
+	elder: {
+		title: 'Everyone speaks for themselves',
+		body: 'The cast tell the story in their own words, with a portrait for every mood. Every scene can be hurried along or skipped, or set to wait until you have read each line.',
+		alt: 'The Elder, a gray cat, laughing',
+		name: 'The Elder',
+		says: 'Tompel! Look at you. Did nobody feed you down there?'
+	},
 	features: [
 		{
 			title: 'Honest physics',
