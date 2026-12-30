@@ -39,7 +39,8 @@ export const DESK = {
 		flint: 'Everyday web tools, free, in your browser',
 		// Read out after an outside frame's name, where the outward arrow shows it leaves this site.
 		opens: (host: string) => `, opens ${host}`,
-		honk: 'A soundboard, free'
+		honk: 'A soundboard, free',
+		deskmate: 'A cat who keeps you company at your desk'
 	},
 	values: {
 		heading: 'What we hold to',
@@ -373,29 +374,41 @@ export const HINDSIGHT = {
 	tagline: "Keep the last few minutes, so you don't have to.",
 	introduction:
 		"Someone walks up and says something you'll want to check later, but it's over before you'd think to record. Hindsight was already listening: it keeps the last few minutes in memory and forgets anything older. When it matters, you save it.",
-	screenshot:
-		"Hindsight's main window: recording from the microphone, holding the last hour and 14 minutes, with two saved clips",
-	// Shown beside a screenshot each; `image` names the pair in src/lib/screenshots.
-	highlights: [
-		{
-			title: 'Go back to when it started',
-			body: 'Choose… opens a timeline of everything Hindsight holds, up to three hours. Quiet stretches show where a conversation began: drag the start and the end there, listen to check, and save exactly that.',
-			image: 'timeline',
-			alt: 'The timeline: an hour and 17 minutes held, a quiet stretch a third of the way in, and the 44 minutes after it chosen'
+	// The page's opening is the application's timeline, in its own words, drawn rather than captured
+	// so its buttons work. They choose how much of what's held to save; `id` is also what
+	// src/app.css looks for.
+	held: {
+		from: 'Recording from MacBook Air Microphone',
+		amount: {
+			before: 'Holding the last ',
+			figure: '1 h 17 min',
+			after: ' of up to 3 h 0 min, in memory only.'
 		},
-		{
-			title: 'From the menu bar',
-			body: 'Save the last minute, 5 minutes or 15 minutes, or open the timeline, without opening a window. A shortcut you choose saves from any application.',
-			image: 'menu',
-			alt: 'The menu bar menu: what Hindsight is recording from, how much it holds, and the ways to save'
-		},
-		{
-			title: 'Pick your colors',
-			body: "Rhodonite, Itrium's own, or one of three Catppuccin flavors, each in light and dark. Every palette meets level AA contrast, which we check before any of them ships.",
-			image: 'colors',
-			alt: "Hindsight's main window in the Catppuccin Mocha palette"
-		}
-	] as const,
+		start: '13:05:45',
+		end: '14:22:53',
+		save: 'Choose how much to save, and see it on the timeline',
+		choices: [
+			{ id: 'minute', label: 'Last minute' },
+			{ id: 'five', label: 'Last 5 minutes' },
+			{ id: 'fifteen', label: 'Last 15 minutes' },
+			{ id: 'choose', label: 'Choose…' }
+		]
+	},
+	timeline: {
+		title: 'Go back to when it started',
+		body: 'Choose… opens a timeline of everything Hindsight holds, up to three hours. Quiet stretches show where a conversation began: drag the start and the end there, listen to check, and save exactly that.'
+	},
+	menu: {
+		title: 'From the menu bar',
+		body: 'Save the last minute, 5 minutes or 15 minutes, or open the timeline, without opening a window. A shortcut you choose saves from any application.',
+		alt: 'The menu bar menu: what Hindsight is recording from, how much it holds, and the ways to save'
+	},
+	colors: {
+		title: 'Pick your colors',
+		body: "Rhodonite, Itrium's own, or one of three Catppuccin flavors, each in light and dark. Every palette meets level AA contrast, which we check before any of them ships.",
+		alt: "Hindsight's main window in a Catppuccin palette"
+	},
+	// In this order: each is drawn as a strip of the same sound.
 	promises: [
 		{
 			title: 'In memory only',
@@ -501,23 +514,25 @@ export const RHODONITE = {
 	sample: 'A short TypeScript file in the Rhodonite theme',
 	pink: {
 		heading: 'Pink means something',
-		body: "Most of the window stays graphite and gray. Pink marks the few things worth finding at a glance: the cursor, the active tab, what has focus, and the button that does the main thing. In code, it's the keywords. Everything else gets a quieter color that sits next to the pink instead of competing with it."
+		body: "Most of the window stays graphite and gray. Pink marks the few things worth finding at a glance: the cursor, the active tab, what has focus, and the button that does the main thing. In code, it's the keywords. Everything else gets a quieter color that sits next to the pink instead of competing with it.",
+		// The pink button in the window drawn beside it, which holds nothing else to read.
+		button: 'Commit'
 	},
-	promises: [
-		{
-			title: 'Readable, not just pretty',
-			body: 'Every color meets level AA of the Web Content Accessibility Guidelines, in dark and light, on every surface it sits on: the editor, the current line, a selection, every menu. A test checks every pairing before a version ships.'
-		},
-		{
-			title: 'Follows your system',
-			body: "Rhodonite when your computer is in dark mode, Rhodonite Light when it's in light mode, if you let it switch."
-		},
-		{
-			title: 'One palette everywhere',
-			body: 'The theme takes its colors from the same place as Honk and Hindsight, so our editor, our applications and our website never drift apart.'
-		}
-	],
-	// Shown as swatches. A color with one value is the same in dark and light.
+	readable: {
+		title: 'Readable, not just pretty',
+		body: 'Every color meets level AA of the Web Content Accessibility Guidelines, in dark and light, on every surface it sits on: the editor, the current line, a selection, every menu. A test checks every pairing before a version ships.'
+	},
+	system: {
+		title: 'Follows your system',
+		body: "Rhodonite when your computer is in dark mode, Rhodonite Light when it's in light mode, if you let it switch."
+	},
+	everywhere: {
+		title: 'One palette everywhere',
+		body: 'The theme takes its colors from the same place as Honk and Hindsight, so our editor, our applications and our website never drift apart.',
+		honk: 'Honk in Rhodonite',
+		hindsight: "Hindsight's timeline in Rhodonite"
+	},
+	// Shown as paint chips. A color with one value is the same in dark and light.
 	colors: {
 		heading: 'The colors',
 		palette: [
@@ -575,10 +590,13 @@ export const DESKMATE = {
 	description:
 		'Felterra: Deskmate is a free, open source desktop companion for macOS, Windows and Linux: Tompel, from Felterra: Tall Order, sits on top of your windows and stomps along when you type. It knows that you type, never what.',
 	tagline: 'A cat on your windows who types when you type.',
-	introduction:
-		"Tompel, from Felterra: Tall Order, sits on top of your other windows. When you type, he stomps along: he kneads when you type slowly and goes into a frenzy when you're flying. When you stop, he looks about, washes his face, yawns, and after a few quiet minutes dozes off until you come back.",
-	poses:
-		'Tompel in six of his poses: sitting, pleased, typing, looking about, washing his face and yawning',
+	// The game's name between these is the link to its page.
+	introduction: {
+		before: 'Tompel, from ',
+		after:
+			", sits on top of your other windows. When you type, he stomps along: he kneads when you type slowly and goes into a frenzy when you're flying. When you stop, he looks about, washes his face, yawns, and after a few quiet minutes dozes off until you come back."
+	},
+	sitting: 'Tompel, sitting on top of a window',
 	features: [
 		{
 			title: 'Pet him, move him',
@@ -599,7 +617,12 @@ export const DESKMATE = {
 	],
 	privacy: {
 		heading: 'He knows that you type, never what',
-		body: 'To stomp along, Deskmate has to be told when you type: the same kind of access a keylogger has. So the part that listens turns every key and click into one word, key or click, and that\'s all that leaves it. No key, no character, no text: only a few times, in memory until he quits, like when your recent keys went down, to know how fast to stomp, and when you last typed or clicked, for naps and breaks. It sends nothing anywhere unless you switch on "Tell me when there\'s a new version": then, each time it starts, it asks GitHub for the latest version, and GitHub sees your internet address, as with any request. Nothing about you or your computer is in the question, and nothing is downloaded. No account, no analytics; updates come from wherever you downloaded it.',
+		// Drawn above the words: what's typed in a window, and all that reaches him of it.
+		typed: 'the kris, the golok, the bamboo sp',
+		body: [
+			"To stomp along, Deskmate has to be told when you type: the same kind of access a keylogger has. So the part that listens turns every key and click into one word, key or click, and that's all that leaves it. No key, no character, no text: only a few times, in memory until he quits, like when your recent keys went down, to know how fast to stomp, and when you last typed or clicked, for naps and breaks.",
+			'It sends nothing anywhere unless you switch on "Tell me when there\'s a new version": then, each time it starts, it asks GitHub for the latest version, and GitHub sees your internet address, as with any request. Nothing about you or your computer is in the question, and nothing is downloaded. No account, no analytics; updates come from wherever you downloaded it.'
+		],
 		link: 'What it sees, and where to check',
 		url: 'https://github.com/itriumid/felterra-deskmate/blob/main/PRIVACY.md'
 	},
@@ -622,8 +645,6 @@ export const DESKMATE = {
 		wayland:
 			'Under Wayland he looks straight ahead instead of at your cursor, and GNOME can put him behind your windows; KDE Plasma, Sway and Hyprland keep him on top. Under X11 everything works.'
 	},
-	// The game's name between these is the link to its page.
-	fromTallOrder: { before: 'He comes from ', after: ', our game of cats against giants.' },
 	downloads: [
 		{
 			system: 'macOS',
@@ -708,35 +729,34 @@ export const TALL_ORDER = {
 	tagline: 'A crew of cats against giants.',
 	introduction:
 		"A company has stamped Tompel's forest idle land and sent its machines in. Fight your way through it area by area, bring your village back from ruin, and find out who's behind it all. It's early days: the game is a work in progress, and we're building it in the open.",
-	screenshot:
-		'Tompel in a fight: rats closing in from every side, a company worker towering over him, and three cards to choose his next upgrade from',
-	// Shown beside a screenshot each; `image` names it in src/lib/screenshots.
-	highlights: [
-		{
-			title: 'You steer, the cat fights',
-			body: "Tompel's weapons aim and strike on their own, one in his mouth and one in his tail, while you move him, dodge, and choose what he grows into. Every level brings a choice of three cards: a new weapon, gear he wears where you can see it, or a new trick for his dodge. Play with a keyboard or an Xbox, PlayStation or Nintendo controller, and change any key or button.",
-			image: 'fight',
-			alt: 'Tompel in a fight, with three upgrade cards to choose from'
-		},
-		{
-			title: 'Free the forest, area by area',
-			body: 'Seven hand-made places, each with its own goal and its own boss: break the rat nests, free the caged, wreck the saws. Each looks wrecked while the company holds it. Free it, and the forest grows back, a little more every time you return. Or play Endless, a fresh clearing every run, alone or with up to three friends online.',
-			image: 'map',
-			alt: 'The map of the forest: five areas freed under our flags, the log slide still held by the company, the rest not yet found'
-		},
-		{
-			title: 'A village that comes back',
-			body: "Every cat you free comes home, and the story brings the village back with them: a smith for the forge, a weaver for new looks for you and the village, a carpenter for the longhouse. Jogiboy, who lives next door to the Elder, finds you things while you're out.",
-			image: 'village',
-			alt: 'The village restored: thatched huts, a well, a market stall, and the cats who live there'
-		},
-		{
-			title: 'Everyone speaks for themselves',
-			body: 'The cast tell the story in their own words, with a portrait for every mood. Every scene can be hurried along or skipped, or set to wait until you have read each line.',
-			image: 'dialog',
-			alt: 'The Elder welcoming Tompel home: "Look at you. Did nobody feed you down there?"'
+	// Each is shown beside its part of a screenshot (src/lib/tall-order/Crop.svelte).
+	fight: {
+		title: 'You steer, the cat fights',
+		body: "Tompel's weapons aim and strike on their own, one in his mouth and one in his tail, while you move him, dodge, and choose what he grows into. Every level brings a choice of three cards: a new weapon, gear he wears where you can see it, or a new trick for his dodge. Play with a keyboard or an Xbox, PlayStation or Nintendo controller, and change any key or button.",
+		alt: 'Tompel in a fight: rats closing in from every side, and a company worker towering over him',
+		// Cut from the same screenshot, as the game writes them on the cards.
+		cards: {
+			label: 'Three cards to choose his next upgrade from',
+			names: ['Crescent blade, common', 'Bag of marbles, uncommon', 'Hard hat, rare']
 		}
-	] as const,
+	},
+	map: {
+		title: 'Free the forest, area by area',
+		body: 'Seven hand-made places, each with its own goal and its own boss: break the rat nests, free the caged, wreck the saws. Each looks wrecked while the company holds it. Free it, and the forest grows back, a little more every time you return. Or play Endless, a fresh clearing every run, alone or with up to three friends online.',
+		alt: 'The map of the forest: five areas freed under our flags, the log slide still held by the company, the rest not yet found'
+	},
+	village: {
+		title: 'A village that comes back',
+		body: "Every cat you free comes home, and the story brings the village back with them: a smith for the forge, a weaver for new looks for you and the village, a carpenter for the longhouse. Jogiboy, who lives next door to the Elder, finds you things while you're out.",
+		alt: 'The village restored: thatched huts, a well, a market stall, and the cats who live there'
+	},
+	elder: {
+		title: 'Everyone speaks for themselves',
+		body: 'The cast tell the story in their own words, with a portrait for every mood. Every scene can be hurried along or skipped, or set to wait until you have read each line.',
+		alt: 'The Elder, a gray cat, laughing',
+		name: 'The Elder',
+		says: 'Tompel! Look at you. Did nobody feed you down there?'
+	},
 	features: [
 		{
 			title: 'Honest physics',
@@ -839,6 +859,9 @@ const GLEANER_WORKSHOP_URL: string | undefined =
 
 export const GLEANER_MOD = {
 	name: 'Gleaner: Carcasses & Corpses',
+	// The same name in its two parts, for its own page's heading.
+	short: 'Gleaner',
+	rest: 'Carcasses & Corpses',
 	summary:
 		'Carcasses rot because nobody notices them. Gleaner notices for you, allows the ones that are safe to fetch, and tells you about the rest before they rot.',
 	facts: ['RimWorld 1.7, with Harmony', "Load order doesn't matter", 'Safe to add or remove'],
@@ -907,8 +930,23 @@ export const GLEANER = {
 	tagline: 'It notices carcasses before they rot.',
 	introduction:
 		'Carcasses rot because nobody notices them: a warg kills a deer at the edge of the map, a hunter gets drafted mid-haul, a manhunter pack leaves fifteen bodies behind. Gleaner notices for you. A mod for RimWorld 1.7, free and open source.',
-	// One carcass's life, from death to rot, and where Gleaner steps in. Shown as a ruler in the
-	// page's opening panel. `gleaner` marks Gleaner's own stop.
+	// The page's opening, and the picture on /mods: the mod's alert with its own words, drawn plainly
+	// rather than pictured, since no screenshot of it exists.
+	alert: {
+		label: "Gleaner's alert, with four carcasses in it",
+		title: 'Carcasses rotting (4)',
+		body: 'These carcasses will rot before anyone uses them.',
+		carcasses: [
+			{ animal: 'Muffalo', rots: 'rots in 2d', reason: 'stored, but not cold enough' },
+			{ animal: 'Alpaca', rots: 'rots in 2d', reason: 'allowed, nobody hauling yet' },
+			{ animal: 'Deer', rots: 'rots in 2d', reason: 'allowed, nobody hauling yet' },
+			{ animal: 'Wild boar', rots: 'rots in 2d', reason: 'allowed, nobody hauling yet' }
+		],
+		hint: 'Click to jump to the most urgent; click again for the next.'
+	},
+	otherWays: 'Other ways to get it',
+	// One carcass's life, from death to rot, and where Gleaner steps in. Shown as a line across the
+	// desk. `gleaner` marks Gleaner's own stop.
 	life: {
 		label: 'One carcass, from death to rot',
 		stops: [
@@ -988,7 +1026,7 @@ export const GLEANER = {
 			}
 		]
 	},
-	// The page's opening: three steps, and the third is Gleaner's job. Each way to get it has its
+	// How to get it: three steps, and the third is Gleaner's job. Each way to get it has its
 	// own line in steps one and two, so a Workshop player and a zip player both find their path.
 	install: {
 		label: 'Install Gleaner in three steps',

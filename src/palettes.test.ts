@@ -41,6 +41,20 @@ describe('colors', () => {
 		}
 	});
 
+	// A frame takes the other theme, and /rhodonite puts an editor in one.
+	it("give code in a frame the other theme's colors", () => {
+		const frames = stylesheet()
+			.split(/\.frame \{/)
+			.slice(1)
+			.map((rule) => rule.split('}')[0]);
+		expect(frames).toHaveLength(2);
+		const [onLight, onDark] = frames;
+		for (const [name, color] of Object.entries(CODE_COLORS.dark.syntax))
+			expect(onLight, `--code-${name}`).toMatch(new RegExp(`--code-${name}: ${color};`, 'i'));
+		for (const [name, color] of Object.entries(CODE_COLORS.light.syntax))
+			expect(onDark, `--code-${name}`).toMatch(new RegExp(`--code-${name}: ${color};`, 'i'));
+	});
+
 	// Honk's page shows each palette it comes in as a sticker, in colors copied from the package.
 	it.each(PALETTES)("keep the $id sticker's colors equal to the package's", ({ id }) => {
 		const tokens = (text: string, selector: string) =>

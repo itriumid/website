@@ -28,6 +28,17 @@ typography:
     fontWeight: 700
     lineHeight: 1
     letterSpacing: '-0.025em'
+  display-long:
+    fontFamily: "'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif"
+    fontSize: '4.25rem'
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: '-0.025em'
+  code:
+    fontFamily: 'ui-monospace, monospace'
+    fontSize: '0.9375rem'
+    fontWeight: 400
+    lineHeight: 1.6
   headline:
     fontFamily: "'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: '2.25rem'
@@ -241,36 +252,37 @@ components:
     rounded: '{rounded.md}'
   pixel-field-dark:
     backgroundColor: '{colors.graphite-raised}'
-  rot-ruler-stop:
-    backgroundColor: '{colors.muted-gray-on-light}'
-    rounded: '{rounded.full}'
-    size: '0.625rem'
-  rot-ruler-stop-dark:
-    backgroundColor: '{colors.muted-gray-on-dark}'
-  rot-ruler-stop-gleaner:
+  life-line:
+    backgroundColor: '{colors.control-edge-on-light}'
+    height: '3px'
+  life-line-dark:
+    backgroundColor: '{colors.control-edge-on-dark}'
+  life-line-stop-gleaner:
     backgroundColor: '{colors.pastel-pink}'
+    textColor: '{colors.graphite}'
+    rounded: '{rounded.sticker}'
+    padding: '1.25rem 1.5rem'
+  step-number:
     rounded: '{rounded.full}'
-    size: '1rem'
-  rot-ruler-label-gleaner:
-    textColor: '{colors.rose-text}'
-  install-step-title-gleaner:
-    textColor: '{colors.rose-text}'
+    size: '2.5rem'
+  step-number-gleaner:
+    backgroundColor: '{colors.pastel-pink}'
+    textColor: '{colors.graphite}'
   mod-list-row:
-    backgroundColor: '{colors.paper-surface}'
     rounded: '{rounded.md}'
     padding: '0.75rem 1rem'
-  mod-list-row-dark:
-    backgroundColor: '{colors.graphite-raised}'
   mod-list-tick:
     backgroundColor: '{colors.pastel-pink}'
     textColor: '{colors.graphite}'
-    size: '1.25rem'
-  roadmap-lane-label:
-    textColor: '{colors.muted-gray-on-light}'
-  roadmap-lane-label-dark:
-    textColor: '{colors.muted-gray-on-dark}'
+    size: '1.375rem'
   roadmap-lane-label-now:
     textColor: '{colors.rose-text}'
+  paint-chip:
+    backgroundColor: '{colors.paper-surface}'
+    rounded: '{rounded.lg}'
+    padding: '0.625rem'
+  paint-chip-dark:
+    backgroundColor: '{colors.graphite-surface}'
 ---
 
 # Design System: itrium.id
@@ -292,7 +304,7 @@ studio, a step off the desk and tilted a degree, with the studio's mark stuck on
 What the studio has made, for clients and for everyone, sits around the letter in photo frames;
 what it holds to is on die-cut stickers under it. The frames and stickers take the other theme's
 colors, which is what makes the page colorful without a second accent. The other pages keep the
-specimen's slabs: a panel opens and closes each one, /services opens on its price list with
+specimen's slabs: /services opens on its price list with
 the work it has bought beside it, and /free-stuff opens on a plain header and shows each free
 thing where it lives: a browser tool in a browser window, an application in an application
 window, the game as its own pixel field. Real work does the persuading everywhere: client sites,
@@ -300,6 +312,11 @@ applications and a game, shown as screenshots in their own themes. Text is kept 
 where a paragraph used to be. Components are soft and tactile: fully rounded buttons, gently
 curved cards, and on the desk, objects with soft shadows that straighten up when a pointer
 touches them. Nothing performs for its own sake.
+
+Every page about one thing we made is that desk with the thing itself opened on it: Hindsight's
+timeline, Rhodonite's editor, Tall Order's fight, Tompel on a window, a mod's alert. The slabs are
+left to the pages that hold many things or none: /services, /free-stuff, the site checker and the
+legal pages.
 
 The system refuses five things. It isn't a generic SaaS landing page: no gradient text, stock 3D
 shapes, logo walls, "trusted by" strips, invented metrics, icon-card rows or values grids. It
@@ -310,7 +327,8 @@ label above it.
 **Key Characteristics:**
 
 - The home page is a desk: a dotted surface with the letter, photo frames and stickers laid on it.
-  /honk and /work/lintech-shipping are the same desk with one of its photos opened.
+  A page about one thing (each free application, the game, /mods, a mod, a client) is the same
+  desk with that thing opened on it, and the error page is the desk with an empty spot.
 - Every page off the desk closes with a panel (`.band`), a step off the page in either theme:
   graphite surface in dark, paper elevated in light. Every one but /services and /free-stuff
   opens with one too.
@@ -440,10 +458,17 @@ Arial stands in, resized per weight to take the same room (`Plus Jakarta Sans Fa
 - **Headline** (`headline`): section headings (`sectionHeading` in `src/lib/styles.ts`), the work
   card's tagline and closing-panel headings, 1.875rem on phones. The home page's contact letter
   steps its heading up to 3rem from 640 px.
+- **On an opened page** (`src/lib/styles.ts`): the letter's title is 6rem for a name under six
+  letters and 4.25rem for a longer one or two words, from 1280 px, with the name under the
+  highlighter; a sheet's heading (`sheetHeading`) is 3rem, what a thing is called on the desk
+  (`deskHeading`) 1.875rem, and the words under it (`deskBody`) 1.125rem, muted, 1rem on phones. A
+  second part of a name sits under it at 1.25rem in muted, inside the same heading.
+- **Code** is the system's monospace at 0.9375rem, in the theme's own code colors, only where code
+  is the subject (Rhodonite's editor) or something to copy.
 - **Tagline** (`tagline`): the pink line under a page title and the closing promise on free-stuff
   pages, 1.5rem on phones, medium weight.
-- **Subheading** (`subheading`): a highlight's heading beside its screenshot, the "How we work"
-  heading on its frame, and, in bold, a /free-stuff group's heading and a download row's system.
+- **Subheading** (`subheading`): the "How we work" heading on its frame, and, in bold, a caption's
+  heading in a frame, a /free-stuff group's heading and a system's name on the download sheet.
 - **Title** (`title`): small card headings, semibold. Feature headings use the same weight at body
   size.
 - **Lead** (`lead`): hero introductions and summaries, muted, at most about 42rem wide. The
@@ -510,18 +535,12 @@ right-aligned, so the figures compare at a glance.
   and the four groups come one after another in that order (`order`). Inside a group, windows
   sit two side by side from 640 px and one above another on phones. Under the games group, a
   hairline and a "Game mods" line lead to /mods, the way Deskmate's line sits under the windows.
-- **/mods and a mod's page:** a panel opens and closes each, like any other page, and the
-  opening panel holds the page's main object in its text column under the introduction, so it
-  starts on the title's edge. /mods holds a roadmap board per game: each mod a row, an 18rem
-  column for the mod beside its three lanes from 1024 px, the lanes side by side from 640 px
-  (see Roadmap board). A mod's page (/mods/gleaner) opens on its install path: three steps
-  across from 1024 px, one above another below (see Install steps). Then the rot ruler as its own
-  section, and sections in the 64rem column divided by hairlines: features as a ruled list in two
-  columns from 768 px, a sample setting beside its explanation from 768 px, the promises as ruled
-  rows with a 13rem title column from 1024 px.
-- **Lists over grids:** the download rows, the price list and the 404 destinations are ruled
-  lists, one item per row, divided by hairlines. The work card splits 1 to 1.15 at 768 px. Highlights pair text and screenshot in two
-  columns at 768 px, alternating sides. The site checker's reasons are a ruled list too: a
+- **An opened page:** the letter and the thing it's about, then one object per section on the
+  72rem column (`panel-width`), alternating sides, with 4 to 7rem between; straight sheets for
+  what is used. Text beside an object is centered on it from 1024 px and under it on narrower
+  screens.
+- **Lists over grids:** the price list, a mod's roadmap and the error page's destinations are ruled
+  lists, one item per row, divided by hairlines. The work card splits 1 to 1.15 at 768 px. The site checker's reasons are a ruled list too: a
   text-colored rule on top, hairlines between, each reason's name in an 18rem column beside its
   explanation from 768 px.
 - **Site checker:** the address bar sits in a panel at the top, inside the page's hero before a
@@ -530,28 +549,30 @@ right-aligned, so the figures compare at a glance.
   26rem on the right, spanning both. On phones the receipt comes between the verdict and the
   actions. The details under it are three columns from 1024 px (scores, companies, what can't be
   used) and one above another on phones.
-- **Phones:** button pairs stack full width (`buttonStack`), because neither label fits half the
-  width. Every link and disclosure is at least 2.75rem tall (`touch-target`). The navigation's
+- **Phones:** button pairs wrap one above the other, each its own width. Every link and disclosure is at least 2.75rem tall (`touch-target`). The navigation's
   three links take their own row under the logo.
 - **Breakpoints:** Tailwind's defaults, 640, 768, 1024 and 1280 px; the desk is the one layout that
   changes at 1280.
 
 **The Desk Rule.** The home page is a desk, not a slab: the letter, frames and stickers are
 objects laid on a dotted surface, each a little off straight, and the page closes on the desk
-with the contact letter rather than a panel. A page opened from a photo on it is the same desk
-with that photo grown large: /honk and /work/lintech-shipping. It has no panels either, and it
-ends the way its subject asks: a client's page on the contact letter, our own free thing's on
-three more photos.
+with the contact letter rather than a panel. A page about one thing we made or one client is the
+same desk with that thing opened on it: /honk, /hindsight, /rhodonite, /tall-order, /deskmate,
+/mods, a page per mod and /work/lintech-shipping. It has no panels either, and it ends the way its
+subject asks: a client's page on the contact letter, our own on three more photos. The error page
+is the desk with a dashed empty spot.
 
-**The Opened Photo Rule.** Each page opened from the desk is built around its own subject's
-objects, never a shared set of feature cards: Honk's is its board, pads and keys; a client's is
-their site and photos. Our own things can lie further off straight than a client's, which stays
-within about a degree and carries one sticker.
+**The Opened Photo Rule.** Each page opened on the desk is built around its own subject's
+objects, never a shared set of feature cards: Honk's is its board, pads and keys; Hindsight's its
+timeline; Rhodonite's code in its own colors; Tall Order's its pictures and cards; Deskmate's
+Tompel on windows; Gleaner's its alert; a client's is their site and photos. Our own things can lie
+further off straight than a client's, which stays within about a degree and carries one sticker.
 
-**The Slab Rule.** Every page off the desk closes with a panel, and every one but /services and
-/free-stuff opens with one. Between them, the content sits on the page background in a narrower
-column. /free-stuff opens on a plain header because its composition was locked by the owner on
-its decision page ("Each where it lives"); it still closes with a panel.
+**The Slab Rule.** /services, /free-stuff, the site checker and the legal pages keep to slabs:
+the site checker and the legal pages open with a panel, /services and /free-stuff close with one.
+Between them, the content sits on the page background in a narrower column. /free-stuff opens on a
+plain header because its composition was locked by the owner on its decision page ("Each where it
+lives").
 
 **The Ledger Rule.** /services opens on its price list, not a panel: from 1024 px, the ledger
 column starts on the 5xl edge (the header's text edge) and the work column's panel runs beside it
@@ -586,8 +607,8 @@ pixel field on /free-stuff are flat too: a hairline or a frame, never a shadow.
 ### Named Rules
 
 **The Soft Shadow Rule.** Shadows are soft and blurred, cast by objects laid loose on a surface:
-the desk's letter, frames, stickers and logo tile, and loose screenshots. Never a hard offset
-shadow. Off the desk, cards, buttons, rows and panels get no shadow at all; when a card needs to
+the desk's letter, sheets, frames, stickers, paint chips and logo tile, and loose screenshots.
+Never a hard offset shadow. Off the desk, cards, buttons, rows and panels get no shadow at all; when a card needs to
 respond, it lifts 4 px and takes a pink edge, and a row fills with the surface color.
 
 **The Fanned Pair Rule.** A work entry's pictures are two real screenshots fanned: the wider at
@@ -622,7 +643,7 @@ plate 0.5rem (`sm`).
 
 **The Whole Pixel Rule.** Pixel art is drawn with `image-rendering: pixelated`, so its pixels stay
 square instead of blurring. A sprite is shown at a whole multiple of its file's size (Tompel at
-1x on a title bar and 2x on /deskmate, the poses sheet at 2x), and is a transparent PNG on no
+1x on a title bar, 2x to 4x on /deskmate, 2x and 3x on the error page), and is a transparent PNG on no
 ground of its own, so it suits both themes. A game screenshot filling a field keeps its pixels
 square the same way.
 
@@ -636,14 +657,14 @@ Pressable pills. There are only two kinds, and pink is the main action.
 - **Primary:** pastel pink with graphite text, and a 1 px `--accent-edge` border: deep rose in the
   light theme, where pastel pink alone is 1.4:1 on a panel, and the fill itself in the dark theme,
   where it doesn't show. One per view, for the main action. Two exceptions: the download
-  section, where each system's row has its own primary, since a visitor picks one, and /mods,
-  where each mod's row has its own. Where two ways lead to one thing, as the Steam Workshop and
+  sheet, where each system has its own primary, since a visitor picks one, and /mods, where each
+  mod has its own. Where two ways lead to one thing, as the Steam Workshop and
   the zip do on a mod's page, the preferred way is primary and the other secondary.
 - **Secondary:** transparent with a 1 px control-edge border (`--control-border`) and medium
   weight. Every other action beside the primary one. Leaving for a client's site is secondary.
 - **Hover:** the primary fades to 85% opacity. The secondary fills with the surface color.
 - **Focus:** a 2 px outline 3 px away, pastel pink on graphite and graphite on light backgrounds.
-- **Pairs:** side by side from 640 px; stacked full width and centered on phones (`buttonStack`).
+- **Pairs:** side by side where they fit, and one above the other where they don't.
 
 ### Contact
 
@@ -659,16 +680,16 @@ The signature surface of the home page: the page background with dots in the bor
 22 px grid, graphite in the dark theme and paper in the light one. Everything on it is a loose
 object with a soft shadow and a slight tilt.
 
-### An opened photo (/honk, /work/lintech-shipping)
+### An opened photo (every page about one thing)
 
-`src/lib/DeskOpening.svelte`. A photo on the home page's desk opens into its page: the letter,
-and beside it the same photo grown large, on the side it had at home. From 1280 px the photo runs
+`src/lib/DeskOpening.svelte`. The letter, and beside it the page's main object. Where the page was
+opened by a photo that travels there, it's the same photo grown large, on the side it had. From 1280 px the photo runs
 under the letter's edge and past the column (2.5 to 3.5rem, then 5.5 to 6rem from 1440 px);
-narrower, the letter comes first, then the photo. The letter holds the title (6rem under the highlighter for a
-one-word name, 3.75rem for a longer one; 3.75rem and 3rem on phones), the tagline in pink at
-1.5rem, the introduction and the buttons.
+narrower, the letter comes first, then the photo. The letter holds the title (sizes under
+Typography), the tagline in pink at 1.5rem, the introduction and the buttons.
 
-- **On the way there:** the photo and the letter travel between the two pages (a view transition
+- **On the way there** (Honk and Lintech from home, Gleaner from /mods): the photo and the letter
+  travel between the two pages (a view transition
   named on both, 550 ms, `cubic-bezier(0.16, 1, 0.3, 1)`), the letter on top. Only without reduced
   motion; browsers without cross-document transitions simply change page.
 - **Captions in frames:** a frame can carry a feature: its picture, then a 1.5rem bold heading and
@@ -678,6 +699,43 @@ one-word name, 3.75rem for a longer one; 3.75rem and 3rem on phones), the taglin
 - **End:** a free thing's page ends on what free means and three more photos
   (`src/lib/MoreFreebies.svelte`), a swiped strip on phones; a client's on how it measures, in a
   frame, beside the contact letter. Without scores the letter stands alone.
+
+### Hindsight's timeline (/hindsight)
+
+`src/lib/hindsight/`. A frame that runs off the screen's right edge: what's being recorded beside a
+pink dot, then 154 bars on `--surface`, the oldest fading out. The part to be saved is drawn over
+the same bars in `--accent-edge` on the palette's tint, between two lines with a handle each. Four
+radio buttons drawn as bordered buttons under it (chosen: pink with graphite text) set how much is
+chosen, and `:has` moves the start in 500 ms with motion allowed. The bars are fixed data, one SVG
+path each way, so nothing pretends to listen.
+
+- **One sound, three ways:** fading bars, scrambled blocks and a saved clip with a play button, in
+  the sheet on what happens to it. The clip's button is a picture and can't be pressed.
+- **Drawn menu bar** (`src/lib/MenuBar.svelte`): four gray dots, the application's icon on pink and
+  the time, above a real capture of its menu. Honk's page uses it too.
+
+### Rhodonite's editor and chips (/rhodonite)
+
+`src/lib/rhodonite/`. An editor window set in real type: a tab bar with the active tab under a
+2 px pink line, then a short file in the code colors. The one in front is a frame, in the other
+theme; behind its corner is the same file in the page's own. `.frame` flips the `--code-*` colors
+with the rest, and `src/palettes.test.ts` holds both sets equal to the palette's. On phones the code
+scrolls sideways.
+
+- **Gray window:** an application drawn in border-gray bars where only the tab line, the focus
+  ring, the cursor and the button are pink.
+- **Paint chips:** the letter's surface with 1rem corners and the sticker's shadow, a 5:4 field of
+  the color (split when it differs between the themes), its name, its use and its values in
+  monospace. Five a row from 768 px, tilted up to 2 degrees; two on narrower screens.
+
+### Tall Order's pictures (/tall-order)
+
+`src/lib/tall-order/Crop.svelte` shows one part of a capture of the game, pixelated, placed by
+percentages, so one file serves several pictures. The opening's is a fight, with three of the
+game's level-up cards laid across its bottom edge at 1.5 to 4 degrees, one over another on phones. The
+map and the village are frames with their caption inside, on alternating sides. The elder's line
+sits in the game's dialogue box: graphite in both themes, square, a 3 px border, the portrait and
+the name in pink.
 
 ### Honk's board and pads (/honk)
 
@@ -836,97 +894,89 @@ caption is a plate in the other theme (`.frame`, the photo frame's flipped token
 strip across the bottom of the frame, and from 640 px a plate up to 20rem wide with 0.5rem
 corners, set 1rem in from the field's bottom left corner.
 
-### Tompel (/free-stuff, /deskmate)
+### Tompel (/free-stuff, /deskmate, the error page)
 
 Deskmate has no window of its own: Tompel, the sprite Deskmate's own code draws, sits on top of
 Hindsight's title bar at the size he sits on a screen, the way he sits on windows in life.
 Deskmate's name, one line, its summary, its rose action and its source link follow the
 application windows under a hairline. When that action is pointed at or focused, Tompel hops:
 0.75rem up in the first 35% of 500 ms, easing out, then down faster, easing in, so he lands
-rather than floats. Only with no-preference for reduced motion; otherwise he sits still. On
-/deskmate he sits beside the privacy section at 2x, and the hero shows six of his poses as a
-transparent sheet at 2x.
+rather than floats. Only with no-preference for reduced motion; otherwise he sits still.
 
-### Download section
+On /deskmate (`src/lib/Tompel.svelte`, one pose of the sheet at a whole multiple set by `--zoom`)
+he sits on each window, feet on its edge: at 4x on the one that lists what he does, then typing,
+looking, and washing. His windows are frames with three dots in a title bar and no name. Between a
+sentence being typed and the chips it turns into, he's the one thing in the way: "key" on
+`--surface`, "click" on pink. The cursor blinks and he stomps while that row is
+pointed at, with motion allowed; nothing on the site moves on its own for longer than it takes to
+arrive, except the site checker's wait screen. On the error
+page he looks for what was in the dashed spot: 3 px, `--control-border`, a photo's corners.
 
-`src/lib/Downloads.svelte`. A section heading, one bold line saying what the system will ask the
-first time, then one ruled row per system: the system's name and a muted note, its primary button,
-and directly under the button the first-launch step for that system. Extra formats and install
-commands wait behind a native `<details>` disclosure, "Other versions", in pink with the arrow
-turning down when open. On phones a bordered note says the files are for computers. A muted line
-of links to all releases, full steps and the source closes it.
+### Download sheet
 
-A mod's page has no systems to choose between, so it doesn't use this section: getting the mod is
-the first of its install steps.
+`src/lib/DownloadSheet.svelte`, on the letter's surface, straight. The heading, one bold line saying
+what the system will ask the first time and why, then the systems side by side from 1024 px: the
+system's name and a muted note, its primary button (on one line across the row), and directly under
+it the first-launch step. Extra formats and install commands wait behind a native `<details>`,
+"Other versions", in pink with the arrow turning down when open. On phones a filled note says the
+files are for computers. A muted line of links to all releases, full steps and the source closes
+it. Honk puts a sticker on its corner; Deskmate adds what each system needs to let him see typing,
+under a hairline.
 
-On a page opened from the desk the same content is a sheet, `src/lib/DownloadSheet.svelte`: the
-systems side by side from 1024 px, buttons on one line, a sticker on its corner.
+A mod's page has no systems to choose between, so it doesn't use this sheet: getting the mod is the
+first of its install steps.
+
+### Gleaner's alert (/mods, /mods/gleaner)
+
+`src/lib/gleaner/Alert.svelte`. A mod has no screenshot worth faking, so what it puts on the
+player's screen is set in plain type, in the mod's own words: a frame with a pink dot and the
+alert's title at 1.5rem bold, one muted line, then a ruled row per carcass (name, when it rots, why)
+and the hint under them. On /mods the whole frame is the link to the mod's page, named by the
+sticker on its corner; on the mod's page the sticker holds the measured cost. The frame and the
+sticker both travel between the two.
+
+### A carcass's life (/mods/gleaner)
+
+One carcass from death to rot, as a line across the desk: 3 px in `--control-border`, from the
+column's left edge off the right of the screen from 1024 px, and down the page on narrower ones.
+Four stops, each a 1.125rem dot in the same gray with a ring of the page color, its time at 1.25rem
+bold and a muted line. Gleaner's own stop is a pink sticker lying over the line, tilted 1 degree,
+graphite text on pastel pink in an `--accent-edge` rim. One stop in pink: the Vein Rule's mark.
 
 ### Install steps (/mods/gleaner)
 
-The opening panel's path, under the introduction: get it, turn it on, forget about it. An ordered
-list of three steps under a 2 px `--border` hairline; from 1024 px they sit across at 1 : 1 :
-1.15 with 1 px hairlines between and 2rem either side of them, and on phones one above another
-with a hairline under each. Each step's heading is 1.875rem bold.
+A sheet under one muted line on what the mod needs: get it, turn it on, forget about it, side by
+side at 1.1 : 1 : 1 from 1024 px and one above another on narrower screens. Each step's number is
+in a 2.5rem ring beside its heading, 1.875rem bold (1.5rem from 1024 to 1279 px); the third
+ring is filled pink, since that step is the mod's job.
 
-- **Get it:** one muted small line saying what it needs, then the ways, each a semibold name, a
-  muted small note and a button. The Steam Workshop's button is the primary once its address is
-  set; until then a muted line says it's coming and the zip's button is the primary, becoming
-  secondary once the Workshop's is there. All releases and the source follow as rose-underlined
-  links (2 px `--accent-edge`), each at least 2.75rem tall.
-- **Turn it on:** the two ways (from the Workshop, from the zip) as a small definition list, a
-  semibold term over muted text; one muted line saying to tick it in the mod list; then the mod's
-  row in the mod list, drawn plainly and hidden from screen readers: a pill on the elevated color (raised
-  graphite in dark, so it stands off the panel) with a 1 px border and 0.75rem corners (`mod-list-row`), a 1.25rem box with softly rounded corners in
-  pastel pink with a deep rose edge and a tick in the on-accent graphite (`mod-list-tick`), then
-  the mod's name in semibold small text. No checkbox to press: it's a picture of one.
-- **Forget about it:** the mod's own job, so its heading is the one in rose text
-  (`install-step-title-gleaner`): three ruled lines, a hairline over each and under the last.
+- **Get it:** the Steam Workshop (the primary button once its address is set, a muted line until
+  then) and the zip (primary until then, secondary after), then Harmony, all releases and the
+  source as underlined links.
+- **Turn it on:** the two ways, one line saying to tick it in the mod list, then the mod's row in
+  that list, drawn plainly and hidden from screen readers: a bordered row with a ticked box
+  (`src/lib/gleaner/Tick.svelte`) and the name. No checkbox to press: it's a picture of one.
+- **Forget about it:** three ruled lines.
 
-### Roadmap board (/mods)
+The sample setting beside "Every setting says what it costs" is a frame with the same tick.
 
-What each mod has out, what's next and what's later, kept in step with its milestones. Inside
-the opening panel, one section per game, labeled for the game, then one row per mod under a 2 px
-`--border` hairline, 2rem above and 2.5rem below the row's content.
+### Roadmap sheet (/mods)
 
-- **The mod:** an 18rem column from 1024 px (above the lanes on narrower screens): its name at
-  1.875rem bold, one muted small line with the game's version and what the mod does, then the
-  pink primary with the arrow, which moves 4 px right on hover with motion allowed.
-- **Lanes:** three, side by side from 640 px with a 1 px hairline before each and 1.5rem either
-  side, one above another on phones. Each lane's label is small semibold with its version after a
-  middle dot when it has one: Out now in rose text (`roadmap-lane-label-now`), Next and Later in
-  muted gray (`roadmap-lane-label`). Under it a ruled list, a hairline over each item, at body size
-  with snug leading. One lane in pink per mod: the Vein Rule's mark, never a second.
-- **Milestones:** a rose-underlined link to every milestone on GitHub under the lanes, at least
-  2.75rem tall.
-- Ludeon's notice closes the game's section, small and muted. No cards, chips or pictures.
-
-### Rot ruler (/mods/gleaner)
-
-One carcass's life, from death to rot, drawn as a ruler: the mechanism is the picture, since a mod
-has no screenshot worth faking. It's the section right after the opening panel, step three up
-close: a `<figure>` in the 64rem column named by a section heading, holding an ordered list of
-four stops 2.5rem under it.
-
-- **Track:** a 1 px hairline in `--border`, down the left on phones and across the top from
-  768 px, where the stops take four equal columns. The last stop's segment is transparent, so the
-  track ends at the last stop.
-- **Stops:** a 0.625rem dot in muted gray (`rot-ruler-stop`), centered on the track. Each stop's
-  text sits 1.5rem off the track: when, semibold at body size, then one muted small line with
-  relaxed leading. 2rem between stops on phones; 1.5rem to the next column from 768 px.
-- **Gleaner's stop:** the one stop the mod acts at, larger: a 1rem pastel pink dot
-  (`rot-ruler-stop-gleaner`) in a 2 px `--accent-edge` ring (deep rose on light, so the dot has an
-  edge on a light panel; the fill itself on dark), and its "when" in rose text. One stop in pink
-  per ruler: the Vein Rule's mark, never a second.
-- **Motion:** none. The ruler is still.
+What each mod has out, what's next and what's later, kept in step with its milestones by hand. One
+sheet per game, labeled for the game, holding each mod: its name as the sheet's heading and one
+muted line, the pink primary with the arrow across from them, then three lanes side by side from
+768 px. A lane's label is 1.125rem bold with its version after a middle dot when it has one, over a
+3 px line: the current lane's label and line in pink, the others in the text color over `--border`.
+Under it a ruled list. A link to every milestone on GitHub follows, then Ludeon's notice, small and
+muted.
 
 ### Game mods (/mods, /mods/gleaner)
 
 Mods sit under Freebies: /free-stuff leads to /mods from under its games, /mods holds one section
 per game labeled for the game, and each mod has its own page. The site has no breadcrumb; each page
-leads back up through its closing panel (a mod's page to /mods and /free-stuff, /mods to
-/free-stuff), and says where it sits in BreadcrumbList structured data. The game's notice closes
-the game's roadmap board on /mods and the help section on a mod's page, as one muted small paragraph,
+leads back up from its end (a mod's page to /mods and /free-stuff, /mods to /free-stuff), and says
+where it sits in BreadcrumbList structured data. The game's notice closes the game's roadmap sheet on
+/mods and the help section on a mod's page, as one muted small paragraph,
 spaced well apart from what's above it: in view, but quiet.
 
 **The Ludeon Rule.** Ludeon's license for RimWorld mods sets rules for every page about one.
@@ -1049,8 +1099,10 @@ view.
   under it, each a little off straight, with soft shadows.
 - **Do** give a desk object the other theme's surface when it should stand apart from the letter
   (frames, sticker rims), and flip the tokens inside it.
-- **Do** close every page but the home page with a panel, and open every page but the home page,
-  /services and /free-stuff with one; keep the content between them in the 64rem column.
+- **Do** build a page about one thing as the desk with that thing opened on it, around its own
+  objects, and end it with three more photos (ours) or the contact letter (a client's).
+- **Do** keep panels to the pages in the Slab Rule, with the content between them in the 64rem
+  column.
 - **Do** give a price row whose kind we've built a rose "See one we built" link with the arrow,
   anchored to its entry in the work column.
 - **Do** show work outside the desk as a fanned pair of real screenshots: wider behind at top
@@ -1086,8 +1138,8 @@ view.
   address, an application in a graphite-barred application window, each screenshot cropped to
   one part a visitor can read at that size.
 - **Do** draw pixel art with `image-rendering: pixelated`, at a whole multiple of its size.
-- **Do** show a mod without pictures by drawing what it does, as the rot ruler does, with the
-  mod's own stop as the one pink mark.
+- **Do** show a mod without pictures by setting its own words in type, as the alert does, and
+  drawing what it does, as a carcass's life does, with the mod's own stop as the one pink mark.
 - **Do** put Ludeon's non-endorsement notice in small muted print with every RimWorld mod, on its
   page and wherever it's listed, and spell the game RimWorld.
 

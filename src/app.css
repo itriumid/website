@@ -231,6 +231,13 @@ html {
 	--accent-edge: #febfca;
 	--accent-text: #febfca;
 	--tint-strength: 35%;
+	--code-pink: #febfca;
+	--code-rose: #f58c9d;
+	--code-sage: #a9c9a0;
+	--code-sand: #e6cf98;
+	--code-blue: #9fb5d8;
+	--code-teal: #9dcec7;
+	--code-punctuation: #d4d4d4;
 	background-color: var(--bg);
 	color: var(--text);
 }
@@ -249,6 +256,13 @@ html {
 		--accent-edge: #c46475;
 		--accent-text: #a84d60;
 		--tint-strength: 45%;
+		--code-pink: #a84d60;
+		--code-rose: #b03a4f;
+		--code-sage: #3f7339;
+		--code-sand: #7f6216;
+		--code-blue: #3a5f93;
+		--code-teal: #2f7069;
+		--code-punctuation: #4a4a4a;
 	}
 }
 
@@ -419,6 +433,80 @@ html {
 }
 
 /*
+ * Hindsight's timeline, on its page. --from is where the part to save starts: as many minutes from
+ * the end as the button chosen says, of the 77 it holds, or where the conversation began.
+ */
+.held {
+	--from: 42.8%;
+}
+
+.held:has([value='minute']:checked) {
+	--from: 98.7%;
+}
+
+.held:has([value='five']:checked) {
+	--from: 93.5%;
+}
+
+.held:has([value='fifteen']:checked) {
+	--from: 80.5%;
+}
+
+.held-sound {
+	clip-path: inset(0 0 0 var(--from));
+}
+
+.held-part {
+	translate: var(--from);
+}
+
+/* The game's screenshots, whose pixels are square. Only where the screen has pixels to spare: on
+   others, a tilted one drawn this way has pixels of different sizes. */
+@media (min-resolution: 1.5dppx) {
+	.pixels {
+		image-rendering: pixelated;
+	}
+}
+
+/*
+ * Tompel, cut from the picture of his six poses (three across, two down, 90 pixels apart and 88)
+ * at a whole multiple of its size, --zoom, so his pixels stay square. See src/lib/Tompel.svelte.
+ */
+.pose {
+	--step: calc(var(--zoom, 2) * 1px);
+	display: block;
+	width: calc(var(--step) * 78);
+	height: calc(var(--step) * 76);
+	background: url('./lib/screenshots/deskmate-poses.png') no-repeat;
+	background-position: calc(var(--step) * -90 * var(--across, 0))
+		calc(var(--step) * -88 * var(--down, 0));
+	background-size: calc(var(--step) * 258) calc(var(--step) * 164);
+	image-rendering: pixelated;
+}
+
+.pose-pleased {
+	--across: 1;
+}
+
+.pose-typing {
+	--across: 2;
+}
+
+.pose-looking {
+	--down: 1;
+}
+
+.pose-washing {
+	--across: 1;
+	--down: 1;
+}
+
+.pose-yawning {
+	--across: 2;
+	--down: 1;
+}
+
+/*
  * Motion, in CSS only, and only for visitors who haven't asked for less. Pages cross-fade into
  * each other, and sections rise into place as they scroll in. Content is visible throughout:
  * a browser without scroll-driven animations simply shows it, never a blank page.
@@ -442,9 +530,21 @@ html {
 		view-transition-name: lintech;
 	}
 
+	/* From /mods, Gleaner's alert is the photo that's opened. */
+	.travels-gleaner {
+		view-transition-name: gleaner;
+	}
+
+	/* The sticker on it travels too, or the alert would cover it until the end. */
+	.travels-gleaner-sticker {
+		view-transition-name: gleaner-sticker;
+	}
+
 	::view-transition-group(letter),
 	::view-transition-group(honk),
-	::view-transition-group(lintech) {
+	::view-transition-group(lintech),
+	::view-transition-group(gleaner),
+	::view-transition-group(gleaner-sticker) {
 		animation-duration: 550ms;
 		animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 	}
@@ -493,6 +593,59 @@ html {
 		}
 	}
 
+	/* Hindsight's page: the pink moves to the part that's chosen. */
+	.held-sound,
+	.held-part {
+		transition:
+			clip-path 500ms cubic-bezier(0.16, 1, 0.3, 1),
+			translate 500ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	/* Rhodonite's page: a paint chip straightens as it's picked up. */
+	.chip {
+		transition:
+			rotate 300ms cubic-bezier(0.16, 1, 0.3, 1),
+			translate 300ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	@media (hover: hover) {
+		.chip:hover {
+			rotate: 0deg;
+			translate: 0 -0.4rem;
+		}
+	}
+
+	/* Someone types while they're pointed at, as Honk's pads play, so nothing moves on its own: the
+	   cursor blinks, and on Deskmate's page Tompel stomps along, taking turns with the pose he
+	   sits in. */
+	@media (hover: hover) {
+		.typing:hover .cursor {
+			animation: blink 1.1s steps(1) infinite;
+		}
+
+		.typing:hover .stomp > * {
+			animation: blink 700ms steps(1) infinite;
+		}
+
+		.typing:hover .stomp > :last-child {
+			animation-name: blink-back;
+		}
+	}
+
+	/* Tall Order's page: a card rises when it's pointed at. */
+	.card {
+		transition:
+			rotate 300ms cubic-bezier(0.16, 1, 0.3, 1),
+			translate 300ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	@media (hover: hover) {
+		.card:hover {
+			rotate: 0deg;
+			translate: 0 -0.7rem;
+		}
+	}
+
 	@supports (animation-timeline: view()) {
 		.reveal {
 			animation: reveal linear both;
@@ -506,6 +659,22 @@ html {
 @keyframes reveal {
 	from {
 		translate: 0 2rem;
+	}
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+@keyframes blink-back {
+	0% {
+		opacity: 0;
+	}
+
+	50% {
+		opacity: 1;
 	}
 }
 
