@@ -199,12 +199,13 @@ html {
 }
 
 /*
- * The home page's desk: a dotted graphite (or paper) surface, the letter on it, and what we've
- * made around it in photo frames. The frames take the other theme, which is what makes the page
- * colorful without a second accent: off-white frames on the dark desk, graphite ones on the paper
- * desk, each holding the other theme's screenshot. Inside a frame every token flips with it, so
- * text, muted text, links and focus read as they do on that theme's own page: muted gray #6B6B6B
- * is 4.9:1 on the off-white frame (#F2F2F2), and #AAAAAA 6.6:1 on the graphite one (#2B2B2B).
+ * The desk, on the home page and on the pages its photos open: a dotted graphite (or paper)
+ * surface, the letter on it, and what we've made around it in photo frames. The frames take the
+ * other theme, which is what makes the page colorful without a second accent: off-white frames on
+ * the dark desk, graphite ones on the paper desk, each holding the other theme's screenshot.
+ * Inside a frame every token flips with it, so text, muted text, links and focus read as they do
+ * on that theme's own page: muted gray #6B6B6B is 4.9:1 on the off-white frame (#F2F2F2), and
+ * #AAAAAA 6.6:1 on the graphite one (#2B2B2B).
  */
 .desk {
 	background-image: radial-gradient(var(--border) 1px, transparent 1.5px);
@@ -221,11 +222,15 @@ html {
    links, as on the dark page. */
 .frame {
 	--bg: #2b2b2b;
+	--surface: #352e31;
+	--elevated: #41383c;
 	--text: #f2f2f2;
 	--muted: #aaaaaa;
 	--border: #574a4f;
+	--control-border: #8a8a8a;
 	--accent-edge: #febfca;
 	--accent-text: #febfca;
+	--tint-strength: 35%;
 	background-color: var(--bg);
 	color: var(--text);
 }
@@ -235,11 +240,15 @@ html {
 @media (prefers-color-scheme: dark) {
 	.frame {
 		--bg: #f2f2f2;
+		--surface: #ffffff;
+		--elevated: #f1f1f1;
 		--text: #2b2b2b;
 		--muted: #6b6b6b;
 		--border: #e4e4e4;
+		--control-border: #767676;
 		--accent-edge: #c46475;
 		--accent-text: #a84d60;
+		--tint-strength: 45%;
 	}
 }
 
@@ -266,6 +275,18 @@ html {
 	.sticker {
 		border-color: #f2f2f2;
 		background-color: var(--bg);
+	}
+}
+
+/* On a frame, the frame's surface with a rim in the page's own color, or both would be one color. */
+.frame .sticker {
+	border-color: #f2f2f2;
+	background-color: var(--surface);
+}
+
+@media (prefers-color-scheme: dark) {
+	.frame .sticker {
+		border-color: #2b2b2b;
 	}
 }
 
@@ -319,6 +340,42 @@ html {
 @media (prefers-reduced-motion: no-preference) {
 	@view-transition {
 		navigation: auto;
+	}
+
+	/* What was opened travels with you: a photo on the home page's desk grows into the same photo on
+	   the page it opens, and the letter makes room for it. Each name is on one element a page. */
+	.travels-letter {
+		view-transition-name: letter;
+	}
+
+	.travels-honk {
+		view-transition-name: honk;
+	}
+
+	.travels-lintech {
+		view-transition-name: lintech;
+	}
+
+	::view-transition-group(letter),
+	::view-transition-group(honk),
+	::view-transition-group(lintech) {
+		animation-duration: 550ms;
+		animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	/* The photo it was is taller, with its caption under the picture. It's cropped to the shape it's
+	   growing into, so the caption doesn't hang below the frame on the way. */
+	::view-transition-old(honk),
+	::view-transition-old(lintech) {
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+		overflow: clip;
+	}
+
+	/* The letter lies on top of the photo on those pages, so it stays on top on the way there. */
+	::view-transition-group(letter) {
+		z-index: 1;
 	}
 
 	@supports (animation-timeline: view()) {
