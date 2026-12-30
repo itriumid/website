@@ -36,9 +36,14 @@
 			{/each}
 		</div>
 	</fieldset>
+	<!-- A stop for the keyboard, though the list isn't a control: on phones it scrolls sideways, and
+	     Safari, unlike other browsers, doesn't let the keyboard into a scrolling area by itself. Mic
+	     Drop is in no category, so without this the keyboard couldn't bring it into view there. -->
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<ul
 		aria-label={board.label}
-		class="-mx-4 mt-4 grid auto-cols-[7.25rem] grid-flow-col grid-rows-[repeat(2,7.25rem)] gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-5 sm:grid-rows-3 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0"
+		tabindex="0"
+		class="-mx-4 mt-4 grid auto-cols-[7.25rem] grid-flow-col grid-rows-[repeat(2,7.25rem)] gap-2.5 overflow-x-auto px-4 pb-1 max-sm:-outline-offset-2 sm:mx-0 sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-5 sm:grid-rows-3 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0"
 	>
 		{#each board.sounds as sound (sound.name)}
 			<li data-category={sound.category ?? 'none'}>
