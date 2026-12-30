@@ -39,7 +39,8 @@ export const DESK = {
 		flint: 'Everyday web tools, free, in your browser',
 		// Read out after an outside frame's name, where the outward arrow shows it leaves this site.
 		opens: (host: string) => `, opens ${host}`,
-		honk: 'A soundboard, free'
+		honk: 'A soundboard, free',
+		deskmate: 'A cat who keeps you company at your desk'
 	},
 	values: {
 		heading: 'What we hold to',

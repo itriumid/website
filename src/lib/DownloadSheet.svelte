@@ -1,8 +1,42 @@
-<script lang="ts">
+<script module lang="ts">
 	import type { Snippet } from 'svelte';
+
+	interface Download {
+		system: string;
+		note: string;
+		primary: { label: string; url: string };
+		others: readonly { label: string; url: string }[];
+		installHint?: string;
+		install?: string;
+	}
+
+	interface Props {
+		downloads: readonly Download[];
+		/** What the system says the first time, and how to get past it, by system. */
+		unsigned: {
+			heading: string;
+			body: string;
+			steps: readonly { system: string; body: string }[];
+			moreUrl?: string;
+		};
+		allDownloads: { body: string; url: string };
+		/** The same builds in a store, such as itch.io, linked beside the releases. */
+		store?: { label: string; url: string };
+		/** A line under the heading, such as how the files come packed. */
+		note?: string;
+		/** The install command's hint, when every system shares one. */
+		installHint?: string;
+		sourceUrl?: string;
+		/** What else the sheet holds under the downloads, past a line across it. */
+		children?: Snippet;
+		/** Stuck on the sheet's corner, and last to be read: under everything else before 1024px. */
+		sticker?: Snippet;
+	}
+</script>
+
+<script lang="ts">
 	import Arrow from '#lib/Arrow.svelte';
-	import type { DownloadsProps } from '#lib/Downloads.svelte';
-	import { primaryButton } from '#lib/styles.js';
+	import { primaryButton, sheetHeading, textLink as link } from '#lib/styles.js';
 	import { DOWNLOADS } from '#lib/content.js';
 
 	const {
@@ -13,14 +47,10 @@
 		note,
 		installHint,
 		sourceUrl,
+		children,
 		sticker
-	}: DownloadsProps & {
-		/** Stuck on the sheet's corner, and last to be read: under everything else before 1024px. */
-		sticker?: Snippet;
-	} = $props();
+	}: Props = $props();
 
-	const link =
-		'inline-flex min-h-11 items-center underline decoration-accent-edge decoration-2 underline-offset-4 hover:text-accent-text';
 	const stepFor = (system: string) => unsigned.steps.find((step) => step.system === system)?.body;
 </script>
 
@@ -32,7 +62,7 @@
 	<div
 		class="letter relative rounded-[1.75rem] px-6 pt-10 pb-10 shadow-2xl shadow-black/30 sm:px-12 sm:pt-16 sm:pb-14"
 	>
-		<h2 class="text-4xl font-bold tracking-tight sm:text-5xl">Download</h2>
+		<h2 class={sheetHeading}>Download</h2>
 		<p class="mt-5 max-w-2xl text-2xl leading-snug font-semibold text-balance">
 			{unsigned.heading}
 		</p>
@@ -105,6 +135,9 @@
 				<a href={sourceUrl} rel="external" class={link}>{DOWNLOADS.source}</a>
 			{/if}
 		</p>
+		{#if children}
+			<div class="mt-10 border-t border-border pt-10 sm:mt-12 sm:pt-12">{@render children()}</div>
+		{/if}
 		{@render sticker?.()}
 	</div>
 </section>

@@ -1,17 +1,22 @@
 <script lang="ts">
 	import DeskOpening from '#lib/DeskOpening.svelte';
 	import DownloadSheet from '#lib/DownloadSheet.svelte';
+	import MenuBar from '#lib/MenuBar.svelte';
 	import MoreFreebies from '#lib/MoreFreebies.svelte';
 	import Screenshot from '#lib/Screenshot.svelte';
 	import Seo from '#lib/Seo.svelte';
 	import Board from '#lib/honk/Board.svelte';
-	import MenuBar from '#lib/honk/MenuBar.svelte';
 	import Pad from '#lib/honk/Pad.svelte';
 	import importDark from '#lib/screenshots/import-dark.webp?w=400;800;1160&enhanced';
 	import importLight from '#lib/screenshots/import-light.webp?w=400;800;1160&enhanced';
 	import popoverDark from '#lib/screenshots/popover-dark.webp?w=400;640&enhanced';
 	import popoverLight from '#lib/screenshots/popover-light.webp?w=400;640&enhanced';
-	import { primaryButton, secondaryButton } from '#lib/styles.js';
+	import {
+		deskBody as body,
+		deskHeading as heading,
+		primaryButton,
+		secondaryButton
+	} from '#lib/styles.js';
 	import { DOWNLOADS, HONK, SITE_URL } from '#lib/content.js';
 
 	const application = {
@@ -31,8 +36,6 @@
 	const pressed = sound('2');
 	const routed = sound('3');
 
-	const heading = 'text-3xl font-bold tracking-tight text-balance';
-	const body = 'mt-3 leading-relaxed text-muted sm:text-lg';
 	const key =
 		'key block aspect-square rounded-2xl border border-border bg-elevated p-1 pb-2 shadow-xl shadow-black/30 sm:w-31 sm:shrink-0 sm:rounded-3xl sm:p-1.5 sm:pb-3.5';
 	const keyFace =
@@ -49,7 +52,7 @@
 <div class="desk overflow-x-clip">
 	<DeskOpening
 		title="Honk"
-		highlighted
+		highlighted="Honk"
 		tagline={HONK.tagline}
 		introduction={HONK.introduction}
 		side="right"
@@ -99,7 +102,7 @@
 				aria-labelledby="popover"
 				class="frame reveal mx-auto w-full max-w-[23rem] rotate-1 rounded-2xl p-2.5 pb-6 shadow-xl shadow-black/30 sm:rotate-2"
 			>
-				<MenuBar />
+				<MenuBar icon="speaker" time="14:39" />
 				<!-- The capture's own outline is cropped off and drawn again, so its corners stay crisp.
 				     Phones see down to the favorites. -->
 				<span class="mt-1.5 block overflow-hidden rounded-xl border border-border">
@@ -228,5 +231,5 @@
 		{/snippet}
 	</DownloadSheet>
 
-	<MoreFreebies />
+	<MoreFreebies show={['hindsight', 'tallOrder', 'amber']} />
 </div>

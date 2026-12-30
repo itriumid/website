@@ -10,3 +10,12 @@ export const secondaryButton =
 export const sectionHeading = 'text-3xl font-bold tracking-tight text-balance sm:text-4xl';
 // Two buttons stacked full width on phones, where neither label fits half the width.
 export const buttonStack = 'flex flex-col gap-3 sm:flex-row [&>a]:justify-center';
+
+// On the desk (see src/lib/DeskOpening.svelte): what a thing is called and the words under it, and
+// the heading of a sheet, a step larger.
+export const deskHeading = 'text-3xl font-bold tracking-tight text-balance';
+export const deskBody = 'mt-3 leading-relaxed text-muted sm:text-lg';
+export const sheetHeading = 'text-4xl font-bold tracking-tight text-balance sm:text-5xl';
+/** A link standing by itself, tall enough to tap. */
+export const textLink =
+	'inline-flex min-h-11 items-center underline decoration-accent-edge decoration-2 underline-offset-4 hover:text-accent-text';

@@ -419,6 +419,44 @@ html {
 }
 
 /*
+ * Tompel, cut from the picture of his six poses (three across, two down, 90 pixels apart and 88)
+ * at a whole multiple of its size, --zoom, so his pixels stay square. See src/lib/Tompel.svelte.
+ */
+.pose {
+	--step: calc(var(--zoom, 2) * 1px);
+	display: block;
+	width: calc(var(--step) * 78);
+	height: calc(var(--step) * 76);
+	background: url('./lib/screenshots/deskmate-poses.png') no-repeat;
+	background-position: calc(var(--step) * -90 * var(--across, 0))
+		calc(var(--step) * -88 * var(--down, 0));
+	background-size: calc(var(--step) * 258) calc(var(--step) * 164);
+	image-rendering: pixelated;
+}
+
+.pose-pleased {
+	--across: 1;
+}
+
+.pose-typing {
+	--across: 2;
+}
+
+.pose-looking {
+	--down: 1;
+}
+
+.pose-washing {
+	--across: 1;
+	--down: 1;
+}
+
+.pose-yawning {
+	--across: 2;
+	--down: 1;
+}
+
+/*
  * Motion, in CSS only, and only for visitors who haven't asked for less. Pages cross-fade into
  * each other, and sections rise into place as they scroll in. Content is visible throughout:
  * a browser without scroll-driven animations simply shows it, never a blank page.
